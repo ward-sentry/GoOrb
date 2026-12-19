@@ -1,14 +1,369 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heart of the Well</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart of the Well · Прогноз роллов</title>
 <style>
-*{box-sizing:border-box}body{--gold:#ffda99;--green:#99efcc;--blue:#b1ccff;--light:#b3bcca;--edge:#303841;font:15px/1.45 "Segoe UI",sans-serif;color:#eef3f6;margin:0;background:radial-gradient(ellipse at 50% -25%,#213433,transparent 65%),#0c1015;min-height:100vh;color-scheme:dark}main{max-width:1180px;margin:auto;padding:clamp(12px,3vw,40px) 20px}header,.row,.out,.label,.control{display:flex;gap:12px;align-items:center}header,.row{justify-content:space-between}header{margin-bottom:20px}h1,h2,p{margin:0}h1{font:500 clamp(26px,4vw,36px)/1.2 Georgia,serif;color:#f6e5c4}h2{font-size:19px;font-weight:600}small,footer,p{color:var(--light)}footer{font-size:13px;margin:16px 0;text-align:center}.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sheet{background:#161c23;border:1px solid var(--edge);border-radius:16px;box-shadow:0 12px 32px #0002;min-width:0}.label{padding:18px 20px 14px;border-bottom:1px solid var(--edge)}.label small{margin-left:auto;font-size:13px}.no{font:600 12px Consolas,monospace;letter-spacing:1px;color:var(--gold);background:#342c23;border-radius:6px;padding:6px 9px}.sheet+ .sheet .no{color:var(--blue);background:#222f43}article{padding:17px 18px 13px;border-bottom:1px solid var(--edge)}article:last-child{border-bottom:0}button,input{font:inherit;color:inherit;background:#10151b;border:1px solid #3b4651;border-radius:9px;padding:10px 12px;min-width:0}button{text-align:left;cursor:pointer}button:focus-visible,button:hover,input:focus-visible{outline:0;border-color:var(--gold);background:#222933}button:disabled{opacity:.5;cursor:default}#clear{font-size:14px;white-space:nowrap}button.pick{flex:1;display:flex;gap:9px;justify-content:space-between;align-items:center;min-height:54px;font-size:14px;overflow-wrap:anywhere}button.pick:after{content:'';flex:none;width:7px;height:7px;border:solid #a3adba;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px 0}.control{gap:7px}.num{font:14px Consolas,monospace;width:21px;color:#8f9dac}.blank{color:#a7b3c2}.out{align-items:flex-start;padding:12px 0 0 28px;min-height:56px;gap:10px;font-size:14px}.out .val{color:var(--green);flex:1}.out .blank{color:#75818f}.out small{font-size:13px;line-height:21px}button.val{padding:0;background:none;border:0;text-align:left;border-radius:0}button.val:hover,button.val:focus-visible{text-decoration:underline}button.val small{display:block;color:var(--gold)}.use{padding:8px;font-size:13px;min-width:73px;text-align:center}.active{color:var(--gold);background:#342d22;border-color:#967641}.chosen{background:#ffcb6b06}.x{background:none;border:0;padding:6px;color:#acb3bc;font-size:19px}.rank{font:600 11px/1.4 Consolas,monospace;letter-spacing:.5px;background:#283442;border-radius:4px;padding:3px 5px;color:#c5d6e8}.rank.min{color:var(--green);background:#193e35}.bridge{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:14px 18px;margin:0 0 16px;border:1px solid #38424d;border-radius:12px;background:#171e26}.bridge .pick{min-height:42px}.bridge .label{border:none;padding:0}.bridge strong{font-size:15px}.light{color:var(--light)}#tip{font-size:14px;margin:0 0 14px}dialog{background:#171d25;color:inherit;border:1px solid #4b5565;border-radius:15px;padding:18px;width:min(600px,96vw);box-shadow:0 25px 100px #000b}dialog::backdrop{background:#03060bbd}input{width:100%;margin:12px 0;padding:12px}#list{height:min(53vh,450px);overflow:auto}#list button{display:block;width:100%;padding:11px;border-color:transparent;border-radius:7px;margin-bottom:3px;font-size:14px}#list button.focus{background:#303c45;border-color:#ae9165}#list b{display:block;color:var(--gold);font-size:12px;padding:4px}svg{flex:none}#error{color:#f5ba88}
-@media(max-width:800px){.deck{grid-template-columns:1fr}.bridge{grid-template-columns:1fr;gap:9px}main{padding:15px 10px}.label{padding:12px}.label small{font-size:11px}article{padding:12px}.out{padding-left:0;gap:7px;min-height:42px}.num{width:12px}.use{min-width:59px;font-size:12px}.bridge{padding:10px}.row{gap:5px}header .row svg{display:none}h1{font-size:25px}#clear{padding:8px;font-size:12px}}
-</style></head><body><main>
-<header><div class="row"><svg width="38" height="43" viewBox="0 0 40 46" fill="none" stroke="#eac992" stroke-width="1.25" aria-hidden="true"><path d="M20 2 37 15 31 34 20 44 9 34 3 15Z M20 2 9 34 37 15H3L31 34Z M20 44V26"/><path fill="#96e8c3" stroke="none" d="M20 9 24 20 20 24 16 20Z"/></svg><h1>Heart of the Well</h1></div><button id="clear">↺ Новый камень</button></header>
-<p id="tip">Сначала введи три префикса и отметь взятый. Если прогноз совпал, нажми на выпавший суффикс под «Будет».</p>
-<div class="deck"><section class="sheet"><div class="label"><span class="no">РОЛЛ 1</span><h2>Префикс</h2><small>→ суффикс ②</small></div><div id="left"></div></section>
-<section class="sheet"><div class="label"><span class="no">РОЛЛ 3</span><h2>Суффикс</h2><small>→ префикс ④</small></div><div id="right"></div></section></div>
-<div class="bridge" id="bridge" style="margin-top:16px"><div class="label"><span class="no">РОЛЛ 2</span><strong>Взятый суффикс</strong></div><div id="second" class="control"></div></div>
-<footer>MIN, MID и MAX — положение по ID среди трёх прогнозов. Результат в игре может отличаться.</footer>
-<div id="error" role="alert"></div><noscript>Для расчёта включи JavaScript и открой файл в браузере.</noscript>
-</main><dialog id="modal"><div class="row"><h2 id="title"></h2><button class="x" id="close" aria-label="Закрыть">×</button></div><input id="q" type="search" autocomplete="off" placeholder="Например, extra cold, молния, реген…" aria-label="Поиск свойства"><div id="list"></div><small>↑ ↓ выбор &nbsp; · &nbsp; Enter подтвердить &nbsp; · &nbsp; Esc закрыть</small></dialog><script>(()=>{const c=e=>document.getElementById(e),f=c("modal"),h=c("q"),C=c("list"),x=[[null,["(15-25)% chance for Lightning Damage with Hits to be Lucky","удача молния молнии"],["(6-12)% chance for Trigger skills to refund half of Energy Spent","триггер энергия"],["(5-10)% chance to Aggravate Bleeding on targets you Hit with Attacks","кровотечение"],["(10-15)% chance when a Charm is used to use another Charm without consuming Charges","оберег чарм дополнительный"],["Charms applied to you have (15-25)% increased Effect","эффект оберега чарм"],["Gain (7-13)% of Damage as Extra Chaos Damage","хаос хаоса кейос доп экстра урон"],["Gain (9-15)% of Damage as Extra Cold Damage","холод холода колд лёд лед доп экстра урон"],["Gain (9-15)% of Damage as Extra Fire Damage","огонь огня фаер файр доп экстра урон"],["Gain (9-15)% of Damage as Extra Lightning Damage","молния молнии лайт лайтнинг доп экстра урон"],["Gain Physical Thorns damage equal to (4-6)% of Item Armour on Equipped Body Armour","шипы броня"],["(40-60)% increased Armour from Equipped Body Armour","броня доспех"],["(5-8)% increased Attack Speed while a Rare or Unique Enemy is in your Presence","скорость атаки редкий уникальный"],["(10-18)% increased Cooldown Recovery Rate","кд кдр восстановление перезарядка cdr"],["(15-25)% increased Culling Strike Threshold","добивание"],["(15-25)% increased Damage while your Companion is in your Presence","урон спутник"],["(40-60)% increased Energy Shield from Equipped Body Armour","энергощит ес броня"],["(40-60)% increased Evasion Rating from Equipped Body Armour","уклонение броня"],["(15-25)% increased Exposure Effect","восприимчивость экспоза"],["(40-60)% increased Ice Crystal Life","лед кристалл"],["(8-16)% increased Mana Cost Efficiency","расход маны"],["(20-30)% increased Mana Regeneration Rate while moving","мана реген движение"],["(10-15)% increased Skill Effect Duration","длительность действия умений дюрейшн"],["(4-8)% increased Skill Speed","скорость умений скил спид"],["(8-14)% increased speed of Recoup Effects","скорость возмещение"],["Minions gain (10-15)% of their maximum Life as Extra maximum Energy Shield","миньоны здоровье энергощит"],["Minions Regenerate (1-3)% of maximum Life per second","миньоны реген жизни"],["Minions Revive (5-10)% faster","миньоны возрождение"],["(5-10)% of Physical Damage prevented Recouped as Life","физ урон возмещение"],["Recover (2-4)% of maximum Life on Killing a Poisoned Enemy","убийство яд жизнь"],["Recover (5-10)% of maximum Mana when a Charm is used","мана оберег чарм"],["Regenerate (1-1.5)% of maximum Life per Second if you've used a Life Flask in the past 10 seconds","реген фласка жизнь"],["+(30-50)% Surpassing chance to Pierce a target","пробитие пронзание"],["+1% to all Maximum Elemental Resistances","макс все резы резисты сопротивления стихии олл рез all res"],["+(2-4)% to Thorns Critical Hit Chance","шипы крит"]],[null,["Add (4-10)% of maximum Energy Shield to your Ailment Threshold","энергощит состояния порог"],["Add (4-10)% of maximum Energy Shield to your Stun Threshold","энергощит оглушение порог"],["Damaging Ailments deal damage (2-4)% faster","ускорение урон состояния"],["Debuffs on you expire (4-8)% faster","дебаффы быстрее"],["Gain (1-2) Rage when Hit by an Enemy","ярость рейдж удар"],["Gain 1 Rage on Melee Hit","ярость рейдж мили"],["(2-3)% increased Attack Speed","скорость атаки атак спид"],["(2-3)% increased Cast Speed","скорость чар каста"],["(4-8)% increased chance to inflict Ailments","состояния шанс"],["(2-3)% increased Cooldown Recovery Rate","кд кдр восстановление перезарядка cdr"],["(6-12)% increased Critical Damage Bonus","крит урон"],["(4-8)% increased Critical Hit Chance for Spells","крит шанс чар"],["(6-12)% increased Elemental Ailment Threshold","стихийные состояния порог"],["(4-8)% increased Flask Charges gained","заряды фласка"],["(4-8)% increased Flask Effect Duration","длительность фласка"],["(6-12)% increased Life Regeneration rate","реген жизни хп"],["(4-8)% increased Mana Regeneration Rate","мана реген"],["(1-2)% increased Movement Speed","скорость движения мувспид"],["(3-8)% increased Skill Effect Duration","длительность действия умений дюрейшн"],["(6-12)% increased Stun Buildup","оглушение накопление стан"],["(5-10)% increased Stun Threshold","порог оглушения стан"],["Minions have (2-3)% increased Attack and Cast Speed","миньоны скорость атак чар"],["Minions have (3-12)% additional Physical Damage Reduction","миньоны физ снижение"],["Minions have (6-12)% increased Critical Hit Chance","миньоны крит"],["Minions have +(3-4)% to all Elemental Resistances","миньоны резисты сопротивления"],["(2-3)% of Damage is taken from Mana before Life","мана до жизни мом"],["(2-3)% of Damage taken Recouped as Life","жизнь возмещение рекуп"],["(2-3)% of Skill Mana Costs Converted to Life Costs","мана жизнь затраты"],["Recover (1-2)% of maximum Life on Kill","жизнь убийство"],["Recover (1-2)% of maximum Mana on Kill","мана убийство"],["(5-10)% reduced Slowing Potency of Debuffs on You","замедление"],["+1% to Maximum Cold Resistance","холод холода колд макс рез резист сопротивление"],["+1% to Maximum Fire Resistance","огонь огня фаер файр макс рез резист сопротивление"],["+1% to Maximum Lightning Resistance","молния молнии лайт лайтнинг макс рез резист сопротивление"]]];let w;try{w=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob("AGFzbQEAAAABCAFgA39/fwF/AwIBAAUDAQABBwUBAWEAAApAAT4BAX8gAkUEfyAALQAALQBpBSACLQAjIAItACMgAS0AI0trIQMgAyADIAAtAABPaiEDIANBCHQgAy0ARnILCwuTAQEAQQALjAEADxQOHR4CAwEEIBIhCBYNExEiGQcVCgYaCwwFFxAcGwkYHwAiIRAPCQgNFQsOFhcMExQFHBEEBgceHR8gGBsKGRoSAgEDAAgGBwkbFxQNIBYZGg8DAR0RCxACFQ4cIRMYHx4EBSIKDBIAISAiExAUFQYFHAkNBwoEAxIfDg8ICwwaHR4bERcWGBkCAQ=="),e=>e.charCodeAt(0)))).exports.a}catch{c("error").textContent="Открой скачанный HTML в браузере с поддержкой WebAssembly.";return}const b=()=>[0,0,0],l=[b(),b()],E=(e,n)=>x[e][n][0];let A=-1,o=0,m,R,d,u;const y=(e,n,i,s="")=>'<button class="'+i+'" data-act="'+n+'" '+s+">"+e+"</button>",D=(e,n)=>y("×","x"+e+n,"x",'aria-label="Убрать свойство"');function k(){const e=l[0][A]||0,n=e&&o,i=l[1].map(a=>a&&n&&a!==o?w(e,o,a):0),s=i.slice().sort((a,t)=>a-t);c("tip").textContent=e?o?l[1].includes(o)?"Проверь ввод — суффикс второго ролла повторяется в третьем.":s[0]?"Под каждым суффиксом показан возможный финальный префикс. Бери полезный суффикс, даже если подсказка в другой строке.":"Справа введи все три варианта третьего ролла, чтобы увидеть их ранги.":"Нажми на прогноз под «Будет», если взял этот суффикс. Другой вариант можно найти в поле «Ролл 2».":"Заполни варианты слева и отметь взятый префикс кнопкой «Выбрать».";for(let a=0;a<2;a++)c(a?"right":"left").innerHTML=l[a].map((t,r)=>{const g=!a&&A===r&&t,L=s.indexOf(i[r]),p=a?i[r]&255:t?w(t,0,0):0;let Q=p?a?'<span class="val">'+E(0,p)+"</span>":y(E(1,p)+(o===p?"<small>✓ Взят во втором ролле</small>":""),"b"+p,"val",'title="Отметить как взятый во втором ролле"'):'<span class="blank">'+(t?o===t?"Повтор второго ролла":e?"Укажи суффикс второго ролла":"Отметь префикс":"—")+"</span>";return'<article class="'+(g?"chosen":"")+'"><div class="control"><span class="num">'+(r+1)+"</span>"+y(t?E(a,t):"Выберите "+(a?"суффикс":"префикс"),"p"+a+r,"pick"+(t?"":" blank"))+(!a&&t?y(g?"✓ Взят":"Выбрать","u"+r,"use"+(g?" active":""),'aria-pressed="'+!!g+'"'):"")+(t?D(a,r):"")+'</div><div class="out"><small>Будет</small>'+Q+(a&&p&&s[0]?'<span class="rank '+(L===0?"min":"")+'">'+["MIN","MID","MAX"][L]+"</span>":"")+"</div></article>"}).join("");c("second").innerHTML=y(o?E(1,o):"Выбери фактический суффикс второго ролла","p20","pick"+(o?"":" blank"))+(o?D(2,0):"")}function v(e,n,i){e===2?o=i:(l[e][n]=i,e===0&&n===A&&!i&&(A=-1)),k()}function I(){l[0]=b(),l[1]=b(),A=-1,o=0,k()}function M(e){return e.toLowerCase().replaceAll("ё","е").replace(/[^a-zа-я0-9]+/g," ").trim()}function B(){let e=m?1:0,n=M(h.value).split(" "),i=m===2?l[0].filter(Boolean).map(a=>w(a,0,0)):[];d=[];for(let a=1;a<x[e].length;a++){if(m!==2&&l[m].some((r,g)=>r===a&&g!==R)||m===1&&a===o)continue;let t=M(x[e][a].join(" "));n.every(r=>t.includes(r))&&d.push(a)}const s=a=>Number(i.includes(a));d.sort((a,t)=>s(t)-s(a)),u=0,C.innerHTML=d.map((a,t)=>'<button data-id="'+a+'" class="'+(t?"":"focus")+'">'+(s(a)?"<b>Из прогноза</b>":"")+E(e,a)+"</button>").join("")||"<p>Совпадений нет. Проверь уже выбранные свойства или сократи запрос.</p>",C.scrollTop=0}function H(e,n){m=e,R=n,c("title").textContent=e===2?"Взятый суффикс · ролл 2":(e?"Суффикс":"Префикс")+" · вариант "+(n+1),h.value="",B(),f.showModal(),h.focus()}function S(e){e&&(f.close(),v(m,R,e))}document.querySelector("main").onclick=e=>{let n=e.target.closest("button[data-act]");if(!n)return;const i=n.dataset.act,s=Number(i[1]),a=Number(i[2]);i[0]==="p"&&H(s,a),i[0]==="x"&&v(s,a,0),i[0]==="u"&&(A=s,k()),i[0]==="b"&&v(2,0,Number(i.slice(1)))},C.onclick=e=>{let n=e.target.closest("[data-id]");n&&S(Number(n.dataset.id))},h.oninput=B,h.onkeydown=e=>{if(e.key==="Enter")e.preventDefault(),S(d[u]);else if(d.length&&["ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();let n=C.children;n[u].classList.remove("focus"),u=(u+(e.key==="ArrowDown"?1:-1)+d.length)%d.length,n[u].classList.add("focus"),n[u].scrollIntoView({block:"nearest"})}},c("clear").onclick=I,c("close").onclick=()=>f.close(),f.onclick=e=>{e.target===f&&f.close()},k()})();
-</script></body></html>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#edcd94;--mint:#93dfc6;--ink:#eef1ee;--soft:#a4b2b8;--edge:#344247;--base:#10181c;--blue:#b2cafc}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 38% -18%,#203f3c,transparent 58%),#0a1014;color:var(--ink);font:15px/1.48 "Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit;min-width:0}
+button{background:none;border:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:default}
+h1,h2,p{margin:0}
+main{width:min(1500px,96%);margin:auto;padding:clamp(22px,5vh,68px) 8px 26px}
+header,.brand,.head,.hint,.bar,.action,.pick,.choice,.result,.foot,.modalhead{display:flex;align-items:center}
+header,.bar,.modalhead{justify-content:space-between}
+.brand{gap:15px}
+.brand svg{width:53px;height:60px;filter:drop-shadow(0 0 15px #8df9cf33)}
+h1{font:400 clamp(29px,3vw,44px)/1.14 Georgia,serif;color:#f6e5c4;letter-spacing:-.7px}
+#reset{display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #536161;border-radius:8px;color:#e3e7e2;background:#182327;font-size:14px}
+#reset:hover,.close:hover{color:var(--gold);border-color:var(--gold)}
+.hint{gap:12px;margin:24px 0 19px;font-size:15px;color:#c5d3d5}
+.hint:before,.foot:before,.foot:after{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);background:#685636;margin:0 3px}
+.hint:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#526563,transparent)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+.column{display:grid;grid-template-rows:subgrid;grid-row:span 4;min-width:0;--accent:var(--gold);border:1px solid var(--edge);background:#151e23;border-radius:13px;overflow:hidden;box-shadow:0 14px 32px #0002}
+.suffix{--accent:var(--blue)}
+.head{position:relative;gap:13px;min-height:92px;padding:16px;background:linear-gradient(120deg,#293032,#192327)}
+.suffix .head{background:linear-gradient(120deg,#242f40,#192327)}
+.head:after{content:"";height:2px;position:absolute;inset:0 0 auto;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.66}
+.badge{flex:none;color:var(--accent);font:22px Georgia,serif;position:relative;width:38px;text-align:center}
+.badge:before,.badge:after{content:"";position:absolute;inset:-1px 5px;transform:rotate(45deg);border:1px solid currentColor;opacity:.7}
+.badge:after{inset:-5px 1px;opacity:.19}
+h2{font-size:20px;line-height:1.28;font-weight:600;letter-spacing:-.35px}
+.head small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.roll{display:block;font:600 11px/1.2 "Segoe UI",sans-serif;letter-spacing:1.8px;color:var(--accent);margin-bottom:4px}
+.slot{display:flex;flex-direction:column;justify-content:center;min-height:137px;padding:15px;border-top:1px solid #2e3b40;position:relative;gap:10px}
+.slot.active{background:linear-gradient(100deg,#1d3934,#182b2a);box-shadow:inset 3px 0 var(--mint)}
+.slot.active+.slot{border-top-color:#3a5951}
+.action{gap:8px}
+.pick{flex:1;width:100%;padding:12px 13px;gap:11px;justify-content:space-between;text-align:left;background:#10171c;border:1px solid #394951;border-radius:8px;min-height:65px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.pick:not(:disabled):hover{background:#1b282e;border-color:var(--accent)}
+.pick:after{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);border:solid var(--soft);border-width:0 1.5px 1.5px 0;margin:-5px 2px 0 0}
+.pick.empty{justify-content:flex-start;gap:9px;color:#c0cdd3;border-style:dashed}
+.pick.empty:after{display:none}
+.plus{display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid #405057;background:#1d2b31;border-radius:50%;font:19px/1 monospace;color:var(--accent)}
+.pick:disabled{opacity:.55}
+.bar{gap:5px}
+.choice{gap:8px;font-size:13px;color:var(--soft);padding:4px 2px}
+.choice:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid #819699}
+.choice[aria-pressed=true]:before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 3px #18352e}
+.choice:hover,.choice[aria-pressed=true]{color:var(--mint)}
+.remove{font-size:13px;color:var(--soft);padding:4px}
+.remove:hover{color:#ffb7a4}
+.result{font-size:15px;color:#e1e9ed;line-height:1.45;overflow-wrap:anywhere}
+.result:before{content:"→";align-self:flex-start;margin-right:10px;color:var(--accent)}
+.active .result{color:var(--mint);font-weight:600}
+.wait{color:#87979f;font-size:14px;text-align:center}
+.wait:before{content:"";display:inline-block;width:6px;height:6px;border:1px solid #60727a;transform:rotate(45deg);margin-right:10px;vertical-align:2px}
+.tags{display:flex;align-items:center;gap:10px;margin-left:24px;color:var(--mint);font-size:12px}
+.rank{font:600 11px Consolas,monospace;letter-spacing:.8px;padding:3px 6px;border-radius:4px;background:#273642;color:#c5d6e8}
+.rank.min{color:var(--mint);background:#1c4339}
+.foot{justify-content:center;gap:14px;color:#93a4aa;font-size:13px;margin:23px auto 0;text-align:center}
+.foot:before,.foot:after{height:4px;width:4px;opacity:.48}
+dialog{background:var(--base);color:var(--ink);border:1px solid #46565e;border-radius:15px;padding:20px;width:min(560px,96vw);max-height:92dvh;box-shadow:0 25px 100px #000b}
+dialog::backdrop{background:#03060bc9}
+.close{font-size:25px;padding:0 8px;color:var(--soft)}
+input{padding:12px;background:#0a1014;border:1px solid #52636a;border-radius:7px;width:100%;margin:12px 0}
+#list{height:min(53dvh,445px);overflow:auto;padding-right:3px}
+#list button{display:block;width:100%;text-align:left;padding:11px;border:1px solid transparent;border-radius:7px;margin-bottom:3px;font-size:14px}
+#list button:hover{background:#202d33}
+#list button.focus{background:#303c45;border-color:#ae9165}
+#list p,dialog small{color:var(--soft);display:block;padding-top:10px}
+#error{color:#ffc19e}
+@media(min-width:1001px) and (max-width:1220px){.board{gap:0 8px}.slot{padding:10px}.head{padding:12px;gap:8px}.head small{font-size:12px}.pick,.result{font-size:13px}}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.column:nth-child(n+3){margin-top:16px}.slot{min-height:102px;padding:12px}.head{min-height:78px;padding:13px}.pick{min-height:52px}}
+@media(max-width:560px){
+main{width:100%;padding:18px 10px}.brand{gap:7px}.brand svg{width:28px;height:35px}h1{font-size:clamp(19px,5vw,25px)}#reset{font-size:12px;gap:4px;padding:8px}
+.hint{font-size:13px;margin:15px 3px;gap:7px}.hint:after,.badge,.foot:before,.foot:after{display:none}
+.board{gap:0 6px}.head{padding:12px 9px}.head small{font-size:11px}h2{font-size:17px}
+.slot{min-height:86px;padding:9px 7px;gap:4px}.pick{padding:9px 7px;min-height:48px;gap:5px}.pick.empty{gap:5px}.plus{width:16px;height:16px;font-size:14px}
+.pick,.result,.wait,.foot{font-size:12px}.result:before,.wait:before{display:none}.choice,.remove{font-size:11px;padding:7px 0}.choice{gap:4px}.tags{margin:0;gap:5px;flex-wrap:wrap;font-size:11px}.foot{margin:16px 8px}
+}
+@media(max-width:370px){.brand svg,#reset svg,.plus{display:none}.remove{font-size:10px}.pick:after{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg viewBox="0 0 52 60" fill="none" stroke="#e8c78b" stroke-width="1.3" aria-hidden="true">
+<path d="M26 2 48 18 40 44 26 58 12 44 4 18Z M26 2 12 44 48 18H4L40 44Z M26 58V35"/>
+<path d="M26 8 34 25 26 34 18 25Z" fill="#9adac6" stroke="none"/><path d="M26 8V34L34 25Z" fill="#499887" stroke="none"/>
+</svg><h1>Heart of the Well</h1></div>
+<button id="reset"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Новый камень</button>
+</header>
+<p id="tip" class="hint" role="status"></p>
+<div class="board">
+<section class="column" id="prefixes" aria-label="Ролл 1. Префиксы">
+<div class="head"><span class="badge" aria-hidden="true">I</span><div><span class="roll">РОЛЛ 1</span><h2>Префикс</h2><small>Введи три и отметь взятый</small></div></div>
+</section>
+<section class="column suffix" id="second" aria-label="Ролл 2. Прогноз суффиксов">
+<div class="head"><span class="badge" aria-hidden="true">II</span><div><span class="roll">РОЛЛ 2</span><h2>Суффикс</h2><small>По префиксу слева</small></div></div>
+</section>
+<section class="column suffix" id="suffixes" aria-label="Ролл 3. Суффиксы">
+<div class="head"><span class="badge" aria-hidden="true">III</span><div><span class="roll">РОЛЛ 3</span><h2>Суффикс</h2><small>Введи три и отметь взятый</small></div></div>
+</section>
+<section class="column" id="final" aria-label="Ролл 4. Прогноз префиксов">
+<div class="head"><span class="badge" aria-hidden="true">IV</span><div><span class="roll">РОЛЛ 4</span><h2>Префикс</h2><small>Прогноз для каждого варианта</small></div></div>
+</section>
+</div>
+<p class="foot">MIN, MID и MAX показывают порядок прогнозов по ID. Результат в игре может отличаться.</p>
+<div id="error" role="alert"></div>
+<noscript>Для расчёта включи JavaScript.</noscript>
+</main>
+<dialog id="modal" aria-labelledby="title">
+<div class="modalhead"><h2 id="title"></h2><button class="close" aria-label="Закрыть">×</button></div>
+<input id="q" type="search" autocomplete="off" placeholder="Например, extra cold, молния, реген…" aria-label="Поиск свойства">
+<div id="list"></div>
+<small>↑ ↓ выбрать &nbsp; · &nbsp; Enter подтвердить &nbsp; · &nbsp; Esc закрыть</small>
+</dialog>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const catalog = [[null,["(15-25)% chance for Lightning Damage with Hits to be Lucky","удача молния молнии"],
+  ["(6-12)% chance for Trigger skills to refund half of Energy Spent","триггер энергия"],
+  ["(5-10)% chance to Aggravate Bleeding on targets you Hit with Attacks","кровотечение"],
+  ["(10-15)% chance when a Charm is used to use another Charm without consuming Charges","оберег чарм дополнительный"],
+  ["Charms applied to you have (15-25)% increased Effect","эффект оберега чарм"],
+  ["Gain (7-13)% of Damage as Extra Chaos Damage","хаос хаоса кейос доп экстра урон"],
+  ["Gain (9-15)% of Damage as Extra Cold Damage","холод холода колд лёд лед доп экстра урон"],
+  ["Gain (9-15)% of Damage as Extra Fire Damage","огонь огня фаер файр доп экстра урон"],
+  ["Gain (9-15)% of Damage as Extra Lightning Damage","молния молнии лайт лайтнинг доп экстра урон"],
+  ["Gain Physical Thorns damage equal to (4-6)% of Item Armour on Equipped Body Armour","шипы броня"],
+  ["(40-60)% increased Armour from Equipped Body Armour","броня доспех"],
+  ["(5-8)% increased Attack Speed while a Rare or Unique Enemy is in your Presence","скорость атаки редкий уникальный"],
+  ["(10-18)% increased Cooldown Recovery Rate","кд кдр восстановление перезарядка cdr"],
+  ["(15-25)% increased Culling Strike Threshold","добивание"],
+  ["(15-25)% increased Damage while your Companion is in your Presence","урон спутник"],
+  ["(40-60)% increased Energy Shield from Equipped Body Armour","энергощит ес броня"],
+  ["(40-60)% increased Evasion Rating from Equipped Body Armour","уклонение броня"],
+  ["(15-25)% increased Exposure Effect","восприимчивость экспоза"],
+  ["(40-60)% increased Ice Crystal Life","лед кристалл"],
+  ["(8-16)% increased Mana Cost Efficiency","расход маны"],
+  ["(20-30)% increased Mana Regeneration Rate while moving","мана реген движение"],
+  ["(10-15)% increased Skill Effect Duration","длительность действия умений дюрейшн"],
+  ["(4-8)% increased Skill Speed","скорость умений скил спид"],
+  ["(8-14)% increased speed of Recoup Effects","скорость возмещение"],
+  ["Minions gain (10-15)% of their maximum Life as Extra maximum Energy Shield","миньоны здоровье энергощит"],
+  ["Minions Regenerate (1-3)% of maximum Life per second","миньоны реген жизни"],
+  ["Minions Revive (5-10)% faster","миньоны возрождение"],
+  ["(5-10)% of Physical Damage prevented Recouped as Life","физ урон возмещение"],
+  ["Recover (2-4)% of maximum Life on Killing a Poisoned Enemy","убийство яд жизнь"],
+  ["Recover (5-10)% of maximum Mana when a Charm is used","мана оберег чарм"],
+  ["Regenerate (1-1.5)% of maximum Life per Second if you've used a Life Flask in the past 10 seconds","реген фласка жизнь"],
+  ["+(30-50)% Surpassing chance to Pierce a target","пробитие пронзание"],
+  ["+1% to all Maximum Elemental Resistances","макс все резы резисты сопротивления стихии олл рез all res"],
+  ["+(2-4)% to Thorns Critical Hit Chance","шипы крит"]],
+  [null,["Add (4-10)% of maximum Energy Shield to your Ailment Threshold","энергощит состояния порог"],
+  ["Add (4-10)% of maximum Energy Shield to your Stun Threshold","энергощит оглушение порог"],
+  ["Damaging Ailments deal damage (2-4)% faster","ускорение урон состояния"],
+  ["Debuffs on you expire (4-8)% faster","дебаффы быстрее"],
+  ["Gain (1-2) Rage when Hit by an Enemy","ярость рейдж удар"],
+  ["Gain 1 Rage on Melee Hit","ярость рейдж мили"],
+  ["(2-3)% increased Attack Speed","скорость атаки атак спид"],
+  ["(2-3)% increased Cast Speed","скорость чар каста"],
+  ["(4-8)% increased chance to inflict Ailments","состояния шанс"],
+  ["(2-3)% increased Cooldown Recovery Rate","кд кдр восстановление перезарядка cdr"],
+  ["(6-12)% increased Critical Damage Bonus","крит урон"],
+  ["(4-8)% increased Critical Hit Chance for Spells","крит шанс чар"],
+  ["(6-12)% increased Elemental Ailment Threshold","стихийные состояния порог"],
+  ["(4-8)% increased Flask Charges gained","заряды фласка"],
+  ["(4-8)% increased Flask Effect Duration","длительность фласка"],
+  ["(6-12)% increased Life Regeneration rate","реген жизни хп"],
+  ["(4-8)% increased Mana Regeneration Rate","мана реген"],
+  ["(1-2)% increased Movement Speed","скорость движения мувспид"],
+  ["(3-8)% increased Skill Effect Duration","длительность действия умений дюрейшн"],
+  ["(6-12)% increased Stun Buildup","оглушение накопление стан"],
+  ["(5-10)% increased Stun Threshold","порог оглушения стан"],
+  ["Minions have (2-3)% increased Attack and Cast Speed","миньоны скорость атак чар"],
+  ["Minions have (3-12)% additional Physical Damage Reduction","миньоны физ снижение"],
+  ["Minions have (6-12)% increased Critical Hit Chance","миньоны крит"],
+  ["Minions have +(3-4)% to all Elemental Resistances","миньоны резисты сопротивления"],
+  ["(2-3)% of Damage is taken from Mana before Life","мана до жизни мом"],
+  ["(2-3)% of Damage taken Recouped as Life","жизнь возмещение рекуп"],
+  ["(2-3)% of Skill Mana Costs Converted to Life Costs","мана жизнь затраты"],
+  ["Recover (1-2)% of maximum Life on Kill","жизнь убийство"],
+  ["Recover (1-2)% of maximum Mana on Kill","мана убийство"],
+  ["(5-10)% reduced Slowing Potency of Debuffs on You","замедление"],
+  ["+1% to Maximum Cold Resistance","холод холода колд макс рез резист сопротивление"],
+  ["+1% to Maximum Fire Resistance","огонь огня фаер файр макс рез резист сопротивление"],
+  ["+1% to Maximum Lightning Resistance","молния молнии лайт лайтнинг макс рез резист сопротивление"]]];
+const moduleBytes = Uint8Array.from(atob("AGFzbQEAAAABCAFgA39/fwF/AwIBAAUDAQABBwUBAWEAAApAAT4BAX8gAkUEfyAALQAALQBpBSACLQAjIAItACMgAS0AI0trIQMgAyADIAAtAABPaiEDIANBCHQgAy0ARnILCwuTAQEAQQALjAEADxQOHR4CAwEEIBIhCBYNExEiGQcVCgYaCwwFFxAcGwkYHwAiIRAPCQgNFQsOFhcMExQFHBEEBgceHR8gGBsKGRoSAgEDAAgGBwkbFxQNIBYZGg8DAR0RCxACFQ4cIRMYHx4EBSIKDBIAISAiExAUFQYFHAkNBwoEAxIfDg8ICwwaHR4bERcWGBkCAQ=="), ch => ch.charCodeAt(0));
+let predict;
+try {
+  predict = new WebAssembly.Instance(new WebAssembly.Module(moduleBytes)).exports.a;
+} catch {
+  byId("error").textContent = "Для расчёта нужен браузер с поддержкой WebAssembly.";
+}
+const board = document.querySelector(".board");
+const modal = byId("modal"), query = byId("q"), list = byId("list");
+const columns = [...board.children];
+const kinds = ["префикс","суффикс"];
+const rolls = [[0,0,0],[0,0,0]];
+const chosen = [-1,-1];
+let editing, current;
+
+function secondRoll() {
+  const first = rolls[0][chosen[0]];
+  return first ? predict(first,0,0) : 0;
+}
+
+function entry(group,row,blocked) {
+  const id = rolls[group][row];
+  const selected = chosen[group] === row;
+  const name = id ? catalog[group][id][0] : "Выбрать " + kinds[group];
+  const slot = document.createElement("div");
+  slot.className = "slot" + (selected ? " active" : "");
+  slot.dataset.group = group;
+  slot.dataset.row = row;
+  slot.innerHTML = `
+    <div class="action">
+      <button class="pick ${id ? "" : "empty"}" data-action="pick" ${blocked ? "disabled" : ""}
+        aria-label="Вариант ${row+1}. ${name}" aria-haspopup="dialog">
+        ${id ? "" : '<span aria-hidden="true" class="plus">+</span>'}${name}
+      </button>
+    </div>
+    ${id ? `<div class="bar">
+      <button class="choice" data-action="choose" aria-pressed="${selected}" ${blocked ? "disabled" : ""}>
+        ${selected ? "Взят" : "Выбрать"}
+      </button>
+      <button class="remove" data-action="remove" aria-label="Убрать ${kinds[group]} ${row+1}">Убрать</button>
+    </div>` : ""}`;
+  return slot;
+}
+
+function output(group,id,selected,rank) {
+  const slot = document.createElement("div");
+  slot.className = "slot" + (selected ? " active" : "");
+  const label = id ? catalog[1-group][id][0] : "";
+  const rankTag = rank < 0 ? "" : `<span class="rank ${rank===0 ? "min" : ""}">${["MIN","MID","MAX"][rank]}</span>`;
+  const state = selected ? (group ? "✓ Итоговый прогноз" : "✓ По выбору в ролле 1") : "";
+  slot.innerHTML = id ?
+    `<div class="result">${label}</div>${rankTag || state ? `<div class="tags">${rankTag}${state}</div>` : ""}` :
+    `<span class="wait">${group ? "Ждём суффикс" : "Ждём префикс"}</span>`;
+  return slot;
+}
+
+function render() {
+  const [prefixes,suffixes] = rolls;
+  const prefix = prefixes[chosen[0]], second = secondRoll();
+  // Preserve the original calculator's packed order key and low-byte stat ID.
+  const fourth = suffixes.map(id => id && second ? predict(prefix,second,id) : 0);
+  const order = fourth.every(Boolean) ? [...fourth].sort((a,b) => a-b) : [];
+  for (const column of columns) column.replaceChildren(column.firstElementChild);
+  for (let row=0; row<3; row++) {
+    const id = prefixes[row];
+    columns[0].append(entry(0,row,false));
+    columns[1].append(output(0,id ? predict(id,0,0) : 0,chosen[0]===row,-1));
+    columns[2].append(entry(1,row,!second));
+    columns[3].append(output(1,fourth[row] & 255,!!second && chosen[1]===row,order.indexOf(fourth[row])));
+  }
+  byId("tip").textContent = !second
+    ? "Заполни три префикса и отметь взятый. Суффикс второго ролла определится автоматически."
+    : !suffixes.every(Boolean)
+      ? "Введи три новых суффикса из игры в третью колонку. Справа появятся прогнозы."
+      : chosen[1] < 0
+        ? "Отметь взятый суффикс в третьей колонке, чтобы выделить итоговый префикс."
+        : "В четвёртой колонке выделен прогноз для выбранного суффикса.";
+}
+
+function update(group,row,id,choose=false) {
+  const previous = secondRoll();
+  rolls[group][row] = id;
+  if (choose) chosen[group] = row;
+  if (!id && chosen[group] === row) chosen[group] = -1;
+  let conflict = false;
+  if (group===0 && previous!==secondRoll()) {
+    chosen[1] = -1;
+    const second = secondRoll();
+    const duplicate = rolls[1].indexOf(second);
+    if (second && duplicate >= 0) {
+      rolls[1][duplicate] = 0;
+      conflict = true;
+    }
+  }
+  render();
+  if (conflict) byId("tip").textContent = "Один суффикс совпал со вторым роллом. Заполни освободившуюся строку в третьей колонке.";
+  const target = columns[group*2].children[row+1];
+  target.querySelector(choose ? ".choice" : ".pick").focus({preventScroll:true});
+}
+
+function normalize(text) {
+  return text.toLowerCase().replaceAll("ё","е").replace(/[^a-zа-я0-9]+/g," ").trim();
+}
+
+function filterOptions() {
+  const {group,row} = editing;
+  const words = normalize(query.value).split(" ");
+  current = 0;
+  list.replaceChildren();
+  catalog[group].forEach((stat,id) => {
+    if (!stat || (group===1 && id===secondRoll())) return;
+    if (rolls[group].some((value,index) => index!==row && value===id)) return;
+    const text = normalize(stat.join(" "));
+    if (!words.every(word => text.includes(word))) return;
+    const button = document.createElement("button");
+    button.textContent = stat[0];
+    button.dataset.id = id;
+    if (!list.childElementCount) button.className = "focus";
+    list.append(button);
+  });
+  if (!list.childElementCount) list.innerHTML = "<p>Совпадений нет. Проверь выбранные свойства или сократи запрос.</p>";
+  list.scrollTop = 0;
+}
+
+function accept(button) {
+  if (!button?.dataset.id) return;
+  modal.close();
+  update(editing.group,editing.row,Number(button.dataset.id));
+}
+
+board.addEventListener("click", event => {
+  const action = event.target.closest("button")?.dataset.action;
+  if (!action) return;
+  const slot = event.target.closest(".slot");
+  const group = Number(slot.dataset.group), row = Number(slot.dataset.row);
+  if (action==="remove") return update(group,row,0);
+  if (action==="choose") return update(group,row,rolls[group][row],true);
+  editing = {group,row};
+  byId("title").textContent = (group ? "Суффикс" : "Префикс") + " · вариант " + (row+1);
+  query.value = "";
+  filterOptions();
+  modal.showModal();
+  query.focus();
+});
+query.oninput = filterOptions;
+query.onkeydown = event => {
+  const buttons = list.querySelectorAll("button");
+  if (!buttons.length) return;
+  if (event.key==="Enter") {
+    event.preventDefault();
+    accept(buttons[current]);
+  } else if (event.key==="ArrowDown" || event.key==="ArrowUp") {
+    event.preventDefault();
+    buttons[current].classList.remove("focus");
+    current = (current + (event.key==="ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+    buttons[current].classList.add("focus");
+    buttons[current].scrollIntoView({block:"nearest"});
+  }
+};
+list.onclick = event => accept(event.target.closest("button"));
+modal.querySelector(".close").onclick = () => modal.close();
+modal.onclick = event => {
+  if (event.target!==modal) return;
+  const box = modal.getBoundingClientRect();
+  if (event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) modal.close();
+};
+byId("reset").onclick = () => {
+  rolls.forEach(values => values.fill(0));
+  chosen.fill(-1);
+  render();
+};
+if (predict) render();
+</script>
+</body>
+</html>
