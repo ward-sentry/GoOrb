@@ -48,15 +48,15 @@ h2{font-size:20px;line-height:1.28;font-weight:600;letter-spacing:-.35px}
 .plus{display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid #405057;background:#1d2b31;border-radius:50%;font:19px/1 monospace;color:var(--accent)}
 .pick:disabled{opacity:.55}
 .bar{gap:5px}
-.choice{gap:8px;font-size:13px;color:var(--soft);padding:4px 2px}
-.choice:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid #819699}
-.choice[aria-pressed=true]:before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 3px #18352e}
-.second-option{width:100%;text-align:left;background:transparent}
-.second-option:hover{background-color:#213332}
-.second-option:focus-visible{outline-offset:-3px}
-.second-option:hover .choice,.second-option.active .choice{color:var(--mint)}
-.second-option.active .choice:before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 3px #18352e}
-.choice:hover,.choice[aria-pressed=true]{color:var(--mint)}
+.choice{gap:8px;justify-content:center;min-width:94px;border:1px solid #53656c;border-radius:7px;background:#1f2c33;color:#dce7ea;font-size:14px;font-weight:600;line-height:1.2;padding:8px 14px}
+.choice:before{content:"";width:13px;height:13px;border-radius:4px;border:1px solid #96aab2}
+.choice:not(:disabled):hover{background:#294239;border-color:var(--mint);color:var(--mint)}
+.choice[aria-pressed=true]{color:#102d25;background:var(--mint);border-color:var(--mint)}
+.choice[aria-pressed=true]:before{width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;border-radius:0;transform:rotate(45deg);margin:-3px 4px 0}
+.choice[aria-pressed=true]:hover{background:#b3f1db;color:#102d25}
+.choice:disabled,.remove:disabled{opacity:.5}
+.second-option .result{min-height:65px;align-items:center}
+.second-option .result:before{align-self:center}
 .remove{font-size:13px;color:var(--soft);padding:4px}
 .remove:hover{color:#ffb7a4}
 .result{font-size:15px;color:#e1e9ed;line-height:1.45;overflow-wrap:anywhere}
@@ -90,7 +90,7 @@ main{width:100%;padding:18px 10px}.brand{gap:7px}.brand svg{width:28px;height:35
 .hint{font-size:13px;margin:15px 3px;gap:7px}.hint:after,.badge,.foot:before,.foot:after{display:none}
 .board{gap:0 6px}.head{padding:12px 9px}.head small{font-size:11px}h2{font-size:17px}
 .slot{min-height:86px;padding:9px 7px;gap:4px}.pick{padding:9px 7px;min-height:48px;gap:5px}.pick.empty{gap:5px}.plus{width:16px;height:16px;font-size:14px}
-.pick,.result,.wait,.foot{font-size:12px}.result:before{display:none}.wait{padding:9px}.choice,.remove{font-size:11px;padding:7px 0}.choice{gap:4px}.tags{margin:0;gap:5px;flex-wrap:wrap;font-size:11px}.foot{margin:16px 8px}
+.pick,.result,.wait,.foot{font-size:12px}.result:before{display:none}.wait{padding:9px}.remove{font-size:11px;padding:7px 0}.choice{gap:5px;font-size:12px;padding:8px 6px;min-width:72px}.second-option .result{min-height:48px}.tags{margin:0;gap:5px;flex-wrap:wrap;font-size:11px}.foot{margin:16px 8px}
 }
 @media(max-width:370px){.brand svg,#reset svg,.plus{display:none}.remove{font-size:10px}.pick:after{display:none}}
 </style>
@@ -216,6 +216,11 @@ const rolls = [[0,0,0],[0,0,0]];
 const chosen = [-1,-1];
 let editing, current, second = 0;
 
+function takenButton(action,selected,blocked=false) {
+  return `<button class="choice" data-action="${action}" aria-pressed="${selected}"
+    title="${selected ? "Снять отметку" : "Отметить взятое свойство"}" ${blocked ? "disabled" : ""}>Взят</button>`;
+}
+
 function entry(group,row,blocked) {
   const id = rolls[group][row];
   const selected = chosen[group] === row;
@@ -232,24 +237,20 @@ function entry(group,row,blocked) {
       </button>
     </div>
     ${id ? `<div class="bar">
-      <button class="choice" data-action="choose" aria-pressed="${selected}" ${blocked ? "disabled" : ""}>
-        ${selected ? "Взят" : "Выбрать"}
-      </button>
+      ${takenButton("choose",selected,blocked)}
       <button class="remove" data-action="remove" ${blocked ? "disabled" : ""} aria-label="Убрать ${kinds[group]} ${row+1}">Убрать</button>
     </div>` : ""}`;
   return slot;
 }
 
 function secondOption(id) {
-  const button = document.createElement("button");
+  const slot = document.createElement("div");
   const selected = id === second;
-  button.className = "slot second-option" + (selected ? " active" : "");
-  button.dataset.action = "second";
-  button.dataset.id = id;
-  button.setAttribute("aria-pressed", String(selected));
-  button.innerHTML = `<span class="result">${catalog[1][id][0]}</span>
-    <span class="choice">${selected ? "Взят · отменить" : "Выбрать"}</span>`;
-  return button;
+  slot.className = "slot second-option" + (selected ? " active" : "");
+  slot.dataset.id = id;
+  slot.innerHTML = `<div class="result">${catalog[1][id][0]}</div>
+    <div class="bar">${takenButton("second",selected)}</div>`;
+  return slot;
 }
 
 function forecast(id,selected,rank) {
@@ -298,27 +299,27 @@ function render() {
 
   const tip = byId("tip");
   if (!ready) tip.textContent = "Введи все три префикса, чтобы увидеть варианты второго ролла.";
-  else if (!prefix) tip.textContent = "Отметь взятый префикс в первой колонке.";
-  else if (!second) tip.textContent = "Выбери взятый суффикс во второй колонке, чтобы открыть третий ролл.";
+  else if (!prefix) tip.textContent = "Нажми «Взят» под выбранным префиксом в первой колонке.";
+  else if (!second) tip.textContent = "Нажми «Взят» под суффиксом второго ролла, чтобы открыть третий.";
   else if (!fourth) tip.textContent = "Введи три новых суффикса из игры, чтобы увидеть прогнозы четвёртого ролла.";
-  else if (chosen[1] < 0) tip.textContent = "Отметь взятый суффикс в третьей колонке, чтобы выделить итоговый префикс.";
+  else if (chosen[1] < 0) tip.textContent = "Нажми «Взят» под суффиксом третьего ролла, чтобы выделить итоговый префикс.";
   else tip.textContent = "В четвёртой колонке выделен прогноз для выбранного суффикса.";
 }
 
 function selectSecond(id) {
   second = second === id ? 0 : id;
-  chosen[1] = -1;
   const duplicate = second ? rolls[1].indexOf(second) : -1;
+  if (!second || chosen[1] === duplicate) chosen[1] = -1;
   if (duplicate >= 0) rolls[1][duplicate] = 0;
   render();
   if (duplicate >= 0) byId("tip").textContent = "Этот суффикс уже был в третьем ролле. Заполни освободившуюся строку.";
-  columns[1].querySelector(`[data-id="${id}"]`).focus({preventScroll:true});
+  columns[1].querySelector(`[data-id="${id}"] .choice`).focus({preventScroll:true});
 }
 
 function update(group,row,id,choose=false) {
   const previous = rolls[group][row];
   rolls[group][row] = id;
-  if (choose) chosen[group] = row;
+  if (choose) chosen[group] = chosen[group] === row ? -1 : row;
   if (!id && chosen[group] === row) chosen[group] = -1;
   if (group===0 && previous!==id) {
     // The second roll is a manual choice from this exact set of three predictions.
