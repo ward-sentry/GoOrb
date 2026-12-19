@@ -51,6 +51,11 @@ h2{font-size:20px;line-height:1.28;font-weight:600;letter-spacing:-.35px}
 .choice{gap:8px;font-size:13px;color:var(--soft);padding:4px 2px}
 .choice:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid #819699}
 .choice[aria-pressed=true]:before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 3px #18352e}
+.second-option{width:100%;text-align:left;background:transparent}
+.second-option:hover{background-color:#213332}
+.second-option:focus-visible{outline-offset:-3px}
+.second-option:hover .choice,.second-option.active .choice{color:var(--mint)}
+.second-option.active .choice:before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 3px #18352e}
 .choice:hover,.choice[aria-pressed=true]{color:var(--mint)}
 .remove{font-size:13px;color:var(--soft);padding:4px}
 .remove:hover{color:#ffb7a4}
@@ -105,8 +110,8 @@ main{width:100%;padding:18px 10px}.brand{gap:7px}.brand svg{width:28px;height:35
 <section class="column" id="prefixes" aria-label="Ролл 1. Префиксы">
 <div class="head"><span class="badge" aria-hidden="true">I</span><div><span class="roll">РОЛЛ 1</span><h2>Префикс</h2><small>Введи три и отметь взятый</small></div></div>
 </section>
-<section class="column suffix" id="second" aria-label="Ролл 2. Прогноз суффиксов">
-<div class="head"><span class="badge" aria-hidden="true">II</span><div><span class="roll">РОЛЛ 2</span><h2>Суффикс</h2><small>По префиксу слева</small></div></div>
+<section class="column suffix" id="second" aria-label="Ролл 2. Выбор суффикса">
+<div class="head"><span class="badge" aria-hidden="true">II</span><div><span class="roll">РОЛЛ 2</span><h2>Суффикс</h2><small>Отметь взятый суффикс</small></div></div>
 </section>
 <section class="column suffix" id="suffixes" aria-label="Ролл 3. Суффиксы">
 <div class="head"><span class="badge" aria-hidden="true">III</span><div><span class="roll">РОЛЛ 3</span><h2>Суффикс</h2><small>Введи три и отметь взятый</small></div></div>
@@ -209,12 +214,7 @@ const columns = [...board.children];
 const kinds = ["префикс","суффикс"];
 const rolls = [[0,0,0],[0,0,0]];
 const chosen = [-1,-1];
-let editing, current;
-
-function secondRoll() {
-  const first = rolls[0][chosen[0]];
-  return first && rolls[0].every(Boolean) ? predict(first,0,0) : 0;
-}
+let editing, current, second = 0;
 
 function entry(group,row,blocked) {
   const id = rolls[group][row];
@@ -235,18 +235,29 @@ function entry(group,row,blocked) {
       <button class="choice" data-action="choose" aria-pressed="${selected}" ${blocked ? "disabled" : ""}>
         ${selected ? "Взят" : "Выбрать"}
       </button>
-      <button class="remove" data-action="remove" aria-label="Убрать ${kinds[group]} ${row+1}">Убрать</button>
+      <button class="remove" data-action="remove" ${blocked ? "disabled" : ""} aria-label="Убрать ${kinds[group]} ${row+1}">Убрать</button>
     </div>` : ""}`;
   return slot;
 }
 
-function output(group,id,selected,rank) {
+function secondOption(id) {
+  const button = document.createElement("button");
+  const selected = id === second;
+  button.className = "slot second-option" + (selected ? " active" : "");
+  button.dataset.action = "second";
+  button.dataset.id = id;
+  button.setAttribute("aria-pressed", String(selected));
+  button.innerHTML = `<span class="result">${catalog[1][id][0]}</span>
+    <span class="choice">${selected ? "Взят · отменить" : "Выбрать"}</span>`;
+  return button;
+}
+
+function forecast(id,selected,rank) {
   const slot = document.createElement("div");
   slot.className = "slot" + (selected ? " active" : "");
-  const label = catalog[1-group][id][0];
-  const rankTag = rank < 0 ? "" : `<span class="rank ${rank===0 ? "min" : ""}">${["MIN","MID","MAX"][rank]}</span>`;
-  const state = selected ? (group ? "✓ Итоговый прогноз" : "✓ По выбору в ролле 1") : "";
-  slot.innerHTML = `<div class="result">${label}</div>${rankTag || state ? `<div class="tags">${rankTag}${state}</div>` : ""}`;
+  slot.innerHTML = `<div class="result">${catalog[0][id][0]}</div>
+    <div class="tags"><span class="rank ${rank===0 ? "min" : ""}">${["MIN","MID","MAX"][rank]}</span>
+    ${selected ? "✓ Итоговый прогноз" : ""}</div>`;
   return slot;
 }
 
@@ -266,52 +277,55 @@ function waitFor(column, values, instruction) {
 
 function render() {
   const [prefixes,suffixes] = rolls;
-  const prefix = prefixes[chosen[0]], second = secondRoll();
+  const prefix = prefixes[chosen[0]];
   // Preserve the original calculator's packed order key and low-byte stat ID.
   const ready = prefixes.every(Boolean);
-  const fourth = second && suffixes.every(Boolean)
+  const fourth = prefix && second && suffixes.every(Boolean)
     ? suffixes.map(id => predict(prefix,second,id)) : null;
   const order = fourth && [...fourth].sort((a,b) => a-b);
   for (const column of columns) column.replaceChildren(column.firstElementChild);
   for (let row=0; row<3; row++) {
     const id = prefixes[row];
     columns[0].append(entry(0,row,false));
-    if (ready) columns[1].append(output(0,predict(id,0,0),chosen[0]===row,-1));
+    if (ready) columns[1].append(secondOption(predict(id,0,0)));
     columns[2].append(entry(1,row,!second));
-    if (fourth) columns[3].append(output(1,fourth[row] & 255,chosen[1]===row,order.indexOf(fourth[row])));
+    if (fourth) columns[3].append(forecast(fourth[row] & 255,chosen[1]===row,order.indexOf(fourth[row])));
   }
   if (!ready) waitFor(columns[1],prefixes,"Введи три префикса в первом ролле");
-  if (!second) waitFor(columns[3],null,"Сначала определи суффикс второго ролла");
+  if (!second) waitFor(columns[3],null,"Выбери суффикс во втором ролле");
+  else if (!prefix) waitFor(columns[3],null,"Отметь взятый префикс в первом ролле");
   else if (!fourth) waitFor(columns[3],suffixes,"Введи три суффикса в третьем ролле");
 
-  byId("tip").textContent = !ready
-    ? "Введи все три префикса, чтобы увидеть прогнозы второго ролла."
-    : !second
-      ? "Отметь взятый префикс. Суффикс второго ролла выберется автоматически."
-      : !fourth
-      ? "Введи все три новых суффикса из игры, чтобы увидеть прогнозы четвёртого ролла."
-      : chosen[1] < 0
-        ? "Отметь взятый суффикс в третьей колонке, чтобы выделить итоговый префикс."
-        : "В четвёртой колонке выделен прогноз для выбранного суффикса.";
+  const tip = byId("tip");
+  if (!ready) tip.textContent = "Введи все три префикса, чтобы увидеть варианты второго ролла.";
+  else if (!prefix) tip.textContent = "Отметь взятый префикс в первой колонке.";
+  else if (!second) tip.textContent = "Выбери взятый суффикс во второй колонке, чтобы открыть третий ролл.";
+  else if (!fourth) tip.textContent = "Введи три новых суффикса из игры, чтобы увидеть прогнозы четвёртого ролла.";
+  else if (chosen[1] < 0) tip.textContent = "Отметь взятый суффикс в третьей колонке, чтобы выделить итоговый префикс.";
+  else tip.textContent = "В четвёртой колонке выделен прогноз для выбранного суффикса.";
+}
+
+function selectSecond(id) {
+  second = second === id ? 0 : id;
+  chosen[1] = -1;
+  const duplicate = second ? rolls[1].indexOf(second) : -1;
+  if (duplicate >= 0) rolls[1][duplicate] = 0;
+  render();
+  if (duplicate >= 0) byId("tip").textContent = "Этот суффикс уже был в третьем ролле. Заполни освободившуюся строку.";
+  columns[1].querySelector(`[data-id="${id}"]`).focus({preventScroll:true});
 }
 
 function update(group,row,id,choose=false) {
-  const previous = secondRoll();
+  const previous = rolls[group][row];
   rolls[group][row] = id;
   if (choose) chosen[group] = row;
   if (!id && chosen[group] === row) chosen[group] = -1;
-  let conflict = false;
-  if (group===0 && previous!==secondRoll()) {
+  if (group===0 && previous!==id) {
+    // The second roll is a manual choice from this exact set of three predictions.
+    second = 0;
     chosen[1] = -1;
-    const second = secondRoll();
-    const duplicate = rolls[1].indexOf(second);
-    if (second && duplicate >= 0) {
-      rolls[1][duplicate] = 0;
-      conflict = true;
-    }
   }
   render();
-  if (conflict) byId("tip").textContent = "Один суффикс совпал со вторым роллом. Заполни освободившуюся строку в третьей колонке.";
   const target = columns[group*2].children[row+1];
   target.querySelector(choose ? ".choice" : ".pick").focus({preventScroll:true});
 }
@@ -326,7 +340,7 @@ function filterOptions() {
   current = 0;
   list.replaceChildren();
   catalog[group].forEach((stat,id) => {
-    if (!stat || (group===1 && id===secondRoll())) return;
+    if (!stat || (group===1 && id===second)) return;
     if (rolls[group].some((value,index) => index!==row && value===id)) return;
     const text = normalize(stat.join(" "));
     if (!words.every(word => text.includes(word))) return;
@@ -350,7 +364,9 @@ board.addEventListener("click", event => {
   const action = event.target.closest("button")?.dataset.action;
   if (!action) return;
   const slot = event.target.closest(".slot");
+  if (action==="second") return selectSecond(Number(slot.dataset.id));
   const group = Number(slot.dataset.group), row = Number(slot.dataset.row);
+  if (group===1 && !second) return;
   if (action==="remove") return update(group,row,0);
   if (action==="choose") return update(group,row,rolls[group][row],true);
   editing = {group,row};
@@ -385,6 +401,7 @@ modal.onclick = event => {
 byId("reset").onclick = () => {
   rolls.forEach(values => values.fill(0));
   chosen.fill(-1);
+  second = 0;
   render();
 };
 if (predict) render();
