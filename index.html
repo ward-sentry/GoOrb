@@ -57,8 +57,12 @@ h2{font-size:20px;line-height:1.28;font-weight:600;letter-spacing:-.35px}
 .result{font-size:15px;color:#e1e9ed;line-height:1.45;overflow-wrap:anywhere}
 .result:before{content:"→";align-self:flex-start;margin-right:10px;color:var(--accent)}
 .active .result{color:var(--mint);font-weight:600}
-.wait{color:#87979f;font-size:14px;text-align:center}
-.wait:before{content:"";display:inline-block;width:6px;height:6px;border:1px solid #60727a;transform:rotate(45deg);margin-right:10px;vertical-align:2px}
+.wait{grid-row:span 3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:15px;border-top:1px solid #2e3b40;color:#a0b0b7;text-align:center;font-size:14px}
+.wait p{max-width:210px}
+.progress{display:flex;align-items:center;gap:11px}
+.progress i{width:9px;height:9px;transform:rotate(45deg);border:1px solid #63747b;border-radius:1px}
+.progress .done{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px #daeac429}
+.wait strong{font:500 14px Consolas,monospace;color:var(--accent)}
 .tags{display:flex;align-items:center;gap:10px;margin-left:24px;color:var(--mint);font-size:12px}
 .rank{font:600 11px Consolas,monospace;letter-spacing:.8px;padding:3px 6px;border-radius:4px;background:#273642;color:#c5d6e8}
 .rank.min{color:var(--mint);background:#1c4339}
@@ -81,7 +85,7 @@ main{width:100%;padding:18px 10px}.brand{gap:7px}.brand svg{width:28px;height:35
 .hint{font-size:13px;margin:15px 3px;gap:7px}.hint:after,.badge,.foot:before,.foot:after{display:none}
 .board{gap:0 6px}.head{padding:12px 9px}.head small{font-size:11px}h2{font-size:17px}
 .slot{min-height:86px;padding:9px 7px;gap:4px}.pick{padding:9px 7px;min-height:48px;gap:5px}.pick.empty{gap:5px}.plus{width:16px;height:16px;font-size:14px}
-.pick,.result,.wait,.foot{font-size:12px}.result:before,.wait:before{display:none}.choice,.remove{font-size:11px;padding:7px 0}.choice{gap:4px}.tags{margin:0;gap:5px;flex-wrap:wrap;font-size:11px}.foot{margin:16px 8px}
+.pick,.result,.wait,.foot{font-size:12px}.result:before{display:none}.wait{padding:9px}.choice,.remove{font-size:11px;padding:7px 0}.choice{gap:4px}.tags{margin:0;gap:5px;flex-wrap:wrap;font-size:11px}.foot{margin:16px 8px}
 }
 @media(max-width:370px){.brand svg,#reset svg,.plus{display:none}.remove{font-size:10px}.pick:after{display:none}}
 </style>
@@ -209,7 +213,7 @@ let editing, current;
 
 function secondRoll() {
   const first = rolls[0][chosen[0]];
-  return first ? predict(first,0,0) : 0;
+  return first && rolls[0].every(Boolean) ? predict(first,0,0) : 0;
 }
 
 function entry(group,row,blocked) {
@@ -239,33 +243,53 @@ function entry(group,row,blocked) {
 function output(group,id,selected,rank) {
   const slot = document.createElement("div");
   slot.className = "slot" + (selected ? " active" : "");
-  const label = id ? catalog[1-group][id][0] : "";
+  const label = catalog[1-group][id][0];
   const rankTag = rank < 0 ? "" : `<span class="rank ${rank===0 ? "min" : ""}">${["MIN","MID","MAX"][rank]}</span>`;
   const state = selected ? (group ? "✓ Итоговый прогноз" : "✓ По выбору в ролле 1") : "";
-  slot.innerHTML = id ?
-    `<div class="result">${label}</div>${rankTag || state ? `<div class="tags">${rankTag}${state}</div>` : ""}` :
-    `<span class="wait">${group ? "Ждём суффикс" : "Ждём префикс"}</span>`;
+  slot.innerHTML = `<div class="result">${label}</div>${rankTag || state ? `<div class="tags">${rankTag}${state}</div>` : ""}`;
   return slot;
+}
+
+function waitFor(column, values, instruction) {
+  const panel = document.createElement("div");
+  panel.className = "wait";
+  if (values) {
+    const filled = values.filter(Boolean).length;
+    const dots = values.map(id => '<i class="' + (id ? 'done' : '') + '"></i>').join("");
+    panel.innerHTML = `<div class="progress" aria-hidden="true">${dots}</div><strong>${filled} / 3</strong>`;
+  }
+  const message = document.createElement("p");
+  message.textContent = instruction;
+  panel.append(message);
+  column.append(panel);
 }
 
 function render() {
   const [prefixes,suffixes] = rolls;
   const prefix = prefixes[chosen[0]], second = secondRoll();
   // Preserve the original calculator's packed order key and low-byte stat ID.
-  const fourth = suffixes.map(id => id && second ? predict(prefix,second,id) : 0);
-  const order = fourth.every(Boolean) ? [...fourth].sort((a,b) => a-b) : [];
+  const ready = prefixes.every(Boolean);
+  const fourth = second && suffixes.every(Boolean)
+    ? suffixes.map(id => predict(prefix,second,id)) : null;
+  const order = fourth && [...fourth].sort((a,b) => a-b);
   for (const column of columns) column.replaceChildren(column.firstElementChild);
   for (let row=0; row<3; row++) {
     const id = prefixes[row];
     columns[0].append(entry(0,row,false));
-    columns[1].append(output(0,id ? predict(id,0,0) : 0,chosen[0]===row,-1));
+    if (ready) columns[1].append(output(0,predict(id,0,0),chosen[0]===row,-1));
     columns[2].append(entry(1,row,!second));
-    columns[3].append(output(1,fourth[row] & 255,!!second && chosen[1]===row,order.indexOf(fourth[row])));
+    if (fourth) columns[3].append(output(1,fourth[row] & 255,chosen[1]===row,order.indexOf(fourth[row])));
   }
-  byId("tip").textContent = !second
-    ? "Заполни три префикса и отметь взятый. Суффикс второго ролла определится автоматически."
-    : !suffixes.every(Boolean)
-      ? "Введи три новых суффикса из игры в третью колонку. Справа появятся прогнозы."
+  if (!ready) waitFor(columns[1],prefixes,"Введи три префикса в первом ролле");
+  if (!second) waitFor(columns[3],null,"Сначала определи суффикс второго ролла");
+  else if (!fourth) waitFor(columns[3],suffixes,"Введи три суффикса в третьем ролле");
+
+  byId("tip").textContent = !ready
+    ? "Введи все три префикса, чтобы увидеть прогнозы второго ролла."
+    : !second
+      ? "Отметь взятый префикс. Суффикс второго ролла выберется автоматически."
+      : !fourth
+      ? "Введи все три новых суффикса из игры, чтобы увидеть прогнозы четвёртого ролла."
       : chosen[1] < 0
         ? "Отметь взятый суффикс в третьей колонке, чтобы выделить итоговый префикс."
         : "В четвёртой колонке выделен прогноз для выбранного суффикса.";
