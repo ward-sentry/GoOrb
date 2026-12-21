@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ward-sentry.github.io/GoOrb/sitemap.xml
