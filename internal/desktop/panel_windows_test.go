@@ -2,6 +2,7 @@ package desktop
 
 import (
 	"net/url"
+	"os"
 	"runtime"
 	"strings"
 	"testing"
@@ -281,32 +282,25 @@ func TestCompactFilterControls(t *testing.T) {
 		}
 	}
 }
-func TestCraftSwitch(t *testing.T) {
-	it, err := item.Parse(swordRU(t))
+
+func TestMagicBaseShowsPrefixOnOpen(t *testing.T) {
+	raw, err := os.ReadFile("../trade/testdata/impervious-cuirass.txt")
 	if err != nil {
 		t.Fatal(err)
 	}
-	a := application{ui: overlay{visible: true, canvas: canvas{dpi: 96}, box: rect{Bottom: 1000, Right: width}, search: trade.New(it)}}
-	u := &a.ui
-	u.search.Rows[0].Min = "215"
-	u.search.Mode = trade.Instant
+	it, err := item.Parse(string(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	u := overlay{search: trade.New(it), canvas: canvas{dpi: 96}, box: rect{Bottom: 1000, Right: width}}
 	u.arrangeFilters()
-	toggle := func() { a.click(craftLeft+12, u.controlsTop()+12) }
-	a.prices.link = "old"
-	toggle()
-	if !u.search.CraftBase || !u.search.SameBase || !u.search.LevelRow().Enabled || a.prices.link != "" || u.search.Mode != trade.Instant {
-		t.Fatal("failed to activate craft preset")
+	for _, line := range u.lines {
+		r := u.search.Rows[line.index]
+		if r.Kind == "explicit" && r.Enabled && r.Original() == 300 && line.tier.label == "Tier 1" && line.slider {
+			return
+		}
 	}
-	u.search.LevelRow().Min = "72"
-	u.search.PriceCurrency = "divine"
-	toggle()
-	if u.search.CraftBase || u.search.Rows[0].Min != "215" || u.search.PriceCurrency != "divine" {
-		t.Fatal("lost original search or currency")
-	}
-	toggle()
-	if u.search.LevelRow().Min != "72" {
-		t.Fatal("lost craft search edits")
-	}
+	t.Fatal("missing visible armour prefix", u.lines)
 }
 
 func TestScopeControls(t *testing.T) {

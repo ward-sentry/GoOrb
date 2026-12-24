@@ -2,7 +2,6 @@ package trade
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -154,7 +153,7 @@ func TestNormalPreset(t *testing.T) {
 		body, err := s.Payload()
 		if err != nil || !strings.Contains(string(body), `"rarity":{"option":"normal"}`) ||
 			!strings.Contains(string(body), `"ilvl":{"min":81}`) ||
-			!strings.Contains(string(body), fmt.Sprintf(`"rune_sockets":{"min":%d}`, n)) {
+			strings.Contains(string(body), `"rune_sockets"`) != (n > 2) {
 			t.Fatal(string(body), err)
 		}
 		s.LevelRow().Enabled = false
@@ -166,6 +165,44 @@ func TestNormalPreset(t *testing.T) {
 	s := New(item.Item{Base: "Slipstrike Vest", Rarity: "Normal"})
 	if s.LevelRow() != nil || len(s.Rows) != 0 {
 		t.Fatal("missing values should not create filters", s.Rows)
+	}
+}
+
+func TestBaseSocketExceptions(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		count int
+	}{
+		{"Abyssal Cuirass", 2}, {"Closed Helm", 1}, {"Runic Shortsword", 2},
+		{"Kalguuran Forgehammer", 3}, {"Grasping Ring", 1}, {"Ruby Ring", 0},
+	} {
+		for _, rarity := range []string{"Normal", "Magic", "Rare"} {
+			it := item.Item{Base: tc.name, Rarity: rarity, Sockets: tc.count}
+			if socketsSelected(it) {
+				t.Error("standard socket count selected", it)
+			}
+			it.Sockets++
+			if !socketsSelected(it) {
+				t.Error("extra socket ignored", it)
+			}
+		}
+	}
+}
+
+func TestExtraImplicitMatchesOnlyImplicitSource(t *testing.T) {
+	for _, rarity := range []string{"Normal", "Magic", "Rare"} {
+		it := item.Item{Base: "Ruby Ring", Class: "Rings", Rarity: rarity}
+		it.Mods = []item.Mod{
+			it.ParseMod("+25% to Fire Resistance", item.Mod{Kind: "implicit"}),
+			it.ParseMod("+22% to Cold Resistance", item.Mod{Kind: "implicit"}),
+		}
+		s := New(it)
+		body, err := s.Payload()
+		if err != nil || s.Rows[0].Enabled || !s.Rows[1].Enabled || s.Rows[1].FilterSource() != "implicit" ||
+			strings.Contains(string(body), "implicit.stat_3372524247") || !strings.Contains(string(body), "implicit.stat_4220027924") ||
+			strings.Contains(string(body), "explicit.stat_4220027924") {
+			t.Fatal(rarity, string(body), err)
+		}
 	}
 }
 
@@ -385,7 +422,7 @@ func TestPresetTolerance(t *testing.T) {
 		{"Tablets", "Magic", false, 100, "100"},
 		{"Relics", "Rare", false, 100, "100"},
 		{"Jewels", "Magic", false, 120, "120"},
-		{"Jewels", "Magic", false, 100, "90"},
+		{"Jewels", "Magic", false, 100, "98"},
 		{"Rings", "Magic", true, 100, "100"},
 	} {
 		m := item.Mod{IDs: []string{"explicit.stat_3299347043"}, Kind: "explicit", Better: 1, Value: &tc.value, Rolls: []item.Roll{{Value: tc.value, Range: &[2]float64{80, 120}}}}

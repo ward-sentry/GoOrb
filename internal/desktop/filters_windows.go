@@ -10,7 +10,7 @@ const (
 	thresholdLeft  = fieldMin - 6
 	controlsHeight = 34
 	collapseEnd    = margin + 160
-	craftLeft      = collapseEnd + 101
+	hiddenEnd      = collapseEnd + 101
 	modsLeft       = width - margin - 90
 	labelLeft      = margin + 28
 	scopeTop       = modeTop - 43

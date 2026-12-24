@@ -1,0 +1,14 @@
+Item Class: Body Armours
+Rarity: Magic
+Impervious Abyssal Cuirass
+--------
+Armour: 870 (augmented)
+--------
+Requires: Level 73, 121 (unmet) Str
+--------
+Sockets: S
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Impervious" (Tier: 1) — Armour }
++300(278-310) to Armour

@@ -276,7 +276,7 @@ func (a *application) pin() {
 	p := &application{
 		parent: a, hwnd: h, cfg: a.cfg, demo: a.demo, leagues: config.Leagues{Selected: a.leagues.Name()},
 		offerClient: a.offerClient, marketContext: a.marketContext, copyOrigin: a.copyOrigin,
-		ui: overlay{search: u.search, alternate: u.alternate, column: u.column, exchange: u.exchange, stash: u.stash, box: u.box, visible: true, hovered: -1},
+		ui: overlay{search: u.search, column: u.column, exchange: u.exchange, stash: u.stash, box: u.box, visible: true, hovered: -1},
 	}
 	pw, ph := u.px(width), u.px(pinHeight(len(a.prices.hits)))
 	if u.stash != nil {
@@ -336,7 +336,6 @@ func (p *application) unpin() {
 	}
 	a.copyOrigin = p.copyOrigin
 	a.display(p.ui.search, idleStatus)
-	a.ui.alternate = p.ui.alternate
 	if a.ui.visible && a.leagues.Name() == p.leagues.Name() {
 		p.moveListingsTo(a)
 		a.redraw()

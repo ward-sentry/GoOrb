@@ -56,7 +56,6 @@ type overlay struct {
 	limitSide                       rect
 	collapsed, showHidden, showMods bool
 	showWaystone                    bool
-	alternate                       *trade.Search
 	lines                           []filterLine
 	extra, more                     bool
 	filterCount                     string
@@ -204,7 +203,6 @@ func (a *application) display(s trade.Search, status string) {
 	u.offset = 0
 	u.collapsed, u.showHidden, u.showMods = false, false, false
 	u.showWaystone = true
-	u.alternate = nil
 	p := cursor()
 	if a.game != 0 && s.Item.Base != "" {
 		p = a.copyOrigin
@@ -334,7 +332,6 @@ func (a *application) hide() {
 	u.column, u.hoverColumn, u.hoverSource = nil, nil, nil
 	u.wheelField = nil
 	u.search = trade.Search{}
-	u.alternate = nil
 	u.lines = u.lines[:0]
 	u.exchange = ""
 	a.generation++

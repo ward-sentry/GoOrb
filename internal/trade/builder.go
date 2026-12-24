@@ -45,6 +45,9 @@ func (s *Search) addModifiers(used []HideReason) {
 			r := &s.Rows[j]
 			r.HiddenBy = s.modifierVisibility(m, *r, used[i])
 			r.Enabled = s.selectModifier(m, *r)
+			if r.Enabled && m.Kind == "implicit" {
+				r.anySource = false
+			}
 			if r.Local() || !r.Available() || s.exactSearch() {
 				continue
 			}

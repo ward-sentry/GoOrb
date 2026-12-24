@@ -73,7 +73,7 @@ func (s Search) LevelRow() *Row {
 }
 
 func New(it item.Item) Search {
-	return newSearch(it, false)
+	return newSearch(it, preferCraftBase(it))
 }
 
 // Craft and inherent exact searches share scope and recommendation rules.

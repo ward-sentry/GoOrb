@@ -328,6 +328,11 @@ func Parse(text string) (Item, error) {
 func metadata(s string) Mod {
 	m := Mod{Kind: "explicit"}
 	header, _, _ := strings.Cut(strings.Trim(s, "{}"), " — ")
+	// Only the leading descriptor identifies the source. Affix names
+	// ("of the Enchanter") and tags ("Чары") can contain source words.
+	if i := strings.IndexAny(header, "\"«“("); i >= 0 {
+		header = header[:i]
+	}
 	switch strings.TrimSpace(header) {
 	case "Corruption Enhancement":
 		m.Kind, m.CorruptionEnhancement = "enchant", true
@@ -335,11 +340,11 @@ func metadata(s string) Mod {
 		m.Kind = "enchant"
 	}
 	for _, a := range []string{"Prefix", "Suffix"} {
-		if strings.Contains(s, a) {
+		if strings.Contains(header, a) {
 			m.Affix = a
 		}
 	}
-	lower := strings.ToLower(s)
+	lower := strings.ToLower(header)
 	for _, kind := range kinds {
 		if strings.Contains(lower, kind) {
 			m.Kind = kind

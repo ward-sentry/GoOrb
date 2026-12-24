@@ -87,15 +87,36 @@ func TestNormalClipboardBases(t *testing.T) {
 	}
 }
 
+func TestEnchanterSpellSuffix(t *testing.T) {
+	s := clipboardSample(t, "oblivion-rosary")
+	const id = "explicit.stat_124131830"
+	for i := range s.Rows {
+		r := &s.Rows[i]
+		if r.Label != "+2 to Level of all Spell Skills" {
+			continue
+		}
+		if r.Kind != "explicit" || r.Tier != 2 || r.Secondary() || !r.Available() || r.ColumnKey() != id {
+			t.Fatalf("unselectable spell suffix: %+v", r)
+		}
+		r.Enabled = true
+		body, err := s.Payload()
+		if err != nil || !strings.Contains(string(body), id+`","value":{"min":2}`) {
+			t.Fatal(string(body), err)
+		}
+		return
+	}
+	t.Fatal("missing spell suffix")
+}
+
 func TestRareClipboardAffixes(t *testing.T) {
 	s := clipboardSample(t, "vengeance-nail")
-	if s.Item.Prefixes != 3 || s.Item.Suffixes != 2 || !s.Item.Fractured || !s.CanCraftBase() {
+	if s.Item.Prefixes != 3 || s.Item.Suffixes != 2 || !s.Item.Fractured || s.CraftBase {
 		t.Fatal(s.Item)
 	}
 	sampleRoll(t, s, totalElemental, 70)
 	sampleRoll(t, s, totalCold, 38)
 	sampleRoll(t, s, totalAllRes, 16)
-	if !sampleRoll(t, s.BaseSearch(), emptySuffix, 1).Enabled {
+	if !sampleRoll(t, newSearch(s.Item, true), emptySuffix, 1).Enabled {
 		t.Error("empty suffix not selected")
 	}
 	s = clipboardSample(t, "chimeric-core")

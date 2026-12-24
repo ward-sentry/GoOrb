@@ -48,22 +48,19 @@ func levelCap(category string) int {
 	return 82
 }
 
-func (s Search) CanCraftBase() bool {
-	it, c := s.Item, s.Category()
-	if (it.Rarity != "Rare" && it.Rarity != "Magic") || c == "" || exactPreset(it) || !modifiable(it) || it.Quality == 20 {
+func preferCraftBase(it item.Item) bool {
+	c := categoryFor(it)
+	if c == "" || exactPreset(it) || c == "flask.charm" {
 		return false
 	}
-	return it.Fractured || it.Quality > 20 || socketsSelected(it) || c == "jewel" && it.Rarity == "Magic" || it.Level > 0 && it.Level >= levelCap(c)-15
-}
-
-func (s Search) BaseSearch() Search {
-	if !s.CanCraftBase() {
-		return s
+	if it.Rarity == "Magic" {
+		return true
 	}
-	base := newSearch(s.Item, true)
-	base.Mode, base.PriceCurrency = s.Mode, s.PriceCurrency
-	base.SetBounds(s.Bounds)
-	return base
+	if it.Rarity != "Rare" || !it.Fractured || !modifiable(it) || it.Quality == 20 || it.Prefixes+it.Suffixes != 1 {
+		return false
+	}
+	p, q := freeSlots(it, c)
+	return p >= 0 && q >= 0 && p+q > 0
 }
 
 const (

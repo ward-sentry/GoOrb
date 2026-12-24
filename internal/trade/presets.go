@@ -70,7 +70,12 @@ func physicalWeapon(it item.Item) bool {
 // Extra sockets add value even on uncorrupted crafting bases. Uniques
 // can have their own socket counts, independent of the base type.
 func socketsSelected(it item.Item) bool {
-	if it.Rarity == "Normal" || it.Corrupted {
+	if it.Rarity != "Unique" {
+		if sockets, known := it.BaseSockets(); known {
+			return it.Sockets > sockets
+		}
+	}
+	if it.Corrupted && it.Rarity != "Normal" && it.Rarity != "Magic" {
 		return true
 	}
 	if it.Sockets < 2 || it.Rarity == "Unique" {

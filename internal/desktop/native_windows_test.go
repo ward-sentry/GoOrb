@@ -257,10 +257,6 @@ func TestNativeOverlay(t *testing.T) {
 	primary.Decimal = false
 	app.present(swordRU(t))
 	u.search.Rows[0].Min = "215"
-	app.click(u.px(craftLeft+12), u.px(u.controlsTop()+12))
-	if !u.search.CraftBase {
-		t.Fatal("missing craft mode before pin")
-	}
 	checkPinnedWindows(t)
 	app.present("invalid")
 	if u.search.Item.Base != "" || len(u.search.Rows) != 0 {

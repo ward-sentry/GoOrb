@@ -152,18 +152,7 @@ func (a *application) click(x, y int) {
 			return
 		case x >= modsLeft:
 			u.showMods = !u.showMods
-		case x >= craftLeft && u.search.CanCraftBase():
-			a.clearOffers()
-			if u.alternate == nil {
-				base := u.search.BaseSearch()
-				u.alternate = &base
-			}
-			u.alternate.Mode, u.alternate.PriceCurrency = u.search.Mode, u.search.PriceCurrency
-			u.search, *u.alternate = *u.alternate, u.search
-			u.showHidden = false
-			u.wheelField = nil
-			a.restoreColumn()
-		case u.extra && x < craftLeft:
+		case u.extra && x < hiddenEnd:
 			u.showHidden = !u.showHidden
 		default:
 			return

@@ -92,11 +92,15 @@ func TestSourceBadgeClick(t *testing.T) {
 					t.Fatal("missing or overlapping badge", b)
 				}
 				r := &u.search.Rows[l.index]
+				initial, toggled := "any", kind
+				if kind == "implicit" {
+					initial, toggled = kind, "any"
+				}
 				r.Enabled = false
 				a.prices.link = "old"
 				x, y := int(b.Left)+1, int(b.Top)+7
 				a.clickFilter(x, y, false)
-				if !r.Enabled || r.FilterSource() != kind || a.prices.link != "" {
+				if !r.Enabled || r.FilterSource() != toggled || a.prices.link != "" {
 					t.Fatal(dpi, r)
 				}
 				u.drawRow(&u.lines[0])
@@ -104,7 +108,7 @@ func TestSourceBadgeClick(t *testing.T) {
 					t.Fatal(dpi, lang, kind, b, l.sourceBox)
 				}
 				a.clickFilter(x, y, false)
-				if r.FilterSource() != "any" || !r.Enabled {
+				if r.FilterSource() != initial || !r.Enabled {
 					t.Fatal(dpi, r)
 				}
 			}

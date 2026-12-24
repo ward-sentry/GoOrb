@@ -7,6 +7,42 @@ import (
 	"github.com/ward-sentry/GoOrb/internal/item"
 )
 
+func TestMagicCraftBaseDefault(t *testing.T) {
+	s := clipboardSample(t, "impervious-cuirass")
+	it := s.Item
+	if !s.CraftBase || !s.SameBase || s.Rarity != Magic || it.Base != "Abyssal Cuirass" || !s.LevelRow().Enabled || s.LevelRow().Min != "79" {
+		t.Fatalf("unexpected scope: %+v", s)
+	}
+	key := strings.Join(it.Mods[0].IDs, ",")
+	mod := sampleRoll(t, s, key, 300)
+	slot := sampleRoll(t, s, emptySuffix, 1)
+	if mod.Secondary() || !mod.Enabled || mod.Tier != 1 || slot.Secondary() || !slot.Enabled || sampleRoll(t, s, "rune_sockets", 1).Enabled {
+		t.Fatal(s.Rows)
+	}
+	body, err := s.Payload()
+	if err != nil || !strings.Contains(string(body), emptySuffix) || !strings.Contains(string(body), "stat_3484657501") || strings.Contains(string(body), `"ar":`) {
+		t.Fatal(string(body), err)
+	}
+	it.Prefixes = 0
+	it.Quality = 20
+	it.Level = 12
+	plain := New(it)
+	if !plain.CraftBase || !sampleRoll(t, plain, key, 300).Enabled {
+		t.Fatal(plain.Rows)
+	}
+	for _, row := range plain.Rows {
+		if row.Kind == "affix" {
+			t.Fatal("cannot infer an empty suffix without affix metadata")
+		}
+	}
+	it.Prefixes, it.Suffixes = 1, 1
+	it.Mods = append(it.Mods, it.ParseMod("+25% to Fire Resistance", item.Mod{Kind: "explicit", Tier: 2}))
+	full := New(it)
+	if !full.CraftBase || !sampleRoll(t, full, key, 300).Enabled || !sampleRoll(t, full, strings.Join(it.Mods[1].IDs, ","), 25).Enabled {
+		t.Fatal(full.Rows)
+	}
+}
+
 func TestCraftBaseAffixes(t *testing.T) {
 	it, err := item.Parse(`Item Class: Rings
 Rarity: Rare
@@ -24,15 +60,15 @@ Item Level: 85
 		t.Fatal(it, err)
 	}
 	s := New(it)
-	if !s.CanCraftBase() {
-		t.Fatal("missing crafting preset")
+	if s.CraftBase {
+		t.Fatal("ordinary rare equipment should use totals")
 	}
 	for _, r := range s.Rows {
 		if r.Kind == "affix" && (r.Enabled || !r.Secondary()) {
 			t.Fatal(r)
 		}
 	}
-	base := s.BaseSearch()
+	base := newSearch(s.Item, true)
 	body, err := base.Payload()
 	if err != nil || !base.SameBase || !base.CraftBase || base.LevelRow().Min != "82" || !strings.Contains(string(body), emptyAffix+`","value":{"min":4}`) || strings.Contains(string(body), totalLife) {
 		t.Fatal(string(body), err)
@@ -42,7 +78,7 @@ Item Level: 85
 		want string
 	}{{3, 2, emptySuffix}, {2, 3, emptyPrefix}, {3, 3, ""}, {0, 0, ""}} {
 		it.Prefixes, it.Suffixes = tc.p, tc.q
-		base = New(it).BaseSearch()
+		base = newSearch(it, true)
 		var got string
 		for _, r := range base.Rows {
 			if r.Kind == "affix" && r.Enabled {
@@ -54,7 +90,7 @@ Item Level: 85
 		}
 	}
 	it.Corrupted = true
-	if New(it).CanCraftBase() {
+	if New(it).CraftBase {
 		t.Fatal("corrupted crafting base")
 	}
 }
@@ -105,6 +141,7 @@ func TestEquipmentCoverage(t *testing.T) {
 		t.Fatal("hidden without a matching total")
 	}
 	it.Rarity = "Normal"
+	it.Base = "Closed Helm"
 	it.Level = 81
 	it.Mods = []item.Mod{item.ParseMod("+10 to Dexterity", item.Mod{Kind: "implicit"})}
 	s = New(it)

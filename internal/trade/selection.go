@@ -10,15 +10,15 @@ func (s Search) selectModifier(m item.Mod, r Row) bool {
 	if !r.Available() || r.Local() || categoryFor(s.Item) == "map" {
 		return false
 	}
+	if m.Kind == "implicit" {
+		return s.Item.Rarity != "Unique" && s.Item.ExtraImplicit(m)
+	}
 	if s.exactSearch() {
 		return exactModEnabled(s.Item, m, s.CraftBase)
 	}
 	return m.Kind == "skill" && r.Numeric() && r.Original() >= skillThreshold
 }
 func exactModEnabled(it item.Item, m item.Mod, craft bool) bool {
-	if m.Kind == "implicit" {
-		return (craft || it.Rarity == "Normal") && !it.Fractured
-	}
 	if craft {
 		switch m.Kind {
 		case "explicit":

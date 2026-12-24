@@ -41,7 +41,7 @@ func TestAnyMatchingRoll(t *testing.T) {
 	s := New(it)
 	s.Rows = s.Rows[:1]
 	r := &s.Rows[0]
-	r.Enabled = true
+	r.ToggleSource()
 	x := Listing{Online: true, Instant: true, base: it.Base, rarity: it.Rarity, values: map[string]*float64{
 		"implicit.stat_3299347043": new(10.0), "explicit.stat_3299347043": new(95.0),
 	}}
@@ -72,7 +72,7 @@ func TestAnyFracturedPreset(t *testing.T) {
 	s.Rows = s.Rows[:1]
 	r := &s.Rows[0]
 	x := Listing{Online: true, Instant: true, base: it.Base, rarity: it.Rarity, fractured: true, values: map[string]*float64{"fractured.stat_3299347043": new(95.0)}}
-	for _, anySource := range []bool{false, true} {
+	for _, anySource := range []bool{true, false} {
 		r.ToggleSource()
 		r.Min, r.Max = "80", ""
 		body, err := s.Payload()
@@ -87,7 +87,7 @@ func TestAnySameSourcesAcrossLanguages(t *testing.T) {
 		it := item.Item{Base: "Ruby Ring", Class: "Rings", Rarity: "Rare"}
 		it.Mods = []item.Mod{it.ParseMod(text, item.Mod{Kind: "implicit"})}
 		s := New(it)
-		s.Rows[0].Enabled = true
+		s.Rows[0].ToggleSource()
 		body, err := s.Payload()
 		if err != nil {
 			t.Fatal(err)

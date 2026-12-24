@@ -174,9 +174,6 @@ func (a *application) drawFilters() {
 	if u.extra {
 		u.drawToggle(collapseEnd+6, y, lang.Text("Hidden", "Скрытые"), u.showHidden)
 	}
-	if u.search.CanCraftBase() {
-		u.drawToggle(craftLeft+8, y, lang.Text("Craft", "Крафт"), u.search.CraftBase)
-	}
 	u.drawToggle(modsLeft+12, y, lang.Text("Mods", "Моды"), u.showMods)
 }
 

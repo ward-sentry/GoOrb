@@ -30,7 +30,7 @@ func TestBaseRecommendationsKeepOriginal(t *testing.T) {
 		it.Mods = []item.Mod{it.ParseMod("+25(20-30)% to Fire Resistance", item.Mod{Kind: "implicit"})}
 		s := New(it)
 		if rarity != "Normal" {
-			s = s.BaseSearch()
+			s = newSearch(s.Item, true)
 		}
 		for _, tc := range []struct {
 			mode      BoundMode
@@ -60,7 +60,7 @@ func TestCancelledTotalKeepsSources(t *testing.T) {
 }
 
 func TestListingAffixCounts(t *testing.T) {
-	s := New(item.Item{Class: "Rings", Base: "Ruby Ring", Rarity: "Rare", Level: 82, Prefixes: 3, Suffixes: 2}).BaseSearch()
+	s := newSearch(item.Item{Class: "Rings", Base: "Ruby Ring", Rarity: "Rare", Level: 82, Prefixes: 3, Suffixes: 2}, true)
 	for _, tc := range []struct {
 		extended string
 		ok       bool

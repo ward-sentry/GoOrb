@@ -10,6 +10,20 @@ import (
 //go:embed testdata/sword-ru.txt
 var swordRU string
 
+func TestModifierSourceIgnoresNameAndTags(t *testing.T) {
+	for header, want := range map[string]string{
+		`{ Суффикс "чародея" (Уровень: 2) — Чары, Камень }`:             "explicit",
+		`{ Suffix Modifier "of the Rune" (Tier: 2) }`:                   "explicit",
+		`{ Crafted Suffix Modifier "of the Enchanter" (Tier: 2) }`:      "crafted",
+		`{ Fractured Crafted Suffix Modifier "of the Rune" (Tier: 2) }`: "fractured",
+	} {
+		m := metadata(russianMetadata.Replace(header))
+		if m.Kind != want || m.Affix != "Suffix" || m.Tier != 2 {
+			t.Errorf("%s: %+v", header, m)
+		}
+	}
+}
+
 func TestGrantedSkillTemplates(t *testing.T) {
 	for line := range strings.Lines(skillTemplates) {
 		f := strings.Split(strings.TrimSpace(line), "\t")

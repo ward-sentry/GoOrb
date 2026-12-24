@@ -1,0 +1,22 @@
+Item Class: Amulets
+Rarity: Rare
+Oblivion Rosary
+Solar Amulet
+--------
+Requires: Level 56
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++11(10-15) to Spirit
+--------
+{ Prefix Modifier "Baronness'" (Tier: 4) }
++36(34-37) to Spirit
+{ Prefix Modifier "Rotund" (Tier: 3) — Life }
++108(100-119) to maximum Life
+{ Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++36(36-40)% to Cold Resistance
+{ Suffix Modifier "of the Enchanter" (Tier: 2) — Caster, Gem }
++2 to Level of all Spell Skills
+{ Suffix Modifier "of Raiding" (Tier: 2) }
+11(11-14)% increased Rarity of Items found
