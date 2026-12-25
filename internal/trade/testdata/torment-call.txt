@@ -1,0 +1,33 @@
+Item Class: Staves
+Rarity: Rare
+Torment Call
+Sanctified Staff
+--------
+Requires: Level 64, 102 Int
+--------
+Sockets: S S
+--------
+Item Level: 82
+--------
+60% increased Spell Damage (rune)
++1 to Level of all Spell Skills (rune)
+--------
+Grants Skill: Level 13 Consecrate (Max Level 19)
+--------
+{ Prefix Modifier "Winter's" (Tier: 1) — Elemental, Cold, Caster, Gem }
++4(5) to Level of all Cold Spell Skills
+{ Prefix Modifier "Flamebound" (Tier: 1) — Damage, Elemental, Fire }
+Gain 47(55-60)% of Damage as Extra Fire Damage
+{ Prefix Modifier "Runic" (Tier: 1) }
+108(88-99)% more Spell Damage
+{ Fractured Suffix Modifier "of the Savant" (Tier: 2) — Attribute }
++28(28-30) to Intelligence
+{ Desecrated Suffix Modifier "of Decline" (Tier: 2) — Elemental, Fire, Cold, Lightning }
+28(25-40)% increased Exposure Effect
+{ Crafted Suffix Modifier "of the Stars" (Tier: 1) }
+Gain 11(11-16)% of Elemental Damage as Extra Cold Damage
+40(39-47)% increased Cast Speed
+--------
+Sanctified
+--------
+Fractured Item

@@ -54,6 +54,10 @@ func (p *pricesPanel) nextOffers() market.Offers {
 }
 
 func (a *application) needsOffers() bool {
+	// Repeating an unchanged rejected query on hover just consumes quota.
+	if errors.Is(a.prices.offerError, market.ErrSearchRejected) {
+		return false
+	}
 	o := a.prices.nextOffers()
 	return a.remoteOffers() && a.cancelOffers == nil && (!o.Fresh() || o.Pending())
 }

@@ -128,6 +128,23 @@ func (a *application) listingStatus() listingStatus {
 		return listingStatus{tr("Ready", "Готов к поиску"), tr("Search available again", "Поиск снова доступен"), tr("Hover again or click Refresh.", "Наведи курсор снова или нажми «Обновить»"), dim}
 	case p.offerError != nil:
 		switch {
+		case errors.Is(p.offerError, market.ErrSearchRejected):
+			title := tr("Trade did not accept this search", "Трейд отклонил запрос")
+			hint := tr("Check the league and filters.", "Проверь лигу и фильтры.")
+			if errors.Is(p.offerError, market.ErrSearchComplex) {
+				title = tr("Too many filter combinations", "Слишком много сочетаний фильтров")
+				hint = tr("Remove a filter.", "Сними один из фильтров.")
+				for _, r := range a.ui.search.Rows {
+					if r.Enabled && r.FilterSource() == "any" {
+						hint = tr("Select a source instead of Any or remove a filter.", "Выбери источник вместо «Любой» или сними фильтр.")
+						break
+					}
+				}
+			}
+			if a.parent != nil {
+				hint = tr("Unpin the window to edit filters.", "Открепи окно, чтобы изменить фильтры.")
+			}
+			return listingStatus{tr("Filters", "Фильтры"), title, hint, listingAmber}
 		case errors.Is(p.offerError, context.DeadlineExceeded) && !p.request.Started.IsZero():
 			return listingStatus{tr("Timed out", "Тайм-аут"), requestLabel(p.request) + " · " + p.request.Host, tr("No response in time. Click Refresh to retry.", "Ответ не пришёл вовремя. Нажми «Обновить»"), red}
 		case errors.Is(p.offerError, market.ErrQueueBusy):
@@ -138,12 +155,12 @@ func (a *application) listingStatus() listingStatus {
 			return listingStatus{tr("Access denied", "Нет доступа"), tr("The trade service denied the request", "Сервис отклонил запрос"), tr("Open Trade ↗ in your browser.", "Открой лоты в браузере через «Трейд» ↗"), red}
 		}
 		if a.parent != nil {
-			return listingStatus{tr("Loading failed", "Ошибка загрузки"), tr("Could not update prices", "Не удалось обновить цены"), tr("Click Refresh to try again.", "Нажми «Обновить», чтобы повторить"), red}
+			return listingStatus{tr("Retry", "Повторить"), tr("Prices have not updated", "Цены не обновились"), tr("Click Refresh to try again.", "Нажми «Обновить», чтобы повторить"), listingAmber}
 		}
 		if p.offers.More() && !p.nextOffers().Pending() {
-			return listingStatus{tr("Loading failed", "Ошибка загрузки"), tr("Could not load prices", "Не удалось загрузить цены"), tr("Scroll down to retry.", "Прокрути вниз, чтобы повторить"), red}
+			return listingStatus{tr("Retry", "Повторить"), tr("The next page is unavailable", "Следующая страница недоступна"), tr("Scroll down to retry.", "Прокрути вниз, чтобы повторить"), listingAmber}
 		}
-		return listingStatus{tr("Loading failed", "Ошибка загрузки"), tr("Could not load listings", "Не удалось получить лоты"), tr("Move the cursor away and hover again to retry.", "Уведи курсор и наведи снова для повтора"), red}
+		return listingStatus{tr("Retry", "Повторить"), tr("Listings are temporarily unavailable", "Лоты временно недоступны"), tr("Move the cursor away and hover again to retry.", "Уведи курсор и наведи снова для повтора"), listingAmber}
 	case p.link == "":
 		if p.hover {
 			return listingStatus{tr("Starting soon", "Перед поиском"), tr("Keep the cursor here to search", "Курсор в зоне поиска"), tr("Search starts after 0.4 seconds.", "Через 0,4 с начнётся поиск лотов"), listingBlue}

@@ -205,6 +205,27 @@ func TestListingSourceOnStartup(t *testing.T) {
 	}
 }
 
+func TestComplexListingStatus(t *testing.T) {
+	it := item.Item{Class: "Staves", Base: "Sanctified Staff", Rarity: "Rare"}
+	it.Mods = []item.Mod{it.ParseMod("40(39-47)% increased Cast Speed", item.Mod{Kind: "crafted"})}
+	a := application{offerClient: market.New()}
+	a.ui.search = trade.New(it)
+	a.ui.search.Rows[0].Enabled = true
+	a.prices.link = "test"
+	a.finishOffers(marketResult{err: market.ErrSearchComplex})
+	if s := a.listingStatus(); s.color != listingAmber || !strings.Contains(s.hint, "Any") || a.needsOffers() {
+		t.Fatal(s)
+	}
+	a.ui.search.Rows[0].ToggleSource()
+	if s := a.listingStatus(); strings.Contains(s.hint, "Any") {
+		t.Fatal(s)
+	}
+	a.clearOffers()
+	if !a.needsOffers() {
+		t.Fatal("filter edit did not allow a new search")
+	}
+}
+
 func TestListingStatus(t *testing.T) {
 	a := application{clientLanguage: item.Russian}
 	a.prices.hover = true
@@ -215,7 +236,7 @@ func TestListingStatus(t *testing.T) {
 	a.offerClient = market.New()
 	a.prices.link = "test"
 	a.prices.offers.Fetched = time.Now()
-	if s := a.listingStatus(); s.badge != "Нет лотов" {
+	if s := a.listingStatus(); s.badge != "Нет лотов" || s.color != dim {
 		t.Fatal(s)
 	}
 	for err, want := range map[error]string{market.ErrDenied: "Нет доступа", market.ErrLimited: "Повторить"} {

@@ -36,6 +36,26 @@ func TestConcurrentOfferSlots(t *testing.T) {
 	}
 }
 
+func TestRejectedTradeSearch(t *testing.T) {
+	for _, tc := range []struct {
+		body string
+		want error
+	}{
+		{`{"error":{"message":"Query is too complex. Please reduce the amount of filters used.\nLogging in will increase this limit."}}`, ErrSearchComplex},
+		{`{"error":{"message":"Invalid league"}}`, ErrSearchRejected},
+		{"<html>Bad request</html>", ErrSearchRejected},
+	} {
+		c := New()
+		c.http.Transport = roundTrip(func(*http.Request) (*http.Response, error) {
+			return &http.Response{StatusCode: http.StatusBadRequest, Body: io.NopCloser(strings.NewReader(tc.body))}, nil
+		})
+		_, err := c.SearchOffers(t.Context(), TradeURL, "Standard", nil, nil)
+		if err != tc.want || !errors.Is(err, ErrSearchRejected) {
+			t.Errorf("%s: got %v, want %v", tc.body, err, tc.want)
+		}
+	}
+}
+
 func TestOffersLimits(t *testing.T) {
 	for _, base := range []string{"", "https://user:pass@somewhere.invalid", "http://example.org", "https://example.org?q=x", "file:///tmp"} {
 		if ValidateSource(base) == nil {

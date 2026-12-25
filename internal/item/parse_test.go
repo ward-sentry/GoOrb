@@ -157,6 +157,10 @@ func TestLiteralNumbersAndRanges(t *testing.T) {
 		value          float64
 	}{
 		{"+12(10-15) to Armour per 1 Spirit", "rune", "rune.stat_1197632982", 1, 12},
+		{"+14(12) to Armour per 1 Spirit", "rune", "rune.stat_1197632982", 1, 14},
+		{"-12(-10) to Deflection Rating per 10 maximum Runic Ward", "rune", "rune.stat_282990844", 1, -12},
+		{"5(4) to 11(9-12) Fire Thorns damage per 100 maximum Life", "explicit", "explicit.stat_287294012", 2, 8},
+		{"+4(5) к уровню всех камней умений чар холода", "explicit", "explicit.stat_2254480358", 1, 4},
 		{"-12 to Deflection Rating per 10 maximum Runic Ward", "rune", "rune.stat_282990844", 1, -12},
 		{"5(4-6) to 11(9-12) Fire Thorns damage per 100 maximum Life", "explicit", "explicit.stat_287294012", 2, 8},
 		{"Attacks with this Weapon have Added Cold Damage equal to 2% to 6% of maximum Mana", "explicit", "explicit.stat_566086661", 2, 4},

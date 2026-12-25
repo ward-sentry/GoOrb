@@ -87,6 +87,28 @@ func TestNormalClipboardBases(t *testing.T) {
 	}
 }
 
+func TestSanctifiedSpellRoll(t *testing.T) {
+	s := clipboardSample(t, "torment-call")
+	const id = "explicit.stat_2254480358"
+	for i := range s.Rows {
+		r := &s.Rows[i]
+		if r.SourceText != "+4(5) to Level of all Cold Spell Skills" {
+			continue
+		}
+		if !s.Item.Sanctified || r.ColumnKey() != id || r.Secondary() || r.Tier != 1 ||
+			r.Original() != 4 || r.Range == nil || *r.Range != [2]float64{4, 5} {
+			t.Fatalf("incorrect sanctified roll: %+v", r)
+		}
+		r.Enabled = true
+		body, err := s.Payload()
+		if err != nil || !strings.Contains(string(body), id+`","value":{"min":4}`) {
+			t.Fatal(string(body), err)
+		}
+		return
+	}
+	t.Fatal("missing cold spell prefix")
+}
+
 func TestEnchanterSpellSuffix(t *testing.T) {
 	s := clipboardSample(t, "oblivion-rosary")
 	const id = "explicit.stat_124131830"

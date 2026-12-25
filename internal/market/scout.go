@@ -28,6 +28,8 @@ const endpoint = "https://" + ScoutHost + "/poe2/Leagues"
 
 var ErrLimited = errors.New("market rate limit")
 var ErrDenied = errors.New("market access denied")
+var ErrSearchRejected = errors.New("trade search rejected (HTTP 400)")
+var ErrSearchComplex = fmt.Errorf("%w: query too complex", ErrSearchRejected)
 var ErrNoPrice = errors.New("no matching market price")
 
 type Client struct {
@@ -127,6 +129,16 @@ func (c *Client) do(req *http.Request, endpoint RateEndpoint, policy requestPoli
 	}
 	if resp.StatusCode == http.StatusTooManyRequests {
 		return ErrLimited
+	}
+	if endpoint == RateSearch && resp.StatusCode == http.StatusBadRequest {
+		var reply struct {
+			Error struct{ Message string }
+		}
+		if json.NewDecoder(io.LimitReader(resp.Body, 8192)).Decode(&reply) == nil &&
+			strings.HasPrefix(reply.Error.Message, "Query is too complex") {
+			return ErrSearchComplex
+		}
+		return ErrSearchRejected
 	}
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("market HTTP %d", resp.StatusCode)

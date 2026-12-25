@@ -51,7 +51,7 @@ var (
 	errInvalid   = errors.New("expected PoE 2 item text (EN / RU)")
 	number       = regexp.MustCompile(`[+-]?[0-9]+(?:\.[0-9]+)?`)
 	damage       = regexp.MustCompile(`(\d+)\s*[-–]\s*(\d+)`)
-	roll         = regexp.MustCompile(`([+-]?\d+(?:\.\d+)?)(?:\(([+-]?\d+(?:\.\d+)?)-([+-]?\d+(?:\.\d+)?)\))?`)
+	roll         = regexp.MustCompile(`([+-]?\d+(?:\.\d+)?)(?:\(([+-]?\d+(?:\.\d+)?)(?:-([+-]?\d+(?:\.\d+)?))?\))?`)
 	namedRange   = regexp.MustCompile(`\([^()0-9]+-[^()0-9]+\)`)
 	tier         = regexp.MustCompile(`Tier:? (\d+)`)
 	rank         = regexp.MustCompile(`Rank:? (\d+)`)
@@ -400,7 +400,14 @@ func (it *Item) ParseMod(s string, m Mod) Mod {
 	for _, part := range roll.FindAllStringSubmatch(s, -1) {
 		r := Roll{Value: decimal(part[1])}
 		if part[2] != "" {
-			r.Range = &[2]float64{decimal(part[2]), decimal(part[3])}
+			// A single parenthesized number is the original fixed roll.
+			// The actual value can sit outside those bounds after modification.
+			low := decimal(part[2])
+			high := low
+			if part[3] != "" {
+				high = decimal(part[3])
+			}
+			r.Range = &[2]float64{low, high}
 		}
 		m.Rolls = append(m.Rolls, r)
 	}
