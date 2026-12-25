@@ -28,45 +28,43 @@
 
 <br>
 
-<h2 align="center">Compare similar items</h2>
+<h2 align="center">What would this ring sell for?</h2>
 
 <p align="center">
-  Filter by <strong>Life</strong> and <strong>elemental resistances</strong> to find similar rings.<br>
-  Seven listings match. Prices start at <strong>14 Ex</strong>, with a median of <strong>20 Ex</strong>.
+  <strong>158 life · 102% total elemental resistance</strong><br>
+  Select the stats that matter. Click a listing to compare the seller’s item with yours.
 </p>
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="docs/overlay.png"><img src="docs/overlay.png" width="100%" alt="Ember Loop price check with seven listings from 14 Ex and a median of 20 Ex"></a></td>
+    <td width="50%" valign="top"><a href="docs/overlay.png"><img src="docs/overlay.png" width="100%" alt="Ember Loop with two selected filters and seven listings from 14 to 27 Ex"></a></td>
     <td width="50%" valign="top">
-      <a href="docs/exchange-en.png"><img src="docs/exchange-en.png" width="100%" alt="Sell and Buy rates for one Divine Orb in Exalted, Chaos and Divine Orbs"></a>
+      <a href="docs/exchange-en.png"><img src="docs/exchange-en.png" width="100%" alt="Divine Orb exchange rates for buying and selling"></a>
       <br><br>
-      <a href="docs/settings-en.png"><img src="docs/settings-en.png" width="100%" alt="GoOrb settings for league, trade mode, players, shortcuts and request limits"></a>
+      <a href="docs/settings-en.png"><img src="docs/settings-en.png" width="100%" alt="GoOrb settings for trade, shortcuts, cache and rate limits"></a>
     </td>
   </tr>
 </table>
 
-<p align="center"><sub>GoOrb in English · Sample listings, accounts and rates · Click a screenshot to enlarge</sub></p>
+<p align="center"><sub>English interface · Sample listings, accounts and rates · Click to enlarge</sub></p>
 
-<br>
-
-<h2 align="center">Compare currency exchange rates</h2>
+<h2 align="center">Buy a Divine Orb for 314 Exalted or 100 Chaos?</h2>
 
 <p align="center">
-  <strong>314 Exalted or 100 Chaos?</strong><br>
   At 3.1 Exalted per Chaos, paying in Chaos saves <strong>4 Exalted</strong>.<br>
-  GoOrb highlights the better rate in green.
+  Green marks the best rate in each column. <strong>Sell</strong> shows what you receive. <strong>Buy</strong> shows what you pay.
 </p>
 
-<p align="center"><sub>Estimates use completed trades from the last full hour. Enter current rates manually to compare offers. Gold fees are excluded.</sub></p>
+<p align="center"><sub>Click a rate to enter an in-game offer. Hourly estimates exclude gold fees.</sub></p>
 
-<br>
 
 ## Your first price check
 
-1. **Pick your league.** Run **GoOrb.exe** and left-click the tray icon. In **Settings**, choose **Trade league**. You can do this before launching the game.
+1. **Pick your league.** Run **GoOrb.exe** and left-click the tray icon. Choose **Trade league** in **Settings**. You can also switch leagues from the title bar of the overlay. GoOrb remembers your choice.
 2. **Check an item.** Set PoE 2 to **Windowed Fullscreen**. Hover over the item, press **Ctrl+D** and release both keys. Select the properties you care about.
 3. **Compare listings.** Hover over the price table for **0.4 seconds** to search. Click a row to compare the seller’s item with yours. Click it again to close the comparison.
+
+Want results immediately? Assign a shortcut to **Settings → Insta price check**. It starts the search as soon as you press the keys. This shortcut is unassigned by default.
 
 | Shortcut | What it does |
 | --- | --- |
@@ -80,18 +78,20 @@
 <details>
 <summary><strong>Filters, sliders and pinned prices</strong></summary>
 
-Implicit modifiers such as belt charm slots start unchecked. Select them manually when they matter.
+**Normal and Magic equipment** starts with a base search. GoOrb selects the base, rarity and applicable item level. On a magic base without a fractured modifier, T1 and T2 affixes are preselected when the game supplies their tiers.
 
-In **Settings**, open **Default search mode**. Choose **Online**, **Instant buyout** or **Online + instant buyout**. GoOrb remembers your choice. Click **⇄** above the listings to switch modes for the current item only. **Both** includes online sellers and instant buyouts.
+GoOrb checks socket counts and implicit modifiers against known bases. Extra sockets and unusual implicits are selected automatically. Standard implicits such as a belt’s charm slots stay unchecked.
 
 | Goal | Action |
 | --- | --- |
-| Change shortcuts | In **Settings**, open **Price check** (Ctrl+D) or **Regex** (Shift+Space). Press the new shortcut and select **Save**. |
-| Check a Normal item | GoOrb selects **Normal** and uses the item's level and socket count as minimums when available. |
-| Narrow the search | Select **Same base** or **iLvl**. Click **Corrupted** to cycle through the options. |
-| Filter by rarity | Pick **Normal**, **Magic**, **Rare** or **Unique** below **iLvl**. **Non-unique** excludes uniques. **Any** clears the rarity filter. |
-| Find the item you checked | The gold ring marks where you pressed **Ctrl+D** until you close or pin the panel. |
-| Change a roll’s range | Drag the slider or click **Min** or **Max** to type or use the mouse wheel. The gold mark shows your roll. Right-click a field to clear it. |
+| Change shortcuts | Open **Price check**, **Insta price check** or **Regex** in **Settings**. Press the new keys and select **Save**, or choose **Unbind**. |
+| Choose listings | Above the prices, choose **Online**, **Instant** or **Both**. Set your preference in **Settings → Default search mode**. |
+| Choose a price currency | Use the menu beside **Trade ↗** to select **Any**, **Exalted**, **Chaos** or **Divine**. |
+| Narrow the search | Use **Same base**, **iLvl**, **Corrupted** and the rarity menu below the item name. **Non-unique** excludes uniques. |
+| Change the modifier source | Click **Any** beside a property to search for its original source, such as **Crafted**. Click again to include other sources. |
+| Inspect properties | **Hidden** reveals additional filters. **Mods** shows original modifier text where available. |
+| Find your item | A gold ring marks where you pressed **Ctrl+D** until you close or pin the panel. |
+| Change a range | Drag the slider, type a value or hover over a field and scroll. The gold mark shows your roll. Right-click a field to clear it. |
 | Highlight sellers | Open **Me, friends & enemies** in **Settings**. Enter full account names from **Seller**, including any `#1234` tag, one per line. **You** appears in gold, **Friend** in blue and **Enemy** in red, including in pinned lists. |
 | Apply a number | Hover over the listings to search with the current value. You can skip Enter. Press Esc while editing to undo. |
 | Choose roll limits | **Min** starts each check at the item’s value or higher. **Max** accepts the same value or lower. **Exact** matches it exactly. |
@@ -127,7 +127,7 @@ The list opens beside the left inventory panel. Click the pin to keep it open wh
 
 **Close chat first.** If you opened chat with the mouse, the shortcut could send an unfinished message. Holding a key won’t repeat the command.
 
-In **Settings**, choose **Chat commands**. Pick a command and assign **F1–F12** or **Off**. GoOrb saves your changes automatically.
+Open **Settings → Chat commands**. Select a command to change its shortcut or turn it off.
 
 For a custom shortcut, choose **+ Add command**, type one slash command, click the shortcut field and press your keys. Click **Save**. Select the entry in the same menu to edit or delete it. If you already use F3 for another command, GoOrb keeps that assignment.
 
@@ -142,7 +142,7 @@ Request limits appear in a compact bar at the bottom of the price panel. Hover f
 
 Turning the guard off lets requests continue even when the local counter reaches 100%. This increases the risk of HTTP 429. GoOrb still tracks usage, spaces out searches and respects server cooldowns.
 
-GoOrb reuses matching searches and listing details for up to **five minutes**. Use **Refresh** for current prices. Server cooldowns survive a restart and turn the affected rows red even when the last reported percentages were low.
+GoOrb can reuse searches and listing details for up to **five minutes**. Click **↻** for current prices. In **Settings → Cache**, check a category to disable reuse for Trade searches, listing details, PoE2Scout prices or exchange rates. This can increase request usage.
 
 If you see frequent rate limit warnings, try increasing **Extra time to prevent spurious rate limiting** in **Settings**. The default **2 s** extends a 10-second window to 12 seconds.
 
@@ -189,7 +189,7 @@ Choose **Yes** to download the new EXE, verify its SHA-256 and restart GoOrb aut
 <details>
 <summary><strong>How are prices calculated?</strong></summary>
 
-The minimum and median use loaded listings in the first listing’s currency. The number beside **Median** tells you how many prices were included.
+For equipment, **Price** is the seller’s asking price. Click a row to compare the item with yours. Use the currency menu if you want to compare prices in a single currency.
 
 For currency, **Ctrl+D** shows hourly averages from completed trades. Click a price to enter a current in-game rate and press **Enter**. Manual rates last 30 minutes. Comparisons exclude gold fees.
 
@@ -204,7 +204,11 @@ If nothing opens, press **Ctrl+D** in the game and open **Settings**. The latest
 
 If **PoE 2 is running as administrator** appears, restart the game without administrator privileges. If you need to keep the game elevated, exit GoOrb from the tray and run **GoOrb.exe** as administrator. Click the warning in **Settings** to see these steps again.
 
-If the table is empty, check your league, uncheck some properties, or click **Trade ↗** to search in your browser.
+| Message | What to do |
+| --- | --- |
+| **No listings** | Check the league, widen a range or remove a filter. |
+| **Too many filter combinations** | Click **Any** beside a modifier to select its source, or remove a filter. Hover again after changing the search. |
+| **Listings are temporarily unavailable** | Move the cursor away and back to retry, or open **Trade ↗**. |
 
 </details>
 
@@ -215,7 +219,7 @@ When you press **Ctrl+D**, the game replaces your clipboard contents with the it
 
 GoOrb starts with an empty cookie jar. It keeps cookies issued directly to it by the official trade site in memory until they expire or you exit. Only listing searches and listing details on that site use them. GoOrb never reads browser cookies.
 
-Hovering over the table, pinning an empty list or clicking **↻** can send your league and search filters to the trade site. Listing search uses `trade2`, which is outside GGG’s [public API](https://www.pathofexile.com/developer/docs#gettingstarted). GGG has not confirmed permission for this use. See the [terms of use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy).
+Using **Insta price check**, hovering over the table, pinning an empty list or clicking **↻** can send your league and search filters to the trade site. Listing search uses `trade2`, which is outside GGG’s [public API](https://www.pathofexile.com/developer/docs#gettingstarted). GGG has not confirmed permission for this use. See the [terms of use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy).
 
 With the default trade source enabled, GoOrb also refreshes the list of available filters every six hours. This request contains no item data. An **unconfirmed** modifier stays grey until its filter is available. Changes apply on your next **Ctrl+D**.
 
