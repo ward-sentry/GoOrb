@@ -61,16 +61,7 @@ func (u *overlay) arrangeFilters() {
 	limit := u.height() - footer - u.limitBar
 	y := header
 	skip := u.offset
-	hasPrimary := false
-	for i := range u.search.Rows {
-		if u.search.Rows[i].Secondary() {
-			u.extra = true
-		} else {
-			hasPrimary = true
-		}
-	}
-	// A bare base with only a level or sockets still needs an editable row.
-	u.extra = u.extra && (hasPrimary || len(u.search.Item.Mods) > 0)
+	u.extra = u.search.HasSecondaryRows()
 	// Section headers occupy a scroll step but never become search filters.
 	appendLine := func(line filterLine) bool {
 		if skip > 0 {
@@ -100,7 +91,7 @@ func (u *overlay) arrangeFilters() {
 				continue
 			}
 		}
-		if u.extra && r.Secondary() && !u.showHidden && !r.Enabled && r != u.column {
+		if !u.showHidden && r != u.column && !r.InitiallyVisible(u.extra) {
 			continue
 		}
 		line := filterLine{index: i, height: rowHeight, tag: sourceBadge(u.search.Item, r), tier: tierBadge(u.search.Item, r)}

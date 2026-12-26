@@ -89,6 +89,9 @@ func TestNormalClipboardBases(t *testing.T) {
 
 func TestSanctifiedSpellRoll(t *testing.T) {
 	s := clipboardSample(t, "torment-call")
+	if r := sampleRoll(t, s, "skill.consecrate", 13); r.HiddenBy != LowSkillLevel || r.Enabled {
+		t.Fatal(r)
+	}
 	const id = "explicit.stat_2254480358"
 	for i := range s.Rows {
 		r := &s.Rows[i]
@@ -107,6 +110,20 @@ func TestSanctifiedSpellRoll(t *testing.T) {
 		return
 	}
 	t.Fatal("missing cold spell prefix")
+}
+
+func TestUnlevelledShieldAction(t *testing.T) {
+	it, err := item.Parse("Item Class: Targes\nRarity: Normal\nPolished Targe\n--------\nGrants Skill: Raise Shield")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(it)
+	for _, r := range s.Rows {
+		if r.Label == "Grants Skill: Raise Shield" && !r.InitiallyVisible(s.HasSecondaryRows()) && !r.Available() {
+			return
+		}
+	}
+	t.Fatal(s.Rows)
 }
 
 func TestEnchanterSpellSuffix(t *testing.T) {

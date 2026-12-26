@@ -240,6 +240,14 @@ func (m *Mod) resolve(it *Item) {
 		return m.lookup(pattern, kind)
 	}
 	match, ok := lookup(m.Kind)
+	// Older charm tooltips omit "maximum". Never infer this for charges
+	// gained, charges per use or modifiers on unrelated equipment.
+	if !ok && m.Kind == "explicit" && (it.Class == "Charms" || it.Category() == "Charm") {
+		switch pattern {
+		case "#% increased Charges", "#% reduced Charges":
+			match, ok = m.lookup(strings.Replace(pattern, " Charges", " maximum Charges", 1), m.Kind)
+		}
+	}
 	if !ok && m.Kind == "explicit" {
 		if match, ok = stats[pattern+"\tskill"]; ok {
 			m.Kind = "skill"

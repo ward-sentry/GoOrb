@@ -8,6 +8,29 @@ import (
 	"github.com/ward-sentry/GoOrb/internal/item"
 )
 
+func TestCharmCharges(t *testing.T) {
+	const line = "51(47-54)% increased Charges"
+	it, err := item.Parse("Item Class: Charms\nRarity: Magic\nSilver Charm\n--------\n{ Suffix Modifier }\n" + line)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(it)
+	for i := range s.Rows {
+		r := &s.Rows[i]
+		r.Enabled = r.ColumnKey() == "explicit.stat_1366840608"
+		if r.Enabled && (r.Secondary() || !r.Numeric() || r.Original() != 51) {
+			t.Fatal(r)
+		}
+	}
+	body, err := s.Payload()
+	if err != nil || !strings.Contains(string(body), "explicit.stat_1366840608") || !strings.Contains(string(body), `"min":51`) {
+		t.Fatal(string(body), err)
+	}
+	if m := item.ParseMod(line, item.Mod{Kind: "explicit"}); len(m.IDs) != 0 {
+		t.Fatal(m)
+	}
+}
+
 func TestGrantedSkillLevels(t *testing.T) {
 	for _, line := range []string{"Grants Skill: Level 19 Lightning Bolt", "Дарует умение: Удар грома 19 уровня"} {
 		it, err := item.Parse("Item Class: Amulets\nRarity: Unique\nChoir of the Storm\nJade Amulet\n--------\n{ Implicit Modifier — Attribute }\n+10(10-15) to Dexterity\n--------\n" + line + "\n--------\n{ Unique Modifier }\nTrigger Lightning Bolt Skill on Critical Hit")

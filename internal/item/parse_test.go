@@ -27,9 +27,28 @@ func TestModifierSourceIgnoresNameAndTags(t *testing.T) {
 func TestGrantedSkillTemplates(t *testing.T) {
 	for line := range strings.Lines(skillTemplates) {
 		f := strings.Split(strings.TrimSpace(line), "\t")
-		mod := ParseMod(strings.Replace(f[0], "#", "19", 1), Mod{Kind: "explicit"})
-		if mod.Kind != "skill" || mod.Value == nil || *mod.Value != 19 || strings.Join(mod.IDs, ",") != f[3] {
-			t.Errorf("unresolved skill %s", f[0])
+		capText := " (Max Level 20)"
+		if strings.HasPrefix(f[0], "Дарует") {
+			capText = " (Макс. уровень 20)"
+		}
+		for _, suffix := range []string{"", capText} {
+			raw := strings.Replace(f[0], "#", "19", 1) + suffix
+			mod := ParseMod(raw, Mod{Kind: "explicit"})
+			if mod.Raw != raw || mod.Kind != "skill" || len(mod.Rolls) != 1 || mod.Value == nil || *mod.Value != 19 || strings.Join(mod.IDs, ",") != f[3] {
+				t.Errorf("unresolved skill %s", raw)
+			}
+		}
+	}
+}
+
+func TestAffixPlaceholdersAndUnidentifiedTier(t *testing.T) {
+	for _, block := range []string{
+		"{ Prefix Modifier }\nDesecrated Prefix\n{ Suffix Modifier }\nDesecrated Suffix\n--------\nUnidentified (Tier 4)",
+		"{ Префикс }\nОчернённый префикс\n{ Суффикс }\nОчернённый суффикс\n--------\nНеопознано (Ранг 4)",
+	} {
+		it, err := Parse("Item Class: Rings\nRarity: Magic\nSapphire Ring\n--------\n" + block)
+		if err != nil || !it.Unidentified || len(it.Mods) != 0 || it.Prefixes != 1 || it.Suffixes != 1 {
+			t.Fatal(it, err)
 		}
 	}
 }

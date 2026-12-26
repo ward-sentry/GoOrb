@@ -49,6 +49,8 @@ type Mod struct {
 
 var (
 	errInvalid   = errors.New("expected PoE 2 item text (EN / RU)")
+	unidentified = regexp.MustCompile(`^(?:Unidentified(?:\s*\(Tier\s*\d+\))?|Неопознано(?:\s*\(Ранг\s*\d+\))?)$`)
+	skillCap     = regexp.MustCompile(` \((?:Max Level|Макс\. уровень|Максимальный уровень) \d+\)$`)
 	number       = regexp.MustCompile(`[+-]?[0-9]+(?:\.[0-9]+)?`)
 	damage       = regexp.MustCompile(`(\d+)\s*[-–]\s*(\d+)`)
 	roll         = regexp.MustCompile(`([+-]?\d+(?:\.\d+)?)(?:\(([+-]?\d+(?:\.\d+)?)(?:-([+-]?\d+(?:\.\d+)?))?\))?`)
@@ -246,6 +248,10 @@ func Parse(text string) (Item, error) {
 					continue
 				}
 			}
+			if unidentified.MatchString(line) {
+				it.Unidentified = true
+				continue
+			}
 			switch line {
 			case "Corrupted", "Twice Corrupted", "Осквернено", "Дважды осквернено":
 				it.Corrupted = true
@@ -254,8 +260,8 @@ func Parse(text string) (Item, error) {
 			case "Fractured Item", "Fractured", "Расколотый предмет", "Расколото":
 				it.Fractured = true
 				continue
-			case "Unidentified", "Неопознано":
-				it.Unidentified = true
+			case "Desecrated Prefix", "Desecrated Suffix", "Очернённый префикс", "Очернённый суффикс":
+				// The affix header already counted this occupied slot.
 				continue
 			case "Mirrored", "Отражено":
 				it.Mirrored = true
@@ -369,6 +375,9 @@ func ParseMod(s string, m Mod) Mod {
 // ParseMod uses the same item-specific trade IDs for clipboard text and listings.
 func (it *Item) ParseMod(s string, m Mod) Mod {
 	m.Raw = s
+	if strings.HasPrefix(s, "Grants Skill: ") || strings.HasPrefix(s, "Дарует умение: ") {
+		s = skillCap.ReplaceAllString(s, "")
+	}
 	s = strings.TrimSuffix(s, " — Unscalable Value")
 	s = strings.TrimSuffix(s, " — Неизменяемое значение")
 	s = strings.TrimSpace(strings.ReplaceAll(s, "(...)", ""))

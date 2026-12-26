@@ -27,11 +27,32 @@ const (
 
 func (r Row) Secondary() bool { return r.HiddenBy != Visible }
 
+// HasSecondaryRows leaves the fields of a bare base accessible.
+func (s Search) HasSecondaryRows() bool {
+	primary, secondary := len(s.Item.Mods) > 0, false
+	for i := range s.Rows {
+		if s.Rows[i].Secondary() {
+			secondary = true
+		} else {
+			primary = true
+		}
+	}
+	return primary && secondary
+}
+
+func (r Row) InitiallyVisible(hasSecondary bool) bool {
+	return !hasSecondary || !r.Secondary() || r.Enabled
+}
+
 func (s Search) modifierVisibility(m item.Mod, r Row, used HideReason) HideReason {
 	it := s.Item
 	category := categoryFor(it)
 	if category == "map" && it.Rarity != "Unique" && m.Kind == "explicit" {
 		return MapModifier
+	}
+	// The built-in, unlevelled shield action has no searchable roll.
+	if !r.Available() && (m.Text == "Grants Skill: Raise Shield" || m.Text == "Дарует умение: Поднять щит") {
+		return SecondaryProperty
 	}
 	if !r.Available() || r.Variant {
 		return Visible
