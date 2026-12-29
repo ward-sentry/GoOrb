@@ -49,6 +49,43 @@ func sampleRoll(t *testing.T, s Search, key string, want float64) Row {
 	return Row{}
 }
 
+func TestCombinedExplicitRarity(t *testing.T) {
+	s := clipboardSample(t, "agony-circle")
+	sampleRoll(t, s, "implicit.stat_3917489142", 11)
+	sampleRoll(t, s, totalElemental, 80)
+	sampleRoll(t, s, totalMana, 155)
+	var combined *Row
+	for i := range s.Rows {
+		r := &s.Rows[i]
+		r.Enabled = false
+		if r.Kind == "explicit" && strings.Contains(r.ColumnKey(), "3917489142") {
+			if combined != nil {
+				t.Fatal("duplicate rarity filter")
+			}
+			combined = r
+		}
+	}
+	if combined == nil || combined.Secondary() || combined.Label != "34% increased Rarity of Items found" ||
+		combined.Min != "34" || combined.Range == nil || *combined.Range != [2]float64{31, 37} ||
+		!strings.Contains(combined.SourceText, "17(16-19)") || !strings.Contains(combined.SourceText, "17(15-18)") {
+		t.Fatal(combined)
+	}
+	if len(s.Item.Mods) != 6 || s.Item.Mods[2].Rolls[0].Value != 17 || s.Item.Prefixes != 2 || s.Item.Suffixes != 3 {
+		t.Fatal("original affixes changed")
+	}
+	combined.Enabled = true
+	body, err := s.Payload()
+	if err != nil || strings.Count(string(body), "explicit.stat_3917489142") != 1 ||
+		!strings.Contains(string(body), `"explicit.stat_3917489142","value":{"min":34}`) {
+		t.Fatal(string(body), err)
+	}
+	var lot Listing
+	lot.setItem(offerItem{ExplicitMods: []modLine{{Description: "17% increased Rarity of Items found"}, {Description: "17% increased Rarity of Items found"}}})
+	if v, ok := lot.Roll(*combined); !ok || v != 34 {
+		t.Fatal(v, ok)
+	}
+}
+
 func TestNormalClipboardBases(t *testing.T) {
 	for _, tc := range []struct {
 		name           string
@@ -175,12 +212,16 @@ func TestRareClipboardAffixes(t *testing.T) {
 		}
 		if strings.HasPrefix(r.Label, "Adds ") && r.HiddenBy == IncludedInDPS {
 			fire++
+			if r.Label != "Adds 280 to 418 Fire Damage" || r.Original() != 349 ||
+				r.Range == nil || *r.Range != [2]float64{310, 359} {
+				t.Fatal(r)
+			}
 		}
 		if r.FilterSource() == "any" {
 			kinds[r.Kind] = true
 		}
 	}
-	if fire != 2 || !kinds["desecrated"] || !kinds["fractured"] || !kinds["crafted"] {
+	if fire != 1 || !kinds["desecrated"] || !kinds["fractured"] || !kinds["crafted"] {
 		t.Error(fire, kinds)
 	}
 }

@@ -30,11 +30,29 @@ func (s *Search) addModifiers(used []HideReason) {
 	var totals statTotals
 	var contributions []contribution
 	var candidates []int
+	merged := make([]bool, len(it.Mods))
 	for i, m := range it.Mods {
+		if merged[i] {
+			continue
+		}
 		if it.Name == "Mageblood" && len(m.IDs) == 1 && strings.HasPrefix(m.IDs[0], legacyPrefix) {
 			continue
 		}
 		source := modifierSource(m)
+		// Trade stores one total per explicit stat. Keep the first position
+		// and leave the original affixes intact for crafting and equipment.
+		if m.Kind == "explicit" && m.Value != nil && !it.Variant(m) {
+			for j := i + 1; j < len(it.Mods); j++ {
+				if merged[j] || used[i] != used[j] {
+					continue
+				}
+				if sum, ok := m.SumExplicit(it.Mods[j]); ok {
+					m = sum
+					source += " + " + strings.TrimPrefix(modifierSource(it.Mods[j]), "explicit / ")
+					merged[j] = true
+				}
+			}
+		}
 		first := len(s.Rows)
 		if len(m.Parts) > 0 {
 			s.addParts(m, source)

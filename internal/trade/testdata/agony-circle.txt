@@ -1,0 +1,22 @@
+Item Class: Rings
+Rarity: Rare
+Agony Circle
+Gold Ring
+--------
+Requires: Level 56
+--------
+Item Level: 82
+--------
+{ Implicit Modifier }
+11(6-15)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Blue" (Tier: 2) — Mana }
++155(150-164) to maximum Mana
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+17(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+17(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of the Rainbow" (Tier: 1) — Elemental, Fire, Cold, Lightning, Resistance }
++15(15-16)% to all Elemental Resistances
+{ Suffix Modifier "of the Polar Bear" (Tier: 3) — Elemental, Cold, Resistance }
++35(31-35)% to Cold Resistance

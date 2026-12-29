@@ -123,10 +123,9 @@ func spanOf(m item.Mod) statSpan {
 	}
 	var down, up float64
 	for _, roll := range m.Rolls {
-		if bounds := roll.Range; bounds != nil {
-			down += max(0, roll.Value-min(bounds[0], bounds[1]))
-			up += max(0, max(bounds[0], bounds[1])-roll.Value)
-		}
+		low, high := roll.Bounds()
+		down += roll.Value - low
+		up += high - roll.Value
 	}
 	// Damage ranges use the mean of two rolls. A fixed endpoint still
 	// counts in the denominator even though it has no spread of its own.

@@ -2,6 +2,7 @@ package item
 
 import (
 	_ "embed"
+	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -210,6 +211,53 @@ func (m *Mod) lookup(pattern, kind string) (mapping, bool) {
 	}
 	match, ok := stats[key]
 	return match, ok
+}
+
+// SumExplicit combines the searchable rolls without modifying the clipboard
+// affixes. A literal number (e.g. "per 100") must never be added as a roll.
+func (m Mod) SumExplicit(other Mod) (Mod, bool) {
+	if m.Kind != "explicit" || other.Kind != m.Kind || m.Value == nil || other.Value == nil ||
+		len(m.Rolls) == 0 || len(m.Rolls) != len(other.Rolls) || len(m.IDs) == 0 ||
+		!slices.Equal(m.IDs, other.IDs) || m.Invert != other.Invert || m.Better != other.Better ||
+		strings.Contains(m.IDs[0], "|") || number.ReplaceAllString(m.Text, "#") != number.ReplaceAllString(other.Text, "#") ||
+		len(number.FindAllString(m.Text, -1)) != len(m.Rolls) {
+		return Mod{}, false
+	}
+	m.Rolls = slices.Clone(m.Rolls)
+	for i, b := range other.Rolls {
+		a := &m.Rolls[i]
+		if a.Range != nil || b.Range != nil {
+			lo, hi := a.Bounds()
+			x, y := b.Bounds()
+			a.Range = &[2]float64{lo + x, hi + y}
+		}
+		a.Value += b.Value
+	}
+	m.Value = new(*m.Value + *other.Value)
+	m.Decimal = m.Decimal || other.Decimal
+	if m.Tier != other.Tier {
+		m.Tier = 0
+	}
+	i := 0
+	m.Text = number.ReplaceAllStringFunc(m.Text, func(token string) string {
+		v := m.Rolls[i].Value
+		i++
+		label := strconv.FormatFloat(math.Round(v*100)/100, 'f', -1, 64)
+		if token[0] == '+' && v >= 0 {
+			return "+" + label
+		}
+		return label
+	})
+	m.Raw += "\n" + other.Raw
+	return m, true
+}
+
+// Bounds includes the actual value even when sanctification moved it outside the tier.
+func (r Roll) Bounds() (float64, float64) {
+	if r.Range == nil {
+		return r.Value, r.Value
+	}
+	return min(r.Range[0], r.Range[1], r.Value), max(r.Range[0], r.Range[1], r.Value)
 }
 
 // Resolve only unambiguous templates. A two-endpoint damage roll uses its mean.
