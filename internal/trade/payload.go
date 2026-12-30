@@ -133,6 +133,8 @@ func (s Search) payload(local bool) ([]byte, error) {
 	if s.excludeCannon() {
 		stats = append(stats, object{"type": "not", "filters": []object{{"id": cannonID}}})
 	}
+	anyIDs := 0
+	simpleGroups := len(stats) == 0
 	var presence map[string]bool
 	var localSources []int
 	if local {
@@ -168,6 +170,7 @@ func (s Search) payload(local bool) ([]byte, error) {
 				return nil, err
 			}
 			if group != nil {
+				simpleGroups = false
 				stats = append(stats, group)
 			}
 			continue
@@ -185,12 +188,13 @@ func (s Search) payload(local bool) ([]byte, error) {
 		if len(options) == 1 {
 			and = append(and, options[0])
 		} else {
+			anyIDs += len(options)
 			stats = append(stats, object{"type": "count", "value": object{"min": 1}, "filters": options})
 		}
 	}
-	// Cheap corrupted uniques can fill the entire first page. Filter them
-	// before pagination for simple named searches, keeping complex queries lean.
-	simpleUnique := name != "" && len(stats) == 0 && len(and) <= 3
+	// Keep cheap corrupted uniques off the first page. Five IDs (three
+	// rolls plus two Charm Slot sources) is a tested budget, not an API limit.
+	simpleUnique := name != "" && simpleGroups && len(and)+anyIDs <= 5
 	if !local && s.Corruption == NotTwiceCorrupted {
 		set("misc_filters", "twice_corrupted", object{"option": "false"})
 	} else if s.Corruption == Corrupted || s.Corruption == Uncorrupted && (!local || simpleUnique) {

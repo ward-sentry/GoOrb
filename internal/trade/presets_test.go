@@ -152,14 +152,36 @@ func TestHeadhunterFiltersBeforePagination(t *testing.T) {
 		t.Fatal("unexpected corruption restriction", string(b), err)
 	}
 	s.Corruption = Uncorrupted
+	var charm *Row
 	for i := range s.Rows {
 		if s.Rows[i].ColumnKey() == "implicit.stat_1416292992" {
+			charm = &s.Rows[i]
+		}
+	}
+	if charm == nil {
+		t.Fatal("missing Charm Slots")
+	}
+	charm.Enabled = true
+	charm.Min = "2"
+	b, err := s.ListingPayload()
+	if err != nil || !strings.Contains(string(b), `"type":"count"`) || !strings.Contains(string(b), `"corrupted":{"option":"false"}`) ||
+		strings.Count(string(b), `stat_1416292992","value":{"min":2}`) != 2 {
+		t.Fatal("expected both charm sources and uncorrupted listings", string(b), err)
+	}
+	charm.ToggleSource()
+	b, err = s.ListingPayload()
+	if err != nil || !strings.Contains(string(b), `"corrupted":{"option":"false"}`) ||
+		!strings.Contains(string(b), `"implicit.stat_1416292992"`) || strings.Contains(string(b), `"explicit.stat_1416292992"`) {
+		t.Fatal("expected implicit charm slots and uncorrupted listings", string(b), err)
+	}
+	charm.ToggleSource()
+	for i := range s.Rows {
+		if s.Rows[i].ColumnKey() == "implicit.stat_680068163" {
 			s.Rows[i].Enabled = true
 		}
 	}
-	b, err := s.ListingPayload()
-	if err != nil || !strings.Contains(string(b), `"type":"count"`) || strings.Contains(string(b), "corrupted") {
-		t.Fatal("expected compact query for multiple charm sources", string(b), err)
+	if b, err = s.ListingPayload(); err != nil || strings.Contains(string(b), "corrupted") {
+		t.Fatal("expected compact query above the stat budget", string(b), err)
 	}
 	if len(s.Refine([]Listing{{corrupted: true}, {}})) != 1 {
 		t.Fatal("complex searches must still exclude corrupted listings locally")
