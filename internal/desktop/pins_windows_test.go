@@ -34,7 +34,7 @@ func TestManualRefresh(t *testing.T) {
 	s.Mode = trade.Available
 	s.Rows[0].Enabled = true
 	s.Rows[0].Min, s.Rows[0].Max = "9", "12"
-	body, err := s.Payload()
+	body, err := s.ListingPayload()
 	if err != nil {
 		t.Fatal(err)
 	}

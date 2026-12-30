@@ -53,7 +53,9 @@ foreach ($prior in $releases) {
     }
 }
 if (!$release) {
-    $payload = @{ tag_name = $tag; target_commitish = $commit; name = "GoOrb $($tag.Substring(1))"; body = $body; draft = $true }
+    $title = "GoOrb $($tag.Substring(1))"
+    if (@($changes)[0] -eq '## BETA') { $title += ' · BETA' }
+    $payload = @{ tag_name = $tag; target_commitish = $commit; name = $title; body = $body; draft = $true }
     $release = Invoke-RestMethod -Method Post -Uri $api -Headers $headers -ContentType $json -Body ($payload | ConvertTo-Json)
 }
 if (!$release.draft -or $release.tag_name -ne $tag -or $release.body.Trim().Replace("`r",'') -cne $body.Trim().Replace("`r",'')) {

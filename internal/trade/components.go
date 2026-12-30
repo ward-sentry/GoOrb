@@ -138,15 +138,39 @@ func within(v float64, b object) bool {
 // Refine leaves the server response untouched so that other pins and
 // subsequent edits can reuse all fetched rows with the same Trade URL.
 func (s Search) Refine(rows []Listing) []Listing {
+	if len(rows) == 0 {
+		return rows
+	}
 	filters, err := s.localBounds()
 	if err != nil {
 		return nil
 	}
-	if len(filters) == 0 {
+	var duplicates object
+	for _, r := range s.Rows {
+		if r.Enabled && r.key == duplicatesKey {
+			duplicates, err = r.bounds(s.Item.Language)
+			if err != nil {
+				return nil
+			}
+			break
+		}
+	}
+	mirrored, sanctified, fractured := s.excludeMirrored(), s.excludeSanctified(), s.excludeFractured()
+	if len(filters) == 0 && len(duplicates) == 0 && s.Corruption == AnyCorruption && !mirrored && !sanctified && !fractured {
 		return rows
 	}
 	var hits []Listing
 	for _, x := range rows {
+		if s.Corruption == Corrupted && !x.corrupted || s.Corruption == Uncorrupted && x.corrupted ||
+			s.Corruption == NotTwiceCorrupted && x.twiceCorrupted ||
+			mirrored && x.mirrored || sanctified && x.sanctified || fractured && x.fractured {
+			continue
+		}
+		if len(duplicates) != 0 {
+			if v := x.values[duplicatesKey]; v == nil || !within(*v, duplicates) {
+				continue
+			}
+		}
 		if filters.matches(x) {
 			hits = append(hits, x)
 		}

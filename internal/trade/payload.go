@@ -79,6 +79,16 @@ func (s Search) URL(league string) (string, error) {
 
 // Payload contains only the effective filters, in ascending price order.
 func (s Search) Payload() ([]byte, error) {
+	return s.payload(false)
+}
+
+// ListingPayload delegates item state and Legacy counts to Refine. Browser
+// links keep the full query because GoOrb cannot filter the site's results.
+func (s Search) ListingPayload() ([]byte, error) {
+	return s.payload(true)
+}
+
+func (s Search) payload(local bool) ([]byte, error) {
 	it := s.Item
 	if !s.HasTradeName() {
 		return nil, errors.New(it.Language.Text("No English name in the catalogue", "Нет английского названия в справочнике"))
@@ -90,33 +100,36 @@ func (s Search) Payload() ([]byte, error) {
 		}
 		groups[group]["filters"].(object)[key] = value
 	}
-	q := object{"status": object{"option": s.Mode.Normalize()}, "filters": groups}
+	q := object{"status": object{"option": s.Mode.Normalize()}}
 	if s.PriceCurrency != "" {
 		set("trade_filters", "price", object{"option": s.PriceCurrency})
 	}
-	if category := s.Category(); category != "" && !s.SameBase {
+	// Mageblood has a single base. Its name already implies Utility Belt.
+	name := s.UniqueName()
+	namedBelt := local && name == "Mageblood"
+	if category := s.Category(); category != "" && !s.SameBase && !namedBelt {
 		set("type_filters", "category", object{"option": category})
-	} else {
+	} else if !namedBelt {
 		q["type"] = it.Base
 	}
-	if name := s.UniqueName(); name != "" {
+	if name != "" {
 		q["name"] = name
 	}
-	if s.CanFilterRarity() && s.Rarity != AnyRarity {
+	if s.CanFilterRarity() && s.Rarity != AnyRarity && (!local || name == "") {
 		set("type_filters", "rarity", object{"option": s.Rarity})
 	}
-	if s.Corruption == NotTwiceCorrupted {
+	if !local && s.Corruption == NotTwiceCorrupted {
 		set("misc_filters", "twice_corrupted", object{"option": "false"})
-	} else if s.Corruption != AnyCorruption {
+	} else if s.Corruption == Corrupted || !local && s.Corruption == Uncorrupted {
 		set("misc_filters", "corrupted", object{"option": strconv.FormatBool(s.Corruption == Corrupted)})
 	}
-	if s.excludeMirrored() {
+	if !local && s.excludeMirrored() {
 		set("misc_filters", "mirrored", object{"option": "false"})
 	}
-	if s.excludeSanctified() {
+	if !local && s.excludeSanctified() {
 		set("misc_filters", "sanctified", object{"option": "false"})
 	}
-	if s.excludeFractured() {
+	if !local && s.excludeFractured() {
 		set("misc_filters", "fractured_item", object{"option": "false"})
 	}
 	and := []object{}
@@ -151,7 +164,7 @@ func (s Search) Payload() ([]byte, error) {
 			if err != nil {
 				return nil, err
 			}
-			if group != nil {
+			if group != nil && !local {
 				stats = append(stats, group)
 			}
 			continue
@@ -173,5 +186,8 @@ func (s Search) Payload() ([]byte, error) {
 		}
 	}
 	q["stats"] = append([]object{{"type": "and", "filters": and}}, stats...)
+	if len(groups) != 0 {
+		q["filters"] = groups
+	}
 	return json.Marshal(object{"query": q, "sort": object{"price": "asc"}})
 }

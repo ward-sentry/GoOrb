@@ -562,7 +562,6 @@ func (s Search) Match(rows []Listing) []Listing {
 	category := s.Category()
 	it := s.Item
 	name := s.UniqueName()
-	excludeFractured := s.excludeFractured()
 	excludeCannon := s.excludeCannon()
 	for _, x := range rows {
 		if s.PriceCurrency != "" && x.Currency != s.PriceCurrency {
@@ -575,17 +574,13 @@ func (s Search) Match(rows []Listing) []Listing {
 		if x.base != it.Base && (s.SameBase || category == "" || categoryFor(item.Item{Base: x.base}) != category) {
 			continue
 		}
-		if !s.matchesRarity(x.rarity) || name != "" && name != x.name || !available ||
-			s.Corruption == Corrupted && !x.corrupted || s.Corruption == Uncorrupted && x.corrupted ||
-			s.Corruption == NotTwiceCorrupted && x.twiceCorrupted ||
-			s.excludeMirrored() && x.mirrored || s.excludeSanctified() && x.sanctified ||
-			excludeFractured && x.fractured {
+		if !s.matchesRarity(x.rarity) || name != "" && name != x.name || !available {
 			continue
 		}
 		hits = append(hits, x)
 	}
 	for _, r := range s.Rows {
-		if !r.Enabled || !r.Available() || r.Local() || len(hits) == 0 {
+		if !r.Enabled || !r.Available() || r.Local() || r.key == duplicatesKey || len(hits) == 0 {
 			continue
 		}
 		b, err := r.bounds(s.Item.Language)

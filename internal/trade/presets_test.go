@@ -79,6 +79,14 @@ func TestMageblood(t *testing.T) {
 		return x
 	}
 	lots := []Listing{makeBelt("Legacy of Silver"), makeBelt("Legacy of Sulphur"), makeBelt("Legacy of Ruby")}
+	compact, err := s.ListingPayload()
+	if err != nil || strings.Contains(string(compact), `"type":"count"`) || strings.Count(string(compact), legacyPrefix) != 3 ||
+		!strings.Contains(string(compact), `"name":"Mageblood"`) || !strings.Contains(string(compact), `"min":25`) {
+		t.Fatal(string(compact), err)
+	}
+	if hits := s.Refine(lots); len(hits) != 2 || len(s.Refine([]Listing{{}})) != 0 {
+		t.Fatal("duplicate count must be verified after fetching", hits)
+	}
 	if hits := s.Match(lots); len(hits) != 2 {
 		t.Fatal(hits)
 	}
@@ -95,6 +103,9 @@ func TestMageblood(t *testing.T) {
 		t.Fatal("three types and two duplicates exceed four slots")
 	}
 	dup.Enabled = false
+	if hits := s.Refine(lots); len(hits) != 3 {
+		t.Fatal("stale duplicate filter", hits)
+	}
 	if hits := s.Match(lots); len(hits) != 3 {
 		t.Fatal(hits)
 	}
@@ -103,6 +114,32 @@ func TestMageblood(t *testing.T) {
 		if len(m.IDs) != 1 || m.IDs[0] != legacyPrefix+"11" {
 			t.Fatal(m)
 		}
+	}
+}
+
+func TestListingStateFilters(t *testing.T) {
+	s := clipboardSample(t, "agony-circle")
+	body, err := s.ListingPayload()
+	if err != nil || strings.Contains(string(body), "misc_filters") ||
+		!strings.Contains(string(body), totalElemental) || !strings.Contains(string(body), "accessory.ring") {
+		t.Fatal(string(body), err)
+	}
+	rows := []Listing{{Seller: "clean"}, {corrupted: true}, {mirrored: true}, {sanctified: true}}
+	if hits := s.Refine(rows); len(hits) != 1 || hits[0].Seller != "clean" {
+		t.Fatal(hits)
+	}
+	s.Corruption = Corrupted
+	body, err = s.ListingPayload()
+	if err != nil || !strings.Contains(string(body), `"corrupted":{"option":"true"}`) || len(s.Refine(rows)) != 1 {
+		t.Fatal(string(body), err)
+	}
+	s.Corruption = NotTwiceCorrupted
+	if hits := s.Refine([]Listing{{corrupted: true}, {corrupted: true, twiceCorrupted: true}}); len(hits) != 1 || hits[0].twiceCorrupted {
+		t.Fatal(hits)
+	}
+	base := clipboardSample(t, "voltaic-staff")
+	if hits := base.Refine([]Listing{{}, {fractured: true}}); len(hits) != 1 || hits[0].fractured {
+		t.Fatal(hits)
 	}
 }
 

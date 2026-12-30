@@ -106,7 +106,7 @@ func (a *application) requestOffers(action offerAction) {
 	if !a.remoteOffers() || p.link == "" || a.cancelOffers != nil {
 		return
 	}
-	payload, err := a.ui.search.Payload()
+	payload, err := a.ui.search.ListingPayload()
 	if err != nil {
 		p.filterError = err.Error()
 		return
