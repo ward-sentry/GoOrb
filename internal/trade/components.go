@@ -156,10 +156,12 @@ func (s Search) Refine(rows []Listing) []Listing {
 		}
 	}
 	mirrored, sanctified, fractured := s.excludeMirrored(), s.excludeSanctified(), s.excludeFractured()
-	if len(filters) == 0 && len(duplicates) == 0 && s.Corruption == AnyCorruption && !mirrored && !sanctified && !fractured {
+	localSources := s.localSourceRows()
+	if len(filters) == 0 && len(duplicates) == 0 && len(localSources) == 0 && s.Corruption == AnyCorruption && !mirrored && !sanctified && !fractured {
 		return rows
 	}
 	var hits []Listing
+nextListing:
 	for _, x := range rows {
 		if s.Corruption == Corrupted && !x.corrupted || s.Corruption == Uncorrupted && x.corrupted ||
 			s.Corruption == NotTwiceCorrupted && x.twiceCorrupted ||
@@ -169,6 +171,11 @@ func (s Search) Refine(rows []Listing) []Listing {
 		if len(duplicates) != 0 {
 			if v := x.values[duplicatesKey]; v == nil || !within(*v, duplicates) {
 				continue
+			}
+		}
+		for _, i := range localSources {
+			if _, ok := x.Roll(s.Rows[i]); !ok {
+				continue nextListing
 			}
 		}
 		if filters.matches(x) {

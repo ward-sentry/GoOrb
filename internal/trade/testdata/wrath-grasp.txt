@@ -1,0 +1,35 @@
+Item Class: Talismans
+Rarity: Rare
+Wrath Grasp
+Fungal Talisman
+--------
+Quality: +20% (augmented)
+Physical Damage: 400-689 (augmented)
+Critical Hit Chance: 8.00%
+Attacks per Second: 1.50 (augmented)
+--------
+Requires: Level 78, 96 Str, 70 Int
+--------
+Sockets: S S
+--------
+Item Level: 82
+--------
+18% increased Physical Damage (rune)
+Gain 13% of Damage as Extra Chaos Damage (rune)
+--------
+{ Fractured Prefix Modifier "Champion's" (Tier: 4) — Damage, Physical, Attack }
+48(45-54)% increased Physical Damage
++108(98-123) to Accuracy Rating
+{ Prefix Modifier "Merciless" (Tier: 1) — Damage, Physical, Attack }
+178(170-179)% increased Physical Damage
+{ Prefix Modifier "Razor-sharp" (Tier: 3) — Damage, Physical, Attack }
+Adds 27(21-32) to 50(36-54) Physical Damage
+{ Suffix Modifier "of the Vampire" (Tier: 1) — Life, Physical, Attack }
+Leeches 9.7(9-9.9)% of Physical Damage as Life
+{ Desecrated Suffix Modifier "of Amanamu" (Tier: 1) }
+15(12-18)% increased Attack Speed
+Companions have 15(12-18)% increased Attack Speed
+{ Crafted Suffix Modifier "of the Essence" (Tier: 1) — Attack }
++3 to Level of all Attack Skills
+--------
+Fractured Item

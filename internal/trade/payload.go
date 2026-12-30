@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -82,7 +83,7 @@ func (s Search) Payload() ([]byte, error) {
 	return s.payload(false)
 }
 
-// ListingPayload delegates item state and complex Legacy counts to Refine. Browser
+// ListingPayload delegates expensive filters to Refine. Browser
 // links keep the full query because GoOrb cannot filter the site's results.
 func (s Search) ListingPayload() ([]byte, error) {
 	return s.payload(true)
@@ -138,13 +139,20 @@ func (s Search) payload(local bool) ([]byte, error) {
 		stats = append(stats, object{"type": "not", "filters": []object{{"id": cannonID}}})
 	}
 	var presence map[string]bool
-	for _, r := range s.Rows {
+	var localSources []int
+	if local {
+		localSources = s.localSourceRows()
+	}
+	for i, r := range s.Rows {
 		if !r.Enabled || !r.Available() {
 			continue
 		}
 		b, err := r.bounds(it.Language)
 		if err != nil {
 			return nil, fmt.Errorf("%w — %s", err, r.Label)
+		}
+		if slices.Contains(localSources, i) {
+			continue
 		}
 		// Trade has one pair of bounds per ID. Validate each local range
 		// above, then ask for the shared stat once without numeric bounds.

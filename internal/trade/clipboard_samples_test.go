@@ -35,6 +35,66 @@ func clipboardSample(t *testing.T, name string) Search {
 	return s
 }
 
+func TestRareWeaponAnySources(t *testing.T) {
+	s := clipboardSample(t, "wrath-grasp")
+	const speed = "desecrated.stat_210067635"
+	const skills = "crafted.stat_3035140377"
+	var attack, level *Row
+	for i := range s.Rows {
+		r := &s.Rows[i]
+		r.Enabled = true
+		switch r.ColumnKey() {
+		case "pdps":
+		case speed:
+			attack = r
+		case skills:
+			level = r
+		default:
+			r.Enabled = false
+		}
+	}
+	if attack == nil || level == nil {
+		t.Fatal("missing weapon filters")
+	}
+	full, err := s.Payload()
+	if err != nil || !strings.Contains(string(full), speed) {
+		t.Fatal("browser lost attack speed", string(full), err)
+	}
+	body, err := s.ListingPayload()
+	if err != nil || strings.Contains(string(body), "210067635") ||
+		!strings.Contains(string(body), `"pdps":{"min":816.75}`) || !strings.Contains(string(body), skills) {
+		t.Fatal("unexpected listing filters", string(body), err)
+	}
+	const other = "explicit.stat_210067635"
+	lots := []Listing{
+		{},
+		{values: map[string]*float64{speed: new(14.0), other: new(10.0)}},
+		{values: map[string]*float64{speed: new(12.0), other: new(15.0)}},
+		{values: map[string]*float64{speed: new(16.0)}},
+	}
+	if got := s.Refine(lots); len(got) != 2 {
+		t.Fatalf("matched %d lots, want 2", len(got))
+	}
+	attack.Max = "15"
+	if got := s.Refine(lots); len(got) != 1 || got[0].values[other] == nil {
+		t.Fatal("expected only the explicit 15% roll")
+	}
+	attack.Max = "14"
+	if _, err := s.ListingPayload(); err == nil {
+		t.Fatal("accepted inverted local range")
+	}
+	attack.Max = ""
+	level.Enabled = false
+	if b, err := s.ListingPayload(); err != nil || !strings.Contains(string(b), other) || len(s.Refine(lots)) != len(lots) {
+		t.Fatal("single Any group should stay on Trade", string(b), err)
+	}
+	level.Enabled = true
+	attack.ToggleSource()
+	if b, err := s.ListingPayload(); err != nil || !strings.Contains(string(b), speed) || strings.Contains(string(b), other) {
+		t.Fatal("expected only selected speed source", string(b), err)
+	}
+}
+
 func sampleRoll(t *testing.T, s Search, key string, want float64) Row {
 	t.Helper()
 	for _, r := range s.Rows {
