@@ -82,7 +82,7 @@ func (s Search) Payload() ([]byte, error) {
 	return s.payload(false)
 }
 
-// ListingPayload delegates item state and Legacy counts to Refine. Browser
+// ListingPayload delegates item state and complex Legacy counts to Refine. Browser
 // links keep the full query because GoOrb cannot filter the site's results.
 func (s Search) ListingPayload() ([]byte, error) {
 	return s.payload(true)
@@ -160,11 +160,11 @@ func (s Search) payload(local bool) ([]byte, error) {
 			continue
 		}
 		if r.key == duplicatesKey {
-			group, err := s.duplicateFilter(b)
+			group, err := s.duplicateFilter(b, local)
 			if err != nil {
 				return nil, err
 			}
-			if group != nil && !local {
+			if group != nil {
 				stats = append(stats, group)
 			}
 			continue

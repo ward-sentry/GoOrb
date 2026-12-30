@@ -35,13 +35,13 @@ func TestMageblood(t *testing.T) {
 		t.Fatal(err)
 	}
 	q := string(data)
-	for _, part := range []string{`"name":"Mageblood"`, `"type":"Utility Belt"`, `"type":"count","value":{"min":1}`, `"explicit.stat_3874491706","value":{"min":25}`} {
+	for _, part := range []string{`"name":"Mageblood"`, `"type":"Utility Belt"`, `"type":"weight","value":{"min":4}`, `"explicit.stat_3874491706","value":{"min":25}`} {
 		if !strings.Contains(q, part) {
 			t.Fatalf("missing %s in %s", part, q)
 		}
 	}
 	for _, id := range []string{"13", "8", "11"} {
-		if strings.Count(q, legacyPrefix+id+`"`) != 2 || !strings.Contains(q, legacyPrefix+id+`","value":{"min":2}`) {
+		if strings.Count(q, legacyPrefix+id+`"`) != 2 || !strings.Contains(q, legacyPrefix+id+`","value":{"weight":1}`) {
 			t.Fatal(q)
 		}
 	}
@@ -80,7 +80,7 @@ func TestMageblood(t *testing.T) {
 	}
 	lots := []Listing{makeBelt("Legacy of Silver"), makeBelt("Legacy of Sulphur"), makeBelt("Legacy of Ruby")}
 	compact, err := s.ListingPayload()
-	if err != nil || strings.Contains(string(compact), `"type":"count"`) || strings.Count(string(compact), legacyPrefix) != 3 ||
+	if err != nil || !strings.Contains(string(compact), `"type":"weight","value":{"min":4}`) || strings.Count(string(compact), legacyPrefix) != 6 ||
 		!strings.Contains(string(compact), `"name":"Mageblood"`) || !strings.Contains(string(compact), `"min":25`) {
 		t.Fatal(string(compact), err)
 	}
@@ -90,6 +90,20 @@ func TestMageblood(t *testing.T) {
 	if hits := s.Match(lots); len(hits) != 2 {
 		t.Fatal(hits)
 	}
+	silver.Enabled = false
+	compact, err = s.ListingPayload()
+	if err != nil || strings.Contains(string(compact), `"weight"`) || strings.Count(string(compact), legacyPrefix) != 2 {
+		t.Fatal("a third Legacy must still be allowed", string(compact), err)
+	}
+	if data, err = s.Payload(); err != nil || !strings.Contains(string(data), `"type":"count","value":{"max":3}`) {
+		t.Fatal("browser must enforce the duplicate count", string(data), err)
+	}
+	dup.Min = "2"
+	compact, err = s.ListingPayload()
+	if err != nil || strings.Count(string(compact), `"weight":1`) != 2 {
+		t.Fatal("two types must fill all four slots", string(compact), err)
+	}
+	silver.Enabled = true
 	s.SetBounds(BoundExact)
 	if hits := s.Match(lots); len(hits) != 1 || hits[0].values[legacyPrefix+"11"] == nil || *hits[0].values[legacyPrefix+"11"] != 2 {
 		t.Fatal(hits)

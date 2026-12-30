@@ -49,7 +49,7 @@ func (s *Search) addLegacies() {
 
 // Every Mageblood has four slots. Limiting the number of distinct options
 // also works when the user deselects individual Legacies.
-func (s Search) duplicateFilter(bounds object) (object, error) {
+func (s Search) duplicateFilter(bounds object, local bool) (object, error) {
 	var selected []string
 	for _, r := range s.Rows {
 		if r.Enabled && len(r.ids) == 1 && strings.HasPrefix(r.ids[0], legacyPrefix) {
@@ -74,14 +74,19 @@ func (s Search) duplicateFilter(bounds object) (object, error) {
 	if len(distinct) == 0 {
 		return nil, nil
 	}
-	// With three required options, one of those three must occur twice.
-	// The common case needs only three filters instead of the full pool.
-	if distinct["max"] == 3.0 && len(selected) == 3 {
-		var repeated []object
+	// AND already requires every selected Legacy. If no other type fits,
+	// their combined count must fill all four slots, regardless of which repeats.
+	if distinct["max"] == float64(len(selected)) {
+		var weights []object
 		for _, id := range selected {
-			repeated = append(repeated, object{"id": id, "value": object{"min": 2}})
+			weights = append(weights, object{"id": id, "value": object{"weight": 1}})
 		}
-		return object{"type": "count", "value": object{"min": 1}, "filters": repeated}, nil
+		return object{"type": "weight", "value": object{"min": 4}, "filters": weights}, nil
+	}
+	// When unselected types are allowed, only the browser needs the full
+	// count group. The overlay checks these bounds on the fetched items.
+	if local {
+		return nil, nil
 	}
 	options := make([]object, 0, 14)
 	for id := 1; id <= 14; id++ {
