@@ -119,11 +119,6 @@ func (s Search) payload(local bool) ([]byte, error) {
 	if s.CanFilterRarity() && s.Rarity != AnyRarity && (!local || name == "") {
 		set("type_filters", "rarity", object{"option": s.Rarity})
 	}
-	if !local && s.Corruption == NotTwiceCorrupted {
-		set("misc_filters", "twice_corrupted", object{"option": "false"})
-	} else if s.Corruption == Corrupted || !local && s.Corruption == Uncorrupted {
-		set("misc_filters", "corrupted", object{"option": strconv.FormatBool(s.Corruption == Corrupted)})
-	}
 	if !local && s.excludeMirrored() {
 		set("misc_filters", "mirrored", object{"option": "false"})
 	}
@@ -192,6 +187,14 @@ func (s Search) payload(local bool) ([]byte, error) {
 		} else {
 			stats = append(stats, object{"type": "count", "value": object{"min": 1}, "filters": options})
 		}
+	}
+	// Cheap corrupted uniques can fill the entire first page. Filter them
+	// before pagination for simple named searches, keeping complex queries lean.
+	simpleUnique := name != "" && len(stats) == 0 && len(and) <= 3
+	if !local && s.Corruption == NotTwiceCorrupted {
+		set("misc_filters", "twice_corrupted", object{"option": "false"})
+	} else if s.Corruption == Corrupted || s.Corruption == Uncorrupted && (!local || simpleUnique) {
+		set("misc_filters", "corrupted", object{"option": strconv.FormatBool(s.Corruption == Corrupted)})
 	}
 	q["stats"] = append([]object{{"type": "and", "filters": and}}, stats...)
 	if len(groups) != 0 {

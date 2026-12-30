@@ -131,6 +131,41 @@ func TestMageblood(t *testing.T) {
 	}
 }
 
+func TestHeadhunterFiltersBeforePagination(t *testing.T) {
+	s := clipboardSample(t, "headhunter")
+	body, err := s.ListingPayload()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`"name":"Headhunter"`, `"type":"Heavy Belt"`, `"corrupted":{"option":"false"}`,
+		`"explicit.stat_3299347043","value":{"min":47}`,
+		`"explicit.stat_4080418644","value":{"min":17}`,
+		`"explicit.stat_3261801346","value":{"min":12}`,
+	} {
+		if !strings.Contains(string(body), want) {
+			t.Fatalf("missing %s in %s", want, body)
+		}
+	}
+	s.Corruption = AnyCorruption
+	if b, err := s.ListingPayload(); err != nil || strings.Contains(string(b), "corrupted") {
+		t.Fatal("unexpected corruption restriction", string(b), err)
+	}
+	s.Corruption = Uncorrupted
+	for i := range s.Rows {
+		if s.Rows[i].ColumnKey() == "implicit.stat_1416292992" {
+			s.Rows[i].Enabled = true
+		}
+	}
+	b, err := s.ListingPayload()
+	if err != nil || !strings.Contains(string(b), `"type":"count"`) || strings.Contains(string(b), "corrupted") {
+		t.Fatal("expected compact query for multiple charm sources", string(b), err)
+	}
+	if len(s.Refine([]Listing{{corrupted: true}, {}})) != 1 {
+		t.Fatal("complex searches must still exclude corrupted listings locally")
+	}
+}
+
 func TestListingStateFilters(t *testing.T) {
 	s := clipboardSample(t, "agony-circle")
 	body, err := s.ListingPayload()
