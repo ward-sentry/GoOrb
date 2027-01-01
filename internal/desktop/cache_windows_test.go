@@ -64,6 +64,30 @@ func TestPriceOrder(t *testing.T) {
 	}
 }
 
+func TestTieredListingOrder(t *testing.T) {
+	a := application{leagues: config.Leagues{Selected: "Standard"}}
+	a.exchange.history = market.History{
+		Hour: time.Now().UTC().Truncate(time.Hour).Add(-time.Hour),
+		Rates: map[string]map[string][3]float64{"Standard": {
+			"Metadata/Items/Currency/CurrencyAddModToRare2": {10},
+			"Metadata/Items/Currency/CurrencyAddModToRare3": {25},
+		}},
+	}
+	rows := []trade.Listing{
+		{Amount: 1, Currency: "greater-exalted-orb"},
+		{Amount: 1, Currency: "Perfect Exalted Orb"},
+		{Amount: 2, Currency: "exalted"},
+	}
+	got := a.sortedListings(rows)
+	if got[0].Currency != "exalted" || got[1].Currency != "greater-exalted-orb" || got[2].Currency != "Perfect Exalted Orb" {
+		t.Fatal(got)
+	}
+	delete(a.exchange.history.Rates["Standard"], "Metadata/Items/Currency/CurrencyAddModToRare3")
+	if rows[0].Currency != "greater-exalted-orb" || a.sortedListings(rows)[0].Currency != rows[0].Currency {
+		t.Fatal("missing rate should preserve the original currency slots")
+	}
+}
+
 func TestDisableExchangeReusesOnlyManualRates(t *testing.T) {
 	a := application{leagues: config.Leagues{Selected: "Standard"}}
 	e := &a.exchange

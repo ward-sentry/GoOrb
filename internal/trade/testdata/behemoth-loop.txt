@@ -1,0 +1,28 @@
+Item Class: Rings
+Rarity: Rare
+Behemoth Loop
+Gold Ring
+--------
+Quality (Cold Modifiers): +20% (augmented)
+--------
+Requires: Level 54
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+12(6-15)% increased Rarity of Items found
+--------
+{ Fractured Prefix Modifier "Striking" (Tier: 2) — Damage, Elemental, Lightning }
+34(29-34)% increased Lightning Damage
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+16(16-19)% increased Rarity of Items found
+{ Prefix Modifier "Razor-sharp" (Tier: 3) — Damage, Physical, Attack }
+Adds 8(7-11) to 16(14-20) Physical Damage to Attacks
+{ Suffix Modifier "of the Rainbow" (Tier: 1) — Elemental, Fire, Cold, Lightning, Resistance — 20% Increased }
++16(15-16)% to all Elemental Resistances
+{ Desecrated Suffix Modifier "of Kurgal" (Tier: 1) — Elemental, Cold, Chaos, Resistance — 20% Increased }
++16(13-17)% to Cold and Chaos Resistances
+{ Crafted Suffix Modifier "of Archaeology" (Tier: 1) }
+17(15-18)% increased Rarity of Items found
+--------
+Fractured Item

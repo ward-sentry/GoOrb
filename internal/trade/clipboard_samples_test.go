@@ -109,6 +109,116 @@ func sampleRoll(t *testing.T, s Search, key string, want float64) Row {
 	return Row{}
 }
 
+func TestRareMixedAffixOrder(t *testing.T) {
+	it := item.Item{Rarity: "Rare", Class: "Rings", Base: "Gold Ring"}
+	a := it.ParseMod("34(29-34)% increased Lightning Damage", item.Mod{Kind: "fractured"})
+	b := it.ParseMod("11(10-12)% increased Lightning Damage", item.Mod{Kind: "explicit"})
+	for _, mods := range [][]item.Mod{{a, b}, {b, a}} {
+		it.Mods = mods
+		s := New(it)
+		combined := sampleRoll(t, s, "explicit.stat_2231156303", 45)
+		part := sampleRoll(t, s, "fractured.stat_2231156303", 34)
+		if combined.Secondary() || !part.Secondary() || part.FilterSource() != "fractured" ||
+			combined.Range == nil || *combined.Range != [2]float64{39, 46} {
+			t.Fatal(combined, part)
+		}
+		if *a.Value != 34 || *b.Value != 11 || a.Rolls[0].Value != 34 || b.Rolls[0].Value != 11 {
+			t.Fatal("original rolls changed")
+		}
+	}
+}
+
+func TestRareRingAffixes(t *testing.T) {
+	for _, tc := range []struct {
+		name                                       string
+		implicit, explicit, elemental, cold, chaos float64
+	}{
+		{"agony-finger", 14, 35, 77, 39, 20},
+		{"behemoth-loop", 12, 33, 76, 38, 19},
+	} {
+		s := clipboardSample(t, tc.name)
+		implicit := sampleRoll(t, s, "implicit"+rarityStat, tc.implicit)
+		explicit := sampleRoll(t, s, "explicit"+rarityStat, tc.explicit)
+		if implicit.Secondary() || implicit.FilterSource() != "implicit" || explicit.Secondary() || explicit.Min != format(tc.explicit) ||
+			explicit.Range == nil || *explicit.Range != [2]float64{31, 37} {
+			t.Fatal(tc.name, implicit, explicit)
+		}
+		sampleRoll(t, s, totalRarity, tc.implicit+tc.explicit)
+		sampleRoll(t, s, totalCold, tc.cold)
+		if !sampleRoll(t, s, totalElemental, tc.elemental).Enabled || !sampleRoll(t, s, totalChaos, tc.chaos).Enabled {
+			t.Fatal("missing automatic resistances", tc.name)
+		}
+		for i := range s.Rows {
+			s.Rows[i].Enabled = s.Rows[i].ColumnKey() == "explicit"+rarityStat
+		}
+		body, err := s.ListingPayload()
+		if err != nil || strings.Count(string(body), rarityStat) != 1 || strings.Contains(string(body), "2306002879") ||
+			!strings.Contains(string(body), `"explicit.stat_3917489142","value":{"min":`+format(tc.explicit)+`}`) {
+			t.Fatal(tc.name, string(body), err)
+		}
+	}
+}
+
+func TestBehemothLoopRarity(t *testing.T) {
+	s := clipboardSample(t, "behemoth-loop")
+	total := sampleRoll(t, s, totalRarity, 45)
+	if !total.Secondary() || total.Enabled || total.Min != "45" || total.RollText(45) != "45%" ||
+		total.Range == nil || *total.Range != [2]float64{37, 52} {
+		t.Fatal(total)
+	}
+	sources := 0
+	for i := range s.Rows {
+		r := &s.Rows[i]
+		if strings.Contains(r.ColumnKey(), rarityStat) {
+			sources++
+			if r.Enabled || r.Kind == "crafted" && (r.HiddenBy != IncludedInTotal || !r.CanSwitchSource()) {
+				t.Fatal("lost individual rarity filter", r)
+			}
+		}
+		if r.ColumnKey() == totalRarity {
+			r.Enabled = true
+		}
+	}
+	if sources != 3 {
+		t.Fatal(sources)
+	}
+	for _, build := range []func() ([]byte, error){s.Payload, s.ListingPayload} {
+		b, err := build()
+		body := string(b)
+		if err != nil || !strings.Contains(body, `"type":"weight","value":{"min":45}`) ||
+			strings.Count(body, rarityStat) != 2 || !strings.Contains(body, "implicit"+rarityStat) ||
+			!strings.Contains(body, "explicit"+rarityStat) || strings.Contains(body, totalRarity) ||
+			!strings.Contains(body, totalElemental) || !strings.Contains(body, totalChaos) {
+			t.Fatal(body, err)
+		}
+	}
+	for i := range s.Rows {
+		s.Rows[i].Enabled = s.Rows[i].ColumnKey() == totalRarity
+	}
+	lot := func(crafted string) Listing {
+		x := Listing{Online: true, Instant: true}
+		x.setItem(offerItem{BaseType: "Gold Ring", Rarity: "Rare",
+			ImplicitMods: []modLine{{Description: "12% increased Rarity of Items found"}},
+			ExplicitMods: []modLine{{Description: "16% increased Rarity of Items found"}},
+			CraftedMods:  []modLine{{Description: crafted + "% increased Rarity of Items found"}},
+		})
+		return x
+	}
+	lots := []Listing{lot("16"), lot("17"), lot("18")}
+	for key, want := range map[string]float64{"explicit": 33, "crafted": 17, "implicit": 12} {
+		if v, ok := lots[1].Roll(sampleRoll(t, s, key+rarityStat, want)); !ok || v != want {
+			t.Fatal(key, v, ok)
+		}
+	}
+	if len(s.Match(lots)) != 2 {
+		t.Fatal("expected 45% and 46%")
+	}
+	s.SetBounds(BoundExact)
+	if hits := s.Match(lots); len(hits) != 1 || *hits[0].values[totalRarity] != 45 {
+		t.Fatal("exact rarity must match only 45%")
+	}
+}
+
 func TestCombinedExplicitRarity(t *testing.T) {
 	s := clipboardSample(t, "agony-circle")
 	sampleRoll(t, s, "implicit.stat_3917489142", 11)
@@ -125,6 +235,7 @@ func TestCombinedExplicitRarity(t *testing.T) {
 			combined = r
 		}
 	}
+	sampleRoll(t, s, totalRarity, 45)
 	if combined == nil || combined.Secondary() || combined.Label != "34% increased Rarity of Items found" ||
 		combined.Min != "34" || combined.Range == nil || *combined.Range != [2]float64{31, 37} ||
 		!strings.Contains(combined.SourceText, "17(16-19)") || !strings.Contains(combined.SourceText, "17(15-18)") {

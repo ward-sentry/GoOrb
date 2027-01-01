@@ -10,6 +10,47 @@ import (
 //go:embed testdata/sword-ru.txt
 var swordRU string
 
+func TestAdvancedModifierEffect(t *testing.T) {
+	const text = "+16(15-16)% to all Elemental Resistances"
+	for _, header := range []string{"{ Suffix Modifier — Cold — 20% Increased }", "{ Суффикс — Холод — 20% увеличение }"} {
+		meta := metadata(header)
+		m := ParseMod(text, meta)
+		if m.Raw != text || m.Text != "+19% to all Elemental Resistances" || m.Value == nil || *m.Value != 19 ||
+			m.Rolls[0].Range == nil || *m.Rolls[0].Range != [2]float64{18, 19} {
+			t.Fatal(header, m)
+		}
+		fixed := ParseMod(text+" — Unscalable Value", meta)
+		if fixed.Value == nil || *fixed.Value != 16 {
+			t.Fatal(fixed)
+		}
+	}
+	plain := ParseMod("+19% to all Elemental Resistances", Mod{Kind: "explicit"})
+	if plain.Value == nil || *plain.Value != 19 {
+		t.Fatal(plain)
+	}
+}
+
+func TestTradeStatMappings(t *testing.T) {
+	for _, tc := range []struct {
+		text, kind, id string
+		value          float64
+	}{
+		{"Critical Hits with this weapon are Corrupting", "fractured", "fractured.stat_3731939127", 0},
+		{"Empowered Spells are Corrupting", "crafted", "crafted.stat_1027907703", 0},
+		{"Minions Leech 1.5% of Physical Attack Damage as Life (rune)", "explicit", "rune.stat_3097991065", 1.5},
+		{"Союзники в вашем присутствии регенерируют 2 свирепости в секунду, если недавно вы получали свирепость", "explicit", "explicit.stat_678416802", 2},
+		{"Non-Channelling Spells Gain 5% of Damage as extra Fire damage for each 100 current Mana you have", "explicit", "explicit.stat_2095463804", 5},
+		{"Sacrifice up to 20 Exalted Orbs to receive double on Trial completion", "explicit", "explicit.stat_3076483222|62634", 0},
+		{"Grants Skill: Level 17 Kinetic Overload", "explicit", "skill.kinetic_overload", 17},
+		{"Дарует умение: Охота в бурю 18 уровня", "explicit", "skill.stormhunt", 18},
+	} {
+		m := ParseMod(tc.text, Mod{Kind: tc.kind})
+		if len(m.IDs) != 1 || m.IDs[0] != tc.id || (m.Value == nil) != (tc.value == 0) || m.Value != nil && *m.Value != tc.value {
+			t.Errorf("%s: got %+v", tc.text, m)
+		}
+	}
+}
+
 func TestModifierSourceIgnoresNameAndTags(t *testing.T) {
 	for header, want := range map[string]string{
 		`{ Суффикс "чародея" (Уровень: 2) — Чары, Камень }`:             "explicit",

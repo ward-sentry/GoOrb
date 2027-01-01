@@ -59,7 +59,7 @@ func (r Row) ColumnKey() string {
 func (r Row) RollText(v float64) string {
 	s := format(v)
 	switch r.ColumnKey() {
-	case "quality", "crit", "block", totalFire, totalCold, totalLightning, totalAllRes, increasedES, totalElemental, totalChaos, totalSpeed, "map_iir", "map_packsize", "map_rare_monsters", "map_magic_monsters", "map_bonus":
+	case "quality", "crit", "block", totalFire, totalCold, totalLightning, totalAllRes, increasedES, totalElemental, totalChaos, totalSpeed, totalRarity, "map_iir", "map_packsize", "map_rare_monsters", "map_magic_monsters", "map_bonus":
 		return s + "%"
 	}
 	// Equipment rows can mention estimated DPS at (20%) quality.

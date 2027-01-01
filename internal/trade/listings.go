@@ -500,6 +500,27 @@ func (x Listing) PhysicalDPS() (float64, bool) {
 	return *v, true
 }
 
+// Trade indexes numeric affixes under their explicit total. Keep raw
+// domains separate so a crafted-only filter still reads just that roll.
+func (x Listing) filterValue(r Row, id string) (*float64, bool) {
+	v, ok := x.values[id]
+	if r.Kind != "explicit" || !r.Numeric() || !strings.HasPrefix(id, "explicit.stat_") || strings.Contains(id, "|") {
+		return v, ok
+	}
+	suffix := strings.TrimPrefix(id, "explicit")
+	for _, kind := range []string{"crafted", "fractured", "desecrated"} {
+		if part := x.values[kind+suffix]; part != nil {
+			if v == nil {
+				v = part
+			} else {
+				v = new(*v + *part)
+			}
+			ok = true
+		}
+	}
+	return v, ok
+}
+
 func (x Listing) Roll(r Row) (float64, bool) {
 	if !r.Numeric() {
 		return 0, false
@@ -531,7 +552,7 @@ func (x Listing) Roll(r Row) (float64, bool) {
 		ids = []string{r.key}
 	}
 	for _, id := range ids {
-		if v := x.values[id]; v != nil && (!checkBounds || *v >= lo && *v <= hi) {
+		if v, _ := x.filterValue(r, id); v != nil && (!checkBounds || *v >= lo && *v <= hi) {
 			if r.Invert {
 				return -*v, true
 			}
@@ -597,7 +618,7 @@ func (s Search) Match(rows []Listing) []Listing {
 		keep := hits[:0]
 		for _, x := range hits {
 			for _, id := range ids {
-				v, ok := x.values[id]
+				v, ok := x.filterValue(r, id)
 				if !ok || v == nil && len(b) > 0 {
 					continue
 				}

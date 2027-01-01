@@ -2,6 +2,7 @@ package desktop
 
 import (
 	"runtime"
+	"strings"
 	"testing"
 
 	"github.com/ward-sentry/GoOrb/internal/market"
@@ -17,9 +18,14 @@ func TestCurrencySymbols(t *testing.T) {
 	if got := currencyFor("unlisted"); got.image != "" || got.label != "unlisted" {
 		t.Fatal(got)
 	}
-	for _, tier := range []string{"greater-exalted-orb", "perfect-exalted-orb"} {
-		if got := currencyFor(tier); got.image != "exalted" || got.label == "Ex" || got.label == "" {
-			t.Fatal(got)
+	for _, base := range []string{"Exalted Orb", "Chaos Orb", "Regal Orb", "Orb of Transmutation", "Orb of Augmentation"} {
+		for _, tier := range []string{"Greater", "Perfect"} {
+			name := tier + " " + base
+			got := currencyFor(strings.ReplaceAll(strings.ToLower(name), " ", "-"))
+			if got.name != name || got != currencyFor(name) || !market.HasHistoryID(got.name) ||
+				got.image != currencyFor(base).image || got.label == currencyFor(base).label || got.label == "" {
+				t.Errorf("%s: %+v", name, got)
+			}
 		}
 	}
 }

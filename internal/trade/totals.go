@@ -1,6 +1,8 @@
 package trade
 
 import (
+	"slices"
+
 	"github.com/ward-sentry/GoOrb/internal/item"
 )
 
@@ -27,6 +29,8 @@ const (
 	totalElemental    = "pseudo.pseudo_total_elemental_resistance"
 	totalChaos        = "pseudo.pseudo_total_chaos_resistance"
 	totalSpeed        = "pseudo.pseudo_increased_movement_speed"
+	totalRarity       = "total_item_rarity"
+	rarityStat        = ".stat_3917489142"
 )
 
 // The same mapping drives the clipboard and listing totals. Each source
@@ -48,12 +52,22 @@ var totalSources = map[string][]string{
 }
 
 type statTotals struct {
+	rarityRows                  int
 	raw                         map[string]statSpan
 	speedExplicit, chaosNonRune bool
 }
 
 func (t *statTotals) add(m item.Mod) []string {
 	ids := totalSources[statID(m)]
+	// The explicit clipboard template can also carry a map-only ID.
+	// Count the equipment modifier once, irrespective of its ID order.
+	switch m.Kind {
+	case "implicit", "explicit", "crafted", "fractured", "desecrated":
+		if m.Value != nil && slices.Contains(m.IDs, m.Kind+rarityStat) {
+			ids = []string{totalRarity}
+			t.rarityRows++
+		}
+	}
 	if len(ids) == 0 {
 		return nil
 	}
@@ -70,7 +84,7 @@ func (t *statTotals) add(m item.Mod) []string {
 			t.speedExplicit = t.speedExplicit || m.Kind != "implicit"
 		}
 	}
-	if v.value <= 0 {
+	if v.value <= 0 || ids[0] == totalRarity {
 		return nil
 	}
 	return ids
@@ -111,6 +125,9 @@ func (s *Search) addTotals(t statTotals, sources []contribution) {
 		s.Rows = append(s.Rows, Row{Kind: "pseudo", Label: label + "  " + format(v.value), ids: []string{id},
 			value: &v.value, Range: &[2]float64{v.low, v.high}, Better: 1, Enabled: enabled, HiddenBy: reason,
 			AllowZeroMin: true, perfectOnly: v.fracturedT1})
+	}
+	if s.Item.Rarity == "Rare" && categoryFor(s.Item) == "accessory.ring" && t.rarityRows > 1 {
+		add(totalRarity, tr("Total rarity of items found", "Суммарная редкость найденных предметов"), false, SecondaryProperty)
 	}
 	add(totalElemental, tr("Total elemental resistance", "Сумма сопротивлений стихиям"), true, Visible)
 	add(totalES, tr("Total maximum Energy Shield", "Всего энергетического щита"), false, Visible)

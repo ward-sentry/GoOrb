@@ -39,6 +39,7 @@ type Mod struct {
 	AutoSelect, CharmSlot  bool
 	CorruptionEnhancement  bool
 	Tier, Rank             int
+	increasedEffect        int
 	Section                int // One-based clipboard section, shared by all modifiers between separators.
 	Rolls                  []Roll
 	// Parts names independent rolls in clipboard order. They share one Trade ID.
@@ -57,6 +58,7 @@ var (
 	namedRange   = regexp.MustCompile(`\([^()0-9]+-[^()0-9]+\)`)
 	tier         = regexp.MustCompile(`Tier:? (\d+)`)
 	rank         = regexp.MustCompile(`Rank:? (\d+)`)
+	modEffect    = regexp.MustCompile(` — ([0-9]{1,3})% (?:Increased|увеличение)\s*}$`)
 	gem          = regexp.MustCompile(` \((?:Level|[Уу]ровень) (\d+)\)$`)
 	commaDecimal = regexp.MustCompile(`(\d),(\d)`)
 	groupSpace   = regexp.MustCompile(`(\d)[ \x{00a0}\x{202f}](\d{3})\b`)
@@ -333,6 +335,9 @@ func Parse(text string) (Item, error) {
 
 func metadata(s string) Mod {
 	m := Mod{Kind: "explicit"}
+	if sub := modEffect.FindStringSubmatch(s); sub != nil {
+		m.increasedEffect = integer(sub[1])
+	}
 	header, _, _ := strings.Cut(strings.Trim(s, "{}"), " — ")
 	// Only the leading descriptor identifies the source. Affix names
 	// ("of the Enchanter") and tags ("Чары") can contain source words.
@@ -377,6 +382,9 @@ func (it *Item) ParseMod(s string, m Mod) Mod {
 	m.Raw = s
 	if strings.HasPrefix(s, "Grants Skill: ") || strings.HasPrefix(s, "Дарует умение: ") {
 		s = skillCap.ReplaceAllString(s, "")
+	}
+	if strings.HasSuffix(s, " — Unscalable Value") || strings.HasSuffix(s, " — Неизменяемое значение") {
+		m.increasedEffect = 0
 	}
 	s = strings.TrimSuffix(s, " — Unscalable Value")
 	s = strings.TrimSuffix(s, " — Неизменяемое значение")

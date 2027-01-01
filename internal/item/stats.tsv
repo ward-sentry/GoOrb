@@ -347,6 +347,7 @@
 # to maximum number of Elemental Infusions	fractured		fractured.stat_4097212302	1
 # to maximum number of Elemental Infusions	implicit		implicit.stat_4097212302	1
 # to maximum number of Summoned Totems	explicit		explicit.stat_429867172	1
+# to maximum number of Summoned Totems	fractured		fractured.stat_429867172	1
 # to maximum number of Summoned Totems which cast Spells	desecrated		desecrated.stat_2534271310	1
 # to maximum number of Summoned Totems which cast Spells	explicit		explicit.stat_2534271310	1
 # to maximum number of Summoned Totems which use Melee Attacks	desecrated		desecrated.stat_102379172	1
@@ -462,6 +463,7 @@
 # к максимальному количеству стихийных насыщений	fractured		fractured.stat_4097212302	1
 # к максимальному количеству стихийных насыщений	implicit		implicit.stat_4097212302	1
 # к максимальному количеству установленных тотемов	explicit		explicit.stat_429867172	1
+# к максимальному количеству установленных тотемов	fractured		fractured.stat_429867172	1
 # к максимуму гнезд	implicit		implicit.stat_962347445	1
 # к максимуму зарядов Кукловода	crafted		crafted.stat_1484026495	1
 # к максимуму зарядов Кукловода	desecrated		desecrated.stat_1484026495	1
@@ -1205,6 +1207,7 @@
 #% increased Damage while on Low Life	explicit		explicit.stat_1513447578	1
 #% increased Damage while on Low Life	rune		rune.stat_1513447578	1
 #% increased Damage while on Low Mana	explicit		explicit.stat_1482170859	1
+#% increased Damage while on Low Mana	rune		rune.stat_1482170859	1
 #% increased Damage while you have a Totem	desecrated		desecrated.stat_2543331226	1
 #% increased Damage while you have a Totem	explicit		explicit.stat_2543331226	1
 #% increased Damage while you have an active Charm	desecrated		desecrated.stat_627767961	1
@@ -1298,6 +1301,8 @@
 #% increased Effect of Prefixes	crafted		crafted.stat_1443502073	1
 #% increased Effect of Prefixes	explicit		explicit.stat_1443502073	1
 #% increased Effect of Prefixes	fractured		fractured.stat_1443502073	1
+#% increased Effect of Puppet Master	explicit		explicit.stat_2692607668	1
+#% increased Effect of Puppet Master	fractured		fractured.stat_2692607668	1
 #% increased Effect of Remnants	explicit		explicit.stat_3078574625	1
 #% increased Effect of Remnants in Area	explicit		explicit.stat_3078574625	1
 #% increased Effect of Remnants in Map	explicit		explicit.stat_3078574625	1
@@ -2349,6 +2354,7 @@
 #% of Damage from Hits is taken from your Spectres' Life before you	desecrated		desecrated.stat_54812069	1
 #% of Damage from Hits is taken from your Spectres' Life before you	explicit		explicit.stat_54812069	1
 #% of Damage from Hits is taken from your Spectres' Life before you	fractured		fractured.stat_54812069	1
+#% of Damage from Hits is taken from your nearest Shade's Life before you	explicit		explicit.stat_240994661	1
 #% of Damage from Hits is taken from your nearest Totem's Life before you	explicit		explicit.stat_2762445213	1
 #% of Damage is taken from Mana before Life	crafted		crafted.stat_458438597	1
 #% of Damage is taken from Mana before Life	desecrated		desecrated.stat_458438597	1
@@ -2375,6 +2381,7 @@
 #% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half	explicit		explicit.stat_1311130924	1
 #% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half	implicit		implicit.stat_1311130924	1
 #% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half	rune		rune.stat_1311130924	1
+#% of Damage with Werewolf and Ice Fragment Skills Converted to Lightning Damage	explicit		explicit.stat_4158776678	1
 #% of Elemental Damage Converted to Chaos Damage	explicit		explicit.stat_2295988214	1
 #% of Elemental Damage Converted to Cold Damage	explicit		explicit.stat_210092264	1
 #% of Elemental Damage Converted to Fire Damage	explicit		explicit.stat_40154188	1
@@ -3804,6 +3811,7 @@
 #% to maximum Block chance	desecrated		desecrated.stat_480796730	1
 #% to maximum Block chance	enchant		enchant.stat_480796730	1
 #% to maximum Block chance	explicit		explicit.stat_480796730	1
+#% to maximum Block chance	fractured		fractured.stat_480796730	1
 #% to maximum Block chance if you've Blocked a Hit with a Blocking Skill Recently	rune		rune.stat_3617372509	1
 #% брони также применяется к получаемому стихийному урону за каждые 5% шанса отклонения этого удара	explicit		explicit.stat_2759547262	1
 #% брони также применяется к получаемому урону от молнии	rune		rune.stat_2200571612	1
@@ -3893,6 +3901,7 @@
 #% к максимуму шанса блока	desecrated		desecrated.stat_480796730	1
 #% к максимуму шанса блока	enchant		enchant.stat_480796730	1
 #% к максимуму шанса блока	explicit		explicit.stat_480796730	1
+#% к максимуму шанса блока	fractured		fractured.stat_480796730	1
 #% к максимуму шанса блока, если недавно вы блркировали удар блокирующим умением	rune		rune.stat_3617372509	1
 #% к превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну	desecrated		desecrated.stat_2045949233	1
 #% к превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну	explicit		explicit.stat_2045949233	1
@@ -4490,6 +4499,7 @@
 #% получаемого урона от стихий восполняется в виде энергетического щита	desecrated		desecrated.stat_2896115339	1
 #% получаемого урона от стихий восполняется в виде энергетического щита	explicit		explicit.stat_2896115339	1
 #% получаемого урона от стихий от ударов становится уроном хаосом	explicit		explicit.stat_1175213674	1
+#% получаемого урона от ударов берется из здоровья ближайшей к вам тени вместо вашего	explicit		explicit.stat_240994661	1
 #% получаемого урона от ударов берется из здоровья вашего ближайшего тотема	explicit		explicit.stat_2762445213	1
 #% получаемого урона от ударов берется из здоровья вашего повреждаемого компаньона вместо вашего	explicit		explicit.stat_1150343007	1
 #% получаемого урона от ударов берется из здоровья вашего повреждаемого компаньона вместо вашего	rune		rune.stat_1150343007	1
@@ -5754,6 +5764,7 @@
 #% увеличение урона при малом количестве здоровья	explicit		explicit.stat_1513447578	1
 #% увеличение урона при малом количестве здоровья	rune		rune.stat_1513447578	1
 #% увеличение урона при низком уровне маны	explicit		explicit.stat_1482170859	1
+#% увеличение урона при низком уровне маны	rune		rune.stat_1482170859	1
 #% увеличение урона при поддержании	explicit		explicit.stat_3117350999	1
 #% увеличение урона приспешников за каждое отдельное умение-приказ, используемое за последние 15 секунд	crafted		crafted.stat_3526763442	1
 #% увеличение урона приспешников за каждое отдельное умение-приказ, используемое за последние 15 секунд	desecrated		desecrated.stat_3526763442	1
@@ -6904,6 +6915,7 @@
 #% урона от стихий становится уроном хаосом	explicit		explicit.stat_2295988214	1
 #% урона от холода становится уроном от молнии	explicit		explicit.stat_1686824704	1
 #% урона от чар похищается в виде здоровья	explicit		explicit.stat_782941180	1d
+#% урона умениями волколака и кусков льда становится уроном от молнии	explicit		explicit.stat_4158776678	1
 #% усиление бонусов от надетых колец	explicit		explicit.stat_2793222406	1
 #% усиление бонусов, полученных от левого надетого кольца	explicit		explicit.stat_513747733	1
 #% усиление бонусов, полученных от левого надетого кольца	fractured		fractured.stat_513747733	1
@@ -6932,6 +6944,8 @@
 #% усиление эффекта Колдовского выброса на вас	fractured		fractured.stat_2103650854	1
 #% усиление эффекта Колдовского выброса на вас	implicit		implicit.stat_2103650854	1
 #% усиление эффекта Колдовского выброса на вас	rune		rune.stat_2103650854	1
+#% усиление эффекта Кукловода	explicit		explicit.stat_2692607668	1
+#% усиление эффекта Кукловода	fractured		fractured.stat_2692607668	1
 #% усиление эффекта Подношений	crafted		crafted.stat_3191479793	1
 #% усиление эффекта Подношений	desecrated		desecrated.stat_3191479793	1
 #% усиление эффекта Подношений	explicit		explicit.stat_3191479793	1
@@ -7391,6 +7405,7 @@ All Damage from Hits with this Weapon Contributes to Pin Buildup	explicit		expli
 All Damage taken from Hits Contributes to Magnitude of Chill inflicted on you	explicit		explicit.stat_1705072014	1
 All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you	explicit		explicit.stat_2420248029	1
 All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you	explicit		explicit.stat_1291285202	1
+All Extra Content in Map has a chance to be infuenced by the Sanguar	explicit		explicit.stat_4103496559	1
 All Mage's Legacies have #% increased effect per duplicate Mage's Legacy you have	explicit		explicit.stat_3874491706	1
 All damage taken bypasses Runic Ward	rune		rune.stat_3814102597	1
 All damage with this Weapon causes Electrocution buildup	explicit		explicit.stat_1910743684	1
@@ -7401,6 +7416,8 @@ Allies in your Presence Regenerate # Life per second	desecrated		desecrated.stat
 Allies in your Presence Regenerate # Life per second	explicit		explicit.stat_4010677958	1d
 Allies in your Presence Regenerate # Life per second	fractured		fractured.stat_4010677958	1d
 Allies in your Presence Regenerate # Life per second	rune		rune.stat_4010677958	1d
+Allies in your Presence Regenerate # Rage per second if you have gained Rage Recently	explicit		explicit.stat_678416802	1d
+Allies in your Presence Regenerate # Rage per second if you have gained Rage Recently	fractured		fractured.stat_678416802	1d
 Allies in your Presence Regenerate #% of their Maximum Life per second	explicit		explicit.stat_3081479811	1d
 Allies in your Presence Regenerate #% of your Maximum Life per second	rune		rune.stat_1911097163	1d
 Allies in your Presence Regenerate Life equal to #% of your maximum Life per second	explicit		explicit.stat_839061788	1a
@@ -8598,6 +8615,8 @@ Attacks Chain an additional time	desecrated	1	desecrated.stat_3868118796	1
 Attacks Chain an additional time	explicit	1	explicit.stat_3868118796	1
 Attacks Gain #% of Damage as Extra Cold Damage	explicit		explicit.stat_1484500028	1
 Attacks Gain #% of Damage as Extra Fire Damage	explicit		explicit.stat_1049080093	1
+Attacks Gain #% of Damage as Extra Physical Damage	explicit		explicit.stat_2707870225	1
+Attacks Gain #% of Damage as extra Chaos Damage	explicit		explicit.stat_1288439911	1
 Attacks Gain #% of Physical Damage as extra Chaos Damage	explicit		explicit.stat_261503687	1
 Attacks always Maim on Hit	implicit	100	implicit.stat_1510714129	1
 Attacks cost an additional #% of your maximum Mana	explicit		explicit.stat_2157692677	1
@@ -8784,6 +8803,7 @@ Bonded: #% increased Mana Regeneration Rate	rune		rune.stat_1007312071	1
 Bonded: #% increased Movement Speed	rune		rune.stat_4106964676	1a
 Bonded: #% increased Movement Speed while Sprinting	rune		rune.stat_3842722415	1a
 Bonded: #% increased Parry Damage	rune		rune.stat_2140782379	1
+Bonded: #% increased Parry Hit Area of Effect	rune		rune.stat_561862007	1
 Bonded: #% increased Parry Range	rune		rune.stat_3126632036	1
 Bonded: #% increased Presence Area of Effect	rune		rune.stat_2894111835	1
 Bonded: #% increased Projectile Damage	rune		rune.stat_2418344131	1
@@ -8878,6 +8898,7 @@ Bonded: Knocks Enemies Back on Hit	rune		rune.stat_1512261731	1
 Bonded: Leeches #% of maximum Life when you Cast a Spell	rune		rune.stat_1584590139	1a
 Bonded: Loads an additional bolt	rune		rune.stat_770512872	1
 Bonded: Meta Skills have #% increased Reservation Efficiency	rune		rune.stat_4254029169	1
+Bonded: Minions Leeching Life from their Hits also causes you to Leech #% of that much Life	rune		rune.stat_3555293444	1d
 Bonded: Minions Revive #% faster	rune		rune.stat_839375491	1
 Bonded: Minions deal #% increased Damage	rune		rune.stat_1728593484	1
 Bonded: Minions have #% additional Physical Damage Reduction	rune		rune.stat_129783399	1
@@ -8894,6 +8915,7 @@ Bonded: Recover #% of maximum Life when one of your Minions is Revived	rune		run
 Bonded: Regenerate # Runic Ward per second	rune		rune.stat_2420303482	1
 Bonded: Regenerate #% of maximum Energy Shield per second	rune		rune.stat_3134782172	1
 Bonded: Regenerate #% of maximum Life per second	rune		rune.stat_1981392722	1a
+Bonded: Regenerate #% of maximum Life per second while Sprinting	rune		rune.stat_839196018	1d
 Bonded: Regenerate #% of maximum Life per second while Surrounded	rune		rune.stat_2549764820	1a
 Bonded: Remnants can be collected from #% further away	rune		rune.stat_3373098634	1
 Bonded: Remnants you create have #% increased effect	rune		rune.stat_3227486464	1
@@ -9039,6 +9061,7 @@ Cannot be Light Stunned while Channeling	explicit		explicit.stat_4227400694	1
 Cannot be Poisoned	explicit		explicit.stat_3835551335	1
 Cannot be Shocked	explicit		explicit.stat_491899612	1
 Cannot be Used manually	explicit		explicit.stat_1237409891	1
+Cannot be applied to Hunting Grounds	explicit		explicit.stat_3674114622	1
 Cannot be used while Manifested	explicit		explicit.stat_398335579	1
 Cannot cause Immobilisation buildup	explicit	-100	explicit.stat_266106022	1
 Cannot have Energy Shield	explicit		explicit.stat_410952253	1
@@ -9205,6 +9228,7 @@ Consume a Corpse in your Presence every # seconds	explicit		explicit.stat_149944
 Consume all Power Charges every 8 seconds to cause Mana Flasks to gain # Flask Charges per Power Charge Consumed	explicit		explicit.stat_1857497347	1
 Consume all Power Charges when you enter Stealth to gain equivalent Reaper's Touch	explicit		explicit.stat_3148791135	1
 Consumes all charges when used to grant Bloodwell for # seconds	explicit		explicit.stat_3108160764	1
+Contains an additional Shrine to Romira	explicit		explicit.stat_900830418	1
 Convert #% of Fire Damage with Mace Skills to Cold Damage	explicit		explicit.stat_1683568809	1
 Convert #% of Requirements to Dexterity	rune		rune.stat_1496740334	1
 Convert #% of Requirements to Intelligence	rune		rune.stat_2913012734	1
@@ -9232,6 +9256,9 @@ Critical Hits ignore Enemy Monster Elemental Resistances	explicit		explicit.stat
 Critical Hits ignore non-negative Enemy Monster Elemental Resistances	explicit		explicit.stat_2550130596	1a
 Critical Hits with Spells apply # Stack of Critical Weakness	explicit	1	explicit.stat_1550131834	1
 Critical Hits with Spells apply # Stacks of Critical Weakness	explicit		explicit.stat_1550131834	1
+Critical Hits with this weapon are Corrupting	crafted		crafted.stat_3731939127	1
+Critical Hits with this weapon are Corrupting	explicit		explicit.stat_3731939127	1
+Critical Hits with this weapon are Corrupting	fractured		fractured.stat_3731939127	1
 Critical Strikes have Culling Strike	explicit		explicit.stat_2996445420	1
 Critical Strikes have Culling Strike	fractured		fractured.stat_2996445420	1
 Crushes Enemies on Hit	implicit		implicit.stat_1503146834	1
@@ -9395,6 +9422,7 @@ Destroys all Augment Sockets on the item to create a Jewel Socket	rune		rune.sta
 Divine Flight	explicit		explicit.stat_2971398565	1
 Dodge Roll avoids all Hits	explicit		explicit.stat_3518087336	1
 Dodge Roll passes through Enemies	explicit		explicit.stat_1298316550	1
+Drop Blood Ground while moving, dealing 25% of your maximum Life per second as Physical Damage	rune		rune.stat_1931730620	1
 Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to #% of your maximum Life	explicit		explicit.stat_2356156926	1a
 Drop Shocked Ground while moving, lasting 8 seconds	explicit		explicit.stat_65133983	1
 Each Arrow fired is a Crescendo, Splinter, Reversing, Diamond, Covetous, or Blunt Arrow	explicit		explicit.stat_3891922348	1
@@ -9414,6 +9442,8 @@ Empowered Attacks deal #% increased Damage	fractured		fractured.stat_1569101201	
 Empowered Attacks deal #% reduced Damage	desecrated	-	desecrated.stat_1569101201	1
 Empowered Attacks deal #% reduced Damage	explicit	-	explicit.stat_1569101201	1
 Empowered Attacks deal #% reduced Damage	fractured	-	fractured.stat_1569101201	1
+Empowered Spells are Corrupting	crafted		crafted.stat_1027907703	1
+Empowered Spells are Corrupting	explicit		explicit.stat_1027907703	1
 Empowers the Map Boss of a Map # use remaining	implicit	1	implicit.stat_3376302538	1
 Empowers the Map Boss of a Map # uses remaining	implicit		implicit.stat_3376302538	1
 Enemies Chilled by your Hits can be Shattered as though Frozen	explicit		explicit.stat_3119292058	1
@@ -9491,6 +9521,7 @@ Equipment and Skill Gems have #% increased Attribute Requirements	explicit		expl
 Equipment and Skill Gems have #% reduced Attribute Requirements	desecrated	-	desecrated.stat_752930724	1
 Equipment and Skill Gems have #% reduced Attribute Requirements	explicit	-	explicit.stat_752930724	1
 Equipment has no Attribute Requirements	explicit		explicit.stat_2480151124	1
+Essence Monsters in Map are Bloodbound	explicit		explicit.stat_1987995822	1
 Evasion Rating also grants Chaos Damage reduction	explicit	100	explicit.stat_1909899819	1
 Evasion Rating also grants Elemental Damage reduction	explicit	100	explicit.stat_2733471571	1
 Evasion Rating also grants Elemental Damage reduction	fractured	100	fractured.stat_2733471571	1
@@ -9703,6 +9734,7 @@ Gain #% of Damage as Extra Lightning Damage	desecrated		desecrated.stat_32781367
 Gain #% of Damage as Extra Lightning Damage	explicit		explicit.stat_3278136794	1
 Gain #% of Damage as Extra Lightning Damage	fractured		fractured.stat_3278136794	1
 Gain #% of Damage as Extra Lightning Damage	rune		rune.stat_3278136794	1
+Gain #% of Damage as Extra Lightning Damage against Frozen targets	explicit		explicit.stat_1629698196	1
 Gain #% of Damage as Extra Lightning Damage while you are missing Runic Ward	crafted		crafted.stat_457920946	1
 Gain #% of Damage as Extra Lightning Damage while you are missing Runic Ward	explicit		explicit.stat_457920946	1
 Gain #% of Damage as Extra Lightning Damage with Spells	crafted		crafted.stat_323800555	1
@@ -9966,6 +9998,7 @@ Hits with this weapon do not count towards the number of Hits Bells take to dest
 Hits with this weapon have # to # Added Physical Damage per 1% Block Chance	explicit		explicit.stat_2036307261	1
 Hits with this weapon have # to # Added Physical Damage per 1% Block Chance	rune		rune.stat_2036307261	1
 Hits with this weapon have # to # Added Physical Damage per 10 Spirit	explicit		explicit.stat_1593330890	1
+Hulking Form	explicit		explicit.stat_3444701933	1
 Ice Crystals have #% increased maximum Life per 5% Cold Resistance you have	explicit		explicit.stat_740421489	1a
 Ice Crystals have #% reduced maximum Life per 5% Cold Resistance you have	explicit	-	explicit.stat_740421489	1a
 If Map was not previously Irradiated, completing Map adds Irradiation instead	explicit		explicit.stat_2371108370	1
@@ -10048,6 +10081,7 @@ Inflicts Bleeding on Hit	rune		rune.stat_2091621414	1
 Inflicts Corrupted Blood equal to #% of Physical Hit Damage	explicit		explicit.stat_4272554393	1
 Inflicts Corrupted Blood equal to #% of Physical Hit Damage	fractured		fractured.stat_4272554393	1
 Inflicts Elemental Exposure when this Weapon Fully Breaks Armour	explicit		explicit.stat_359380213	1
+Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds	explicit		explicit.stat_1095321948	1
 Inflicts Runefather's Challenge on enemies # metres in front of you when Raised, no more than once every 2 seconds	explicit		explicit.stat_774222208	1d
 Inflicts a random Curse on you when your Totems die, ignoring Curse limit	explicit		explicit.stat_2918129907	1
 Inherent Rage loss starts # seconds later	desecrated		desecrated.stat_3987691524	1
@@ -10313,11 +10347,22 @@ Map contains #% increased number of Runic Monster Markers	implicit		implicit.sta
 Map contains #% reduced number of Monster Markers	implicit	-	implicit.stat_1915989164	1
 Map contains #% reduced number of Runic Monster Markers	explicit	-	explicit.stat_1640965354	1
 Map contains #% reduced number of Runic Monster Markers	implicit	-	implicit.stat_1640965354	1
+Map contains Caedron, the Hyena Lord and many packs of lesser beasts	explicit		explicit.stat_1869653754	1
+Map contains Chetza, the Feathered Plague and many packs of mutated wildlife	explicit		explicit.stat_2389318376	1
+Map contains Gorian, the Moving Earth and many packs of their brood of vermin	explicit		explicit.stat_286272493	1
+Map contains Karash, The Dune Dweller and many packs of arachnoids	explicit		explicit.stat_3289135505	1
+Map contains The Black Crow and many packs of bramble beasts	explicit		explicit.stat_1592393706	1
+Map contains The Crimson Wildwood	explicit		explicit.stat_2862642443	1
+Map contains The Sandstrider and many packs aquatic mutations	explicit		explicit.stat_2331158889	1
+Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements	explicit		explicit.stat_2771409108	1
+Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds	explicit		explicit.stat_1269385073	1
+Map contains a Bloodbound Feeder	explicit		explicit.stat_856054164	1
 Map contains a Summoning Circle	explicit	1	explicit.stat_2839545956	1
 Map contains a Summoning Circle Area contains # Reactivation Runes	explicit		explicit.stat_2839545956	1
 Map contains an additional Abyss	desecrated	1	desecrated.stat_3490187949	1
 Map contains an additional Abyss	explicit	1	explicit.stat_1070816711,explicit.stat_3490187949	1
 Map contains an additional Azmeri Spirit	explicit	1	explicit.stat_775597083	1
+Map contains an additional Bloodbound Rogue Exile	explicit		explicit.stat_3289741000	1
 Map contains an additional Breach	explicit	100	explicit.stat_3049505189	1
 Map contains an additional Essence	explicit	1	explicit.stat_2162684861,explicit.stat_395808938	1
 Map contains an additional Incubator Queen	desecrated	1	desecrated.stat_1827854662	1
@@ -10417,6 +10462,7 @@ Minions Break Armour equal to #% of Physical damage dealt	desecrated		desecrated
 Minions Break Armour equal to #% of Physical damage dealt	explicit		explicit.stat_195270549	1
 Minions Break Armour equal to #% of Physical damage dealt	fractured		fractured.stat_195270549	1
 Minions Gain #% of their Physical Damage as Extra Lightning Damage	rune		rune.stat_1433756169	1
+Minions Leech #% of Physical Attack Damage as Life	rune		rune.stat_3097991065	1d
 Minions Regenerate #% of maximum Life per second	desecrated		desecrated.stat_2479683456	1da
 Minions Regenerate #% of maximum Life per second	explicit		explicit.stat_2479683456	1da
 Minions Revive #% faster	desecrated		desecrated.stat_2639966148	1
@@ -10696,7 +10742,9 @@ Non-Channelling Skills have #% increased Spell Critical Hit Chance per 100 maxim
 Non-Channelling Skills have #% increased Spell Critical Hit Chance per 100 maximum Mana	explicit		explicit.stat_1367999357	1
 Non-Channelling Skills have #% reduced Spell Critical Hit Chance per 100 maximum Life	explicit	-	explicit.stat_170426423	1a
 Non-Channelling Skills have #% reduced Spell Critical Hit Chance per 100 maximum Mana	explicit	-	explicit.stat_1367999357	1
+Non-Channelling Spells Gain #% of Damage as extra Fire damage for each 100 current Mana you have	explicit		explicit.stat_2095463804	1
 Non-Channelling Spells cost an additional #% of your maximum Life	explicit		explicit.stat_1920747151	1a
+Non-Channelling Spells cost an additional #% of your maximum Mana	explicit		explicit.stat_772107001	-1
 Non-Channelling Spells have #% increased Magnitude of Ailments per 100 maximum Life	explicit		explicit.stat_4245905059	1a
 Non-Channelling Spells have #% reduced Magnitude of Ailments per 100 maximum Life	explicit	-	explicit.stat_4245905059	1a
 Notable Passive Skills in Radius also grant # to Maximum Rage	crafted		crafted.stat_1846980580	1
@@ -11064,6 +11112,7 @@ Pain Attunement	explicit		explicit.stat_98977150	1
 Pain Attunement	rune		rune.stat_98977150	1
 Parried Debuff lasts for an additional # second	explicit		explicit.stat_1156833964	1
 Parried Debuff lasts for an additional # second	implicit		implicit.stat_1156833964	1
+Parried Debuff lasts for an additional # second	rune		rune.stat_1156833964	1
 Parried Debuff lasts for an additional # seconds	explicit		explicit.stat_1156833964	1
 Parried Debuff lasts for an additional # seconds	implicit		implicit.stat_1156833964	1
 Parried enemies take more Spell Damage instead of more Attack Damage	explicit		explicit.stat_3488640354	1
@@ -11406,6 +11455,26 @@ Runic Ward recovery can Overflow maximum Runic Ward	implicit		implicit.stat_3408
 Sacrifice # Life to not consume the last bolt when firing	explicit		explicit.stat_76982026	1
 Sacrifice #% of maximum Life to gain that much Energy Shield when you Cast a Spell	explicit		explicit.stat_613752285	1a
 Sacrifice #% of maximum Life to gain that much Guard when you Dodge Roll	rune		rune.stat_1585886916	1a
+Sacrifice up to 10 Chaos Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|49977	1
+Sacrifice up to 10 Gemcutter's Prisms to receive double on Trial completion	explicit		explicit.stat_3076483222|53954	1
+Sacrifice up to 10 Greater Exalted Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|8084	1
+Sacrifice up to 10 Greater Regal Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|30874	1
+Sacrifice up to 10 Orbs of Alchemy to receive double on Trial completion	explicit		explicit.stat_3076483222|20358	1
+Sacrifice up to 10 Vaal Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|64921	1
+Sacrifice up to 2 Divine Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|61382	1
+Sacrifice up to 20 Arcanist's Etchers to receive double on Trial completion	explicit		explicit.stat_3076483222|38303	1
+Sacrifice up to 20 Armourer's Scraps to receive double on Trial completion	explicit		explicit.stat_3076483222|4897	1
+Sacrifice up to 20 Artificer's Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|19846	1
+Sacrifice up to 20 Blacksmith's Whetstones to receive double on Trial completion	explicit		explicit.stat_3076483222|32821	1
+Sacrifice up to 20 Exalted Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|62634	1
+Sacrifice up to 20 Glassblower's Baubles to receive double on Trial completion	explicit		explicit.stat_3076483222|136	1
+Sacrifice up to 20 Regal Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|54496	1
+Sacrifice up to 3 Orb of Annulments to receive double on Trial completion	explicit		explicit.stat_3076483222|19854	1
+Sacrifice up to 3 Orbs of Chance to receive double on Trial completion	explicit		explicit.stat_3076483222|45026	1
+Sacrifice up to 3 Perfect Chaos Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|56025	1
+Sacrifice up to 3 Perfect Exalted Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|6774	1
+Sacrifice up to 3 Perfect Regal Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|51981	1
+Sacrifice up to 5 Greater Chaos Orbs to receive double on Trial completion	explicit		explicit.stat_3076483222|42106	1
 Sand Disks have #% increased Area of Effect	desecrated		desecrated.stat_1876670776	1
 Sand Disks have #% increased Area of Effect	explicit		explicit.stat_1876670776	1
 Sand Disks have #% increased Area of Effect	fractured		fractured.stat_1876670776	1
@@ -11451,6 +11520,7 @@ Skills Gain #% of damage as Extra Lightning damage per 50 Runic Ward Cost	implic
 Skills can build and retain Combo regardless of Weapon Set	explicit		explicit.stat_650991853	1
 Skills deal #% increased Damage per Connected Red Support Gem	explicit		explicit.stat_3947148752	1
 Skills deal #% reduced Damage per Connected Red Support Gem	explicit	-	explicit.stat_3947148752	1
+Skills detonated by Detonators deal #% more Damage	explicit		explicit.stat_7517087	1
 Skills from Corrupted Gems have #% increased Cost Efficiency during any Flask Effect	explicit		explicit.stat_2638381947	1
 Skills from Corrupted Gems have #% of Mana Costs Converted to Life Costs	explicit		explicit.stat_2035336006	1
 Skills from Corrupted Gems have Mana Costs Converted to Life Costs	explicit	100	explicit.stat_2035336006	1
@@ -11844,8 +11914,10 @@ Strikes deal Splash Damage	explicit		explicit.stat_3675300253	1
 Strikes deal Splash Damage	fractured		fractured.stat_3675300253	1
 Strikes deal Splash Damage	implicit		implicit.stat_3675300253	1
 Strikes deal Splash Damage	rune		rune.stat_3675300253	1
+Strongboxes in Map summon Bloodbound Rare monsters	explicit		explicit.stat_2392272770	1
 Stun Threshold is Doubled while Blocking	explicit		explicit.stat_3686997387	1
 Stun Threshold is Doubled while Blocking	rune		rune.stat_3686997387	1
+Summoning Circles are bent to the will of Romira	explicit		explicit.stat_4095432077	1
 Surprise enemies in your Presence when you break Stealth	explicit		explicit.stat_2091914619	1
 Sword Skills Convert #% of Physical Damage to Chaos Damage	explicit		explicit.stat_1161309333	1
 Sword Skills used from Ready Stance have #% chance to be Echoed	desecrated		desecrated.stat_1669696904	1
@@ -12082,6 +12154,8 @@ You are Blind	explicit		explicit.stat_3774577097	1
 You are Blood-Soaked	explicit		explicit.stat_2366265328	1
 You are Cursed with Despair	explicit		explicit.stat_2177148618	1
 You are Immune to Bleeding	implicit		implicit.stat_1133045724	1
+You are Unaffected by Ignite	explicit		explicit.stat_2635869389	1
+You are Unaffected by Poison	explicit		explicit.stat_1953432004	1
 You are considered on Low Life while at #% of maximum Life or below instead	explicit		explicit.stat_356835700	1a
 You can Socket # additional copies of each Lineage Support Gem, in different Skills	explicit		explicit.stat_664024640	1
 You can Socket an additional copy of each Lineage Support Gem, in different Skills	explicit	1	explicit.stat_664024640	1
@@ -12217,6 +12291,7 @@ Your Minions are Gigantic if they have Revived Recently	fractured		fractured.sta
 Your Sand Disks are Vampiric	explicit		explicit.stat_2092597503	1
 Your Sand Disks are Vampiric	fractured		fractured.stat_2092597503	1
 Your Sand Disks deal #% more Damage against Frozen enemies	implicit		implicit.stat_3324146951	1
+Your Skills treat Electrocuted targets as though also Frozen Can Consume Electrocution from targets as though it was Freeze	explicit		explicit.stat_1956823238	1
 Your Strikes are Holyflame Boosted once every # seconds	implicit		implicit.stat_2415342869	1
 Your Strikes are Vampirically Boosted once every # seconds	implicit		implicit.stat_3950762415	1
 Your Strikes are Vampirically Boosted once every 6 seconds	explicit		explicit.stat_2957328852	1
@@ -13238,6 +13313,8 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Атаки луком с #% превосходящим шансом могут выпустить дополнительный снаряд	rune		rune.stat_2463230181	1
 Атаки наносят #% от урона в виде дополнительного урона от огня	explicit		explicit.stat_1049080093	1
 Атаки наносят #% от урона в виде дополнительного урона от холода	explicit		explicit.stat_1484500028	1
+Атаки наносят #% от урона в виде дополнительного физического урона	explicit		explicit.stat_2707870225	1
+Атаки наносят #% урона в виде дополнительного урона хаосом	explicit		explicit.stat_1288439911	1
 Атаки наносят #% физического урона в виде дополнительного урона хаосом	explicit		explicit.stat_261503687	1
 Атаки наносят дополнительный максимум урона от молнии в размере #% от максимума маны	explicit		explicit.stat_3258071686	1
 Атаки наносят дополнительный физический урон в размере #% от их расхода здоровья	explicit		explicit.stat_755071031	1
@@ -13470,6 +13547,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Ваши удары учитывают сопротивление холоду, как если бы оно было на #% больше текущего	enchant	-	enchant.stat_3417711605	1a
 Ваши удары учитывают сопротивление холоду, как если бы оно было на #% больше текущего	explicit	-	explicit.stat_3417711605	1a
 Ваши удары учитывают сопротивление холоду, как если бы оно было на #% больше текущего	fractured	-	fractured.stat_3417711605	1a
+Ваши умения считают наэлектризованных врагов как если бы они были еще и замороженными Вы можете поглощать электризацию на целях, как если бы это была заморозка	explicit		explicit.stat_1956823238	1
 Вашу броню нельзя разрушить	explicit		explicit.stat_817816863	1
 Вдохновение болью	explicit		explicit.stat_98977150	1
 Вдохновение болью	rune		rune.stat_98977150	1
@@ -13488,6 +13566,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Весь урон этим оружием участвует в накоплении шкалы электризации	rune		rune.stat_1910743684	1
 Весь урон, наносимый приспешниками, влияет на накопление шкалы заморозки	explicit		explicit.stat_2314406354	1
 Вечное жертвоприношение	explicit		explicit.stat_145598447	1
+Взорванные детонаторами умения наносят на #% больше урона	explicit		explicit.stat_7517087	1
 Вкопанные клинки подпитываются предками	implicit		implicit.stat_1197524343	1
 Вместо здоровья регенерируется энергетический щит	explicit		explicit.stat_632761194	1
 Во время бега ваша скорость невосприимчива к замедлениям	explicit		explicit.stat_3128773415	1
@@ -13663,6 +13742,8 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Вы не можете получить сильное оглушение во время бега	explicit		explicit.stat_300027826	1
 Вы не можете получить эффект Скованности	enchant		enchant.stat_721014846	1
 Вы не можете регенерировать ману, если недавно вы не наносили критический удар	explicit		explicit.stat_1458880585	1
+Вы невосприимчивы к отравлению	explicit		explicit.stat_1953432004	1
+Вы невосприимчивы к поджогу	explicit		explicit.stat_2635869389	1
 Вы обагрены кровью	explicit		explicit.stat_2366265328	1
 Вы одержимы Духом кабана	explicit		explicit.stat_3712175671	1
 Вы ослеплены	explicit		explicit.stat_3774577097	1
@@ -14654,6 +14735,9 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Критические удары разрушают # брони	explicit		explicit.stat_22175330	1
 Критические удары чарами накладывают # заряд критической уязвимости	explicit	1	explicit.stat_1550131834	1
 Критические удары чарами накладывают # заряда критической уязвимости	explicit		explicit.stat_1550131834	1
+Критические удары этим оружием оскверняют	crafted		crafted.stat_3731939127	1
+Критические удары этим оружием оскверняют	explicit		explicit.stat_3731939127	1
+Критические удары этим оружием оскверняют	fractured		fractured.stat_3731939127	1
 Кровь гиганта	explicit		explicit.stat_1875158664	1
 Кувырок проходит на #% быстрее	explicit		explicit.stat_504054855	1
 Кувырок проходит сквозь врагов	explicit		explicit.stat_1298316550	1
@@ -15426,6 +15510,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Накладывает оцепенение при нанесении удара	implicit	100	implicit.stat_2933846633	1
 Накладывает оцепенение при нанесении удара	weapon.explicit	100	explicit.stat_2933846633	1
 Накладывает оцепенение при нанесении удара	weapon.implicit	100	implicit.stat_2933846633	1
+Накладывает расаплавленное золото при нанесении удара, если вы накладывали сильное оглушение на врага за последние 10 секунд	explicit		explicit.stat_1095321948	1
 Накладывает раскол брони при отбрасывании врагов с полностью разрушенной броней	explicit		explicit.stat_433306972	1
 Накладывает сильное оглушение на врагов открывающими ударами	explicit		explicit.stat_2239359438	1
 Накладывает сильное оглушение на врагов с полным здоровьем	explicit		explicit.stat_668076381	1
@@ -15453,6 +15538,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Наносит #% от избыточного урона врагам в радиусе 2 м от убитого врага	explicit		explicit.stat_1993713050	1
 Наносит #% от избыточного урона врагам в радиусе 2 м от убитого врага	rune		rune.stat_1993713050	1
 Наносит #% от урона в виде дополнительного урона от каждой стихии	rune		rune.stat_731403740	1
+Наносит #% от урона в виде дополнительного урона от молнии по замороженным врагам	explicit		explicit.stat_1629698196	1
 Наносит #% от урона в виде дополнительного урона от огня за каждое жертвенное пламя	explicit		explicit.stat_3197803470	1
 Наносит #% от урона в виде дополнительного урона от случайной стихии	rune		rune.stat_3617669804	1
 Наносит #% от урона в виде дополнительного урона от холода по замороженным врагам	explicit		explicit.stat_2679696726	1
@@ -15594,7 +15680,9 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Нельзя блокировать	explicit		explicit.stat_1465760952	1
 Нельзя использовать самостоятельно	explicit		explicit.stat_1237409891	1
 Нельзя использовать флаконы здоровья Не-уникальные флаконы здоровья постоянно применяют свой эффект Восстановление от флаконов здоровья не может быть мгновенным Восстановление от ваших флаконов здоровья не может применяться на кого-либо кроме вас	explicit		explicit.stat_1580426064	1
+Неподдерживаемые чары наносят #% от урона в виде дополнительного урона от огня за каждые 100 имеющейся у вас маны	explicit		explicit.stat_2095463804	1
 Неподдерживаемые чары расходуют дополнительно #% от вашего максимума здоровья	explicit		explicit.stat_1920747151	1a
+Неподдерживаемые чары расходуют дополнительно #% от вашего максимума маны	explicit		explicit.stat_772107001	-1
 Несокрушимость	explicit		explicit.stat_1683578560	1
 Несокрушимость	rune		rune.stat_1683578560	1
 Нестабильные Разломы на ваших картах получают # дополнительных секунд(-ы) до разрушения при заполнении таймера	explicit		explicit.stat_4104094246	1
@@ -15667,6 +15755,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Ослепляет врагов при нанесении удара, пока у вас размещены рубин и сапфир	explicit		explicit.stat_3587953142	1
 Ослепляет врагов при нанесении удара, пока у вас размещены рубин и сапфир	fractured		fractured.stat_3587953142	1
 Ослепляет цели, когда вы отравляете их	explicit		explicit.stat_60826109	1
+Оставвляет кровавую землю при передвижении, нанося 25% от вашего максимума здоровья в секунду в виде физического урона	rune		rune.stat_1931730620	1
 Оставляет поджигающую землю при движении, которая длится 8 секунд и поджигает врагов как при нанесении урона от огня в размере #% от вашего здоровья	explicit		explicit.stat_2356156926	1a
 Оставляет при перемещении заряженную землю, которая длится 8 секунд	explicit		explicit.stat_65133983	1
 Остаточные волны от умений мощных ударов с #% шансом могут создать вздыбленную землю	explicit		explicit.stat_2287006936	1
@@ -15706,6 +15795,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Отрицательный эффект парирования длится дополнительно # секунд(-ы)	implicit		implicit.stat_1156833964	1
 Отрицательный эффект парирования длится дополнительно # секунду	explicit		explicit.stat_1156833964	1
 Отрицательный эффект парирования длится дополнительно # секунду	implicit		implicit.stat_1156833964	1
+Отрицательный эффект парирования длится дополнительно # секунду	rune		rune.stat_1156833964	1
 Отсутствует изначальная потеря свирепости	explicit		explicit.stat_4163076972	1
 Отсутствуют требования к характеристикам	explicit		explicit.stat_2739148464	1
 Охлаждение имеет на вас обратный эффект	explicit		explicit.stat_2955966707	1
@@ -15861,6 +15951,26 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Пригвожденные враги не могут выполнять действия	explicit		explicit.stat_451088309	1
 Принесенные в жертву на алтарях Ритуала монстры даруют увеличенное на #% количество дани	explicit		explicit.stat_159726667	1
 Принесенные в жертву на алтарях Ритуала монстры даруют уменьшенное на #% количество дани	explicit	-	explicit.stat_159726667	1
+Принести в жертву 10 больших сфер возвышения, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|8084	1
+Принести в жертву 10 больших сфер царей, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|30874	1
+Принести в жертву 10 призм камнереза, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|53954	1
+Принести в жертву 10 сфер алхимии, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|20358	1
+Принести в жертву 10 сфер ваал, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|64921	1
+Принести в жертву 10 сфер хаоса, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|49977	1
+Принести в жертву 2 божественные сферы, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|61382	1
+Принести в жертву 20 деталей доспеха, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|4897	1
+Принести в жертву 20 резцов чародея, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|38303	1
+Принести в жертву 20 стекольных масс, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|136	1
+Принести в жертву 20 сфер астромантии, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|19846	1
+Принести в жертву 20 сфер возвышения, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|62634	1
+Принести в жертву 20 сфер царей, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|54496	1
+Принести в жертву 20 точильных камней, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|32821	1
+Принести в жертву 3 совершенные сферы возвышения, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|6774	1
+Принести в жертву 3 совершенные сферы хаоса, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|56025	1
+Принести в жертву 3 совершенные сферы царей, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|51981	1
+Принести в жертву 3 сферы отмены, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|19854	1
+Принести в жертву 3 сферы удачи, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|45026	1
+Принести в жертву 5 больших сфер хаоса, чтобы получить в два раза больше по окончанию испытания	explicit		explicit.stat_3076483222|42106	1
 Приносящие в жертву приспешника атаки луком наносят #% от урона в виде дополнительного физического урона	explicit		explicit.stat_696675164	1
 Приносящие в жертву приспешника атаки луком пригвождают	explicit	1	explicit.stat_2070767599	1
 Приспешники в вашем присутствии получают Боевой раж пока у вас малое количество рунического барьера	rune		rune.stat_540694930	1
@@ -15974,6 +16084,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Приспешники обладают Нечестивым могуществом	explicit		explicit.stat_3893509584	1
 Приспешники получают #% от их максимума здоровья в виде дополнительного максимума энергетического щита	desecrated		desecrated.stat_943702197	1a
 Приспешники получают #% от их максимума здоровья в виде дополнительного максимума энергетического щита	explicit		explicit.stat_943702197	1a
+Приспешники похищают #% физического урона от атаки в виде здоровья	rune		rune.stat_3097991065	1d
 Приспешники разрушают броню в размере #% от нанесенного ими физического урона	crafted		crafted.stat_195270549	1
 Приспешники разрушают броню в размере #% от нанесенного ими физического урона	desecrated		desecrated.stat_195270549	1
 Приспешники разрушают броню в размере #% от нанесенного ими физического урона	explicit		explicit.stat_195270549	1
@@ -16200,6 +16311,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Связаны: #% увеличение области действия компаньонов	rune		rune.stat_1816212773	1
 Связаны: #% увеличение области действия присутствия	rune		rune.stat_2894111835	1
 Связаны: #% увеличение области действия проклятий	rune		rune.stat_3854332662	1
+Связаны: #% увеличение области действия удара парирования	rune		rune.stat_561862007	1
 Связаны: #% увеличение отклонения ударов	rune		rune.stat_2701582946	1
 Связаны: #% увеличение получаемой обороны	rune		rune.stat_831559873	1
 Связаны: #% увеличение порога оглушения	rune		rune.stat_466741396	1
@@ -16293,6 +16405,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Связаны: Период восстановления архонта истекает на #% быстрее	rune		rune.stat_975988108	1
 Связаны: Положительные эффекты на вас истекают на #% быстрее	rune		rune.stat_2804691275	1
 Связаны: Похищает #% от максимума здоровья, когда вы сотворяете чары	rune		rune.stat_1584590139	1a
+Связаны: Похищающие здоровье от своих ударов приспешники также заставляют вас похищать #% от этого здоровья	rune		rune.stat_3555293444	1d
 Связаны: Предотвращает #% урона от отклоненных ударов	rune		rune.stat_1597408611	1
 Связаны: Приспешники воскрешаются на #% быстрее	rune		rune.stat_839375491	1
 Связаны: Приспешники имеют #% дополнительного уменьшения получаемого физического урона	rune		rune.stat_129783399	1
@@ -16308,6 +16421,7 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Связаны: Регенерация #% энергетического щита в секунду	rune		rune.stat_3134782172	1
 Связаны: Регенерирует # здоровья в секунду будучи в окружении	rune		rune.stat_2549764820	1a
 Связаны: Регенерирует # рунического барьера в секунду	rune		rune.stat_2420303482	1
+Связаны: Регенерирует #% от максимума здоровья в секунду во время бега	rune		rune.stat_839196018	1d
 Связаны: Сгустки можно собрать с на #% большего расстояния	rune		rune.stat_3373098634	1
 Связаны: Снаряды имеют #% шанс выпустить дополнительный снаряд при разветвлении	rune		rune.stat_1528013281	1
 Связаны: Союзники в вашем присутствии наносят #% урона в виде дополнительного урона хаосом	rune		rune.stat_858934954	1
@@ -16497,6 +16611,8 @@ gain Volatility on Kill	fractured	100	fractured.stat_3749502527	1
 Союзники в вашем присутствии регенерируют # здоровья в секунду	explicit		explicit.stat_4010677958	1d
 Союзники в вашем присутствии регенерируют # здоровья в секунду	fractured		fractured.stat_4010677958	1d
 Союзники в вашем присутствии регенерируют # здоровья в секунду	rune		rune.stat_4010677958	1d
+Союзники в вашем присутствии регенерируют # свирепости в секунду, если недавно вы получали свирепость	explicit		explicit.stat_678416802	1d
+Союзники в вашем присутствии регенерируют # свирепости в секунду, если недавно вы получали свирепость	fractured		fractured.stat_678416802	1d
 Союзники в вашем присутствии регенерируют #% от их максимума здоровья в секунду	explicit		explicit.stat_3081479811	1d
 Союзники в вашем присутствии регенерируют #% от максимума здоровья в секунду	rune		rune.stat_1911097163	1d
 Союзники в вашем присутствии регенерируют здоровье в размере #% от вашего максимума здоровья в секунду	explicit		explicit.stat_839061788	1a

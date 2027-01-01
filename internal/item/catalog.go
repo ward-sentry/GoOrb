@@ -238,6 +238,12 @@ func (m Mod) SumExplicit(other Mod) (Mod, bool) {
 	if m.Tier != other.Tier {
 		m.Tier = 0
 	}
+	m.updateRollText()
+	m.Raw += "\n" + other.Raw
+	return m, true
+}
+
+func (m *Mod) updateRollText() {
 	i := 0
 	m.Text = number.ReplaceAllStringFunc(m.Text, func(token string) string {
 		v := m.Rolls[i].Value
@@ -248,8 +254,28 @@ func (m Mod) SumExplicit(other Mod) (Mod, bool) {
 		}
 		return label
 	})
-	m.Raw += "\n" + other.Raw
-	return m, true
+}
+
+// Advanced clipboard headers mark exactly which affixes are enhanced.
+// Scale each roll before summing. Trade listings already contain final values.
+func (m *Mod) applyEffect(decimal bool) {
+	if m.increasedEffect == 0 || len(m.Rolls) == 0 || len(number.FindAllString(m.Text, -1)) != len(m.Rolls) {
+		return
+	}
+	scale := func(v float64) float64 {
+		if decimal || math.Trunc(v) != v {
+			return math.Trunc(math.Round(v*100)*float64(100+m.increasedEffect)/100) / 100
+		}
+		return math.Trunc(v * float64(100+m.increasedEffect) / 100)
+	}
+	for i := range m.Rolls {
+		r := &m.Rolls[i]
+		r.Value = scale(r.Value)
+		if r.Range != nil {
+			r.Range = &[2]float64{scale(r.Range[0]), scale(r.Range[1])}
+		}
+	}
+	m.updateRollText()
 }
 
 // Bounds includes the actual value even when sanctification moved it outside the tier.
@@ -316,6 +342,7 @@ func (m *Mod) resolve(it *Item) {
 		return
 	}
 	m.IDs = match.ids
+	m.applyEffect(strings.Contains(match.flags, "d"))
 	if _, parts, ok := strings.Cut(match.flags, ":"); ok {
 		m.Parts = strings.Split(parts, ",")
 		if len(m.IDs) != 1 || len(m.Parts) != len(m.Rolls) {

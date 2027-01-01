@@ -10,7 +10,7 @@ import (
 var currencyImages embed.FS
 
 type currencySymbol struct {
-	image, label string
+	image, label, name string
 }
 
 // Trade uses IDs, Exchange uses canonical English names. Some tiers share
@@ -47,14 +47,14 @@ var currencySymbols = func() map[string]currencySymbol {
 		{"chance-shard", "Chance Shard", "Chance Sh."},
 		{"artificers-shard", "Artificer's Shard", "Artif. Sh."},
 	} {
-		sym := currencySymbol{c.id, c.label}
+		sym := currencySymbol{c.id, c.label, c.name}
 		symbols[c.id] = sym
 		symbols[strings.ToLower(c.name)] = sym
 		switch c.id {
 		case "exalted", "chaos", "regal", "transmute", "aug":
 			for _, tier := range []string{"Greater", "Perfect"} {
-				name := strings.ToLower(tier + " " + c.name)
-				variant := currencySymbol{c.id, tier[:1] + ". " + c.label}
+				variant := currencySymbol{c.id, tier[:1] + ". " + c.label, tier + " " + c.name}
+				name := strings.ToLower(variant.name)
 				symbols[name] = variant
 				symbols[strings.ReplaceAll(name, " ", "-")] = variant
 			}

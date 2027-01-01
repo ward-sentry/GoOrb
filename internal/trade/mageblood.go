@@ -83,8 +83,8 @@ func (s Search) duplicateFilter(bounds object, local bool) (object, error) {
 		}
 		return object{"type": "weight", "value": object{"min": 4}, "filters": weights}, nil
 	}
-	// When unselected types are allowed, only the browser needs the full
-	// count group. The overlay checks these bounds on the fetched items.
+	// A full count across all 14 types can exceed the API query budget.
+	// The overlay checks the exact distribution in Refine.
 	if local {
 		return nil, nil
 	}
@@ -93,4 +93,29 @@ func (s Search) duplicateFilter(bounds object, local bool) (object, error) {
 		options = append(options, object{"id": legacyPrefix + strconv.Itoa(id), "value": object{"min": 1}})
 	}
 	return object{"type": "count", "value": distinct, "filters": options}, nil
+}
+
+// Each occurrence after the first consumes one duplicate. For instance,
+// at most two duplicates allow 3+1 and 2+2, but never four of a kind.
+func (s Search) limitLegacyCopies(b object) error {
+	for _, r := range s.Rows {
+		if r.key != duplicatesKey || !r.Enabled || r.Max == "" {
+			continue
+		}
+		_, hi, err := r.numericBounds(s.Item.Language)
+		if err != nil || hi < 0 || hi >= 3 {
+			return err
+		}
+		lo, _ := b["min"].(float64)
+		upper, ok := b["max"].(float64)
+		if !ok || upper > hi+1 {
+			upper = hi + 1
+		}
+		if max(1, lo) > upper {
+			return errors.New(s.Item.Language.Text("Legacy count conflicts with duplicates", "Количество наследий несовместимо с числом повторов"))
+		}
+		b["min"], b["max"] = max(1, lo), upper
+		break
+	}
+	return nil
 }

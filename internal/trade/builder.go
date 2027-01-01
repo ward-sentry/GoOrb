@@ -2,6 +2,7 @@ package trade
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/ward-sentry/GoOrb/internal/item"
@@ -31,14 +32,23 @@ func (s *Search) addModifiers(used []HideReason) {
 	var contributions []contribution
 	var candidates []int
 	merged := make([]bool, len(it.Mods))
-	for i, m := range it.Mods {
+	mods := it.Mods
+	if it.Rarity == "Rare" && !s.exactSearch() && categoryFor(it) != "map" && categoryFor(it) != "map.tablet" {
+		mods = slices.Clone(it.Mods)
+		for i, mod := range mods {
+			mods[i] = explicitAffix(mod)
+		}
+	}
+	for i, m := range mods {
 		if merged[i] {
 			continue
 		}
 		if it.Name == "Mageblood" && len(m.IDs) == 1 && strings.HasPrefix(m.IDs[0], legacyPrefix) {
 			continue
 		}
+		original := it.Mods[i]
 		source := modifierSource(m)
+		var parts []item.Mod
 		// Trade stores one total per explicit stat. Keep the first position
 		// and leave the original affixes intact for crafting and equipment.
 		if m.Kind == "explicit" && m.Value != nil && !it.Variant(m) {
@@ -46,12 +56,20 @@ func (s *Search) addModifiers(used []HideReason) {
 				if merged[j] || used[i] != used[j] {
 					continue
 				}
-				if sum, ok := m.SumExplicit(it.Mods[j]); ok {
+				if sum, ok := m.SumExplicit(mods[j]); ok {
 					m = sum
+					if len(parts) == 0 {
+						parts = append(parts, original)
+					}
+					parts = append(parts, it.Mods[j])
 					source += " + " + strings.TrimPrefix(modifierSource(it.Mods[j]), "explicit / ")
 					merged[j] = true
 				}
 			}
+		}
+		if len(parts) == 0 && original.Kind != "explicit" {
+			m = original
+			source = modifierSource(m)
 		}
 		first := len(s.Rows)
 		if len(m.Parts) > 0 {
@@ -63,7 +81,7 @@ func (s *Search) addModifiers(used []HideReason) {
 			r := &s.Rows[j]
 			r.HiddenBy = s.modifierVisibility(m, *r, used[i])
 			r.Enabled = s.selectModifier(m, *r)
-			if r.Enabled && m.Kind == "implicit" {
+			if m.Kind == "implicit" && (r.Enabled || it.Rarity == "Rare" && r.ColumnKey() == "implicit"+rarityStat) {
 				r.anySource = false
 			}
 			if r.Local() || !r.Available() || s.exactSearch() {
@@ -79,6 +97,13 @@ func (s *Search) addModifiers(used []HideReason) {
 				}
 			}
 		}
+		for _, part := range parts {
+			if part.Kind != "explicit" {
+				r := modifierRow(it, part, modifierSource(part))
+				r.HiddenBy, r.anySource = IncludedInTotal, false
+				s.Rows = append(s.Rows, r)
+			}
+		}
 	}
 	switch {
 	case it.Name == "Mageblood":
@@ -88,6 +113,30 @@ func (s *Search) addModifiers(used []HideReason) {
 	default:
 		s.addTotals(totals, contributions)
 	}
+}
+
+// Trade's explicit stat includes special affixes, but never implicits or
+// socketed effects. Only use an explicit ID known to the catalogue.
+func explicitAffix(m item.Mod) item.Mod {
+	if m.Value == nil || len(m.Parts) != 0 {
+		return m
+	}
+	switch m.Kind {
+	case "explicit", "crafted", "fractured", "desecrated":
+	default:
+		return m
+	}
+	if slices.Contains(m.IDs, m.Kind+rarityStat) {
+		// The second possible template is map rarity, not equipment rarity.
+		m.IDs = []string{"explicit" + rarityStat}
+		m.Kind = "explicit"
+	} else if m.Kind != "explicit" && len(m.IDs) == 1 {
+		id := "explicit.stat_" + statID(m)
+		if slices.Contains(m.TradeSources(), id) {
+			m.IDs, m.Kind = []string{id}, "explicit"
+		}
+	}
+	return m
 }
 
 func modifierSource(m item.Mod) string {

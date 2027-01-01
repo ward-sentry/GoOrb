@@ -1,3 +1,5 @@
+Grants Skill: Level # Kinetic Overload	skill		skill.kinetic_overload	1
+Grants Skill: Level # Stormhunt	skill		skill.stormhunt	1
 Дарует умение: Адский шаг # уровня	skill		skill.infernal_step	1
 Дарует умение: Архимаг # уровня	skill		skill.archmage	1
 Дарует умение: Багровый пир # уровня	skill		skill.sanguine_revelry	1
@@ -80,6 +82,7 @@
 Дарует умение: Испепеление свечедела # уровня	skill		skill.candlemakers_incinerate_player	1
 Дарует умение: Истощающее присутствие # уровня	skill		skill.withering_presence	1
 Дарует умение: Каменный барьер # уровня	skill		skill.stone_ward	1
+Дарует умение: Кинетическая перегрузка # уровня	skill		skill.kinetic_overload	1
 Дарует умение: Клыки Агнара # уровня	skill		skill.fangs_of_agnar	1
 Дарует умение: Колдовское парирование # уровня	skill		skill.arcane_parry	1
 Дарует умение: Колючие кусты # уровня	skill		skill.briarpatch	1
@@ -110,6 +113,7 @@
 Дарует умение: Оздоровление # уровня	skill		skill.convalescence	1
 Дарует умение: Освящение # уровня	skill		skill.consecrate	1
 Дарует умение: Осколок зимы # уровня	skill		skill.shard_of_winter	1
+Дарует умение: Охота в бурю # уровня	skill		skill.stormhunt	1
 Дарует умение: Падение якоря # уровня	skill		skill.anchor_drop	1
 Дарует умение: Парирование # уровня	skill		skill.parry	1
 Дарует умение: Парящая полночь # уровня	skill		skill.nightfall_soaring_midnight	1

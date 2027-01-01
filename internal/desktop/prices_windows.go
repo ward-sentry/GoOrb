@@ -20,16 +20,14 @@ func (a *application) sortedListings(rows []trade.Listing) []trade.Listing {
 	h := root.exchange.history
 	useRates := !root.leagues.DisabledCaches.Exchange && h.Hour.Equal(time.Now().UTC().Truncate(time.Hour).Add(-time.Hour))
 	rates := map[currencySymbol]float64{}
-	if useRates {
-		for _, name := range market.Units {
-			rates[currencyFor(name)] = h.ExaltedValue(a.leagues.Name(), name)
-		}
-	}
 	groups := make(map[currencySymbol][]int)
 	for i, lot := range rows {
 		unit := currencyFor(lot.Currency)
+		if useRates && len(groups[unit]) == 0 {
+			rates[unit] = h.ExaltedValue(a.leagues.Name(), unit.name)
+			useRates = rates[unit] > 0
+		}
 		groups[unit] = append(groups[unit], i)
-		useRates = useRates && rates[unit] > 0
 	}
 	out := slices.Clone(rows)
 	if useRates && len(groups) > 1 {

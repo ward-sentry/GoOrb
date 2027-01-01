@@ -1,0 +1,28 @@
+Item Class: Rings
+Rarity: Rare
+Agony Finger
+Gold Ring
+--------
+Quality (Cold Modifiers): +20% (augmented)
+--------
+Requires: Level 54
+--------
+Item Level: 79
+--------
+{ Implicit Modifier }
+14(6-15)% increased Rarity of Items found
+--------
+{ Fractured Prefix Modifier "Gentian" (Tier: 5) — Mana }
++103(90-104) to maximum Mana
+{ Fractured Prefix Modifier "Adroit" (Tier: 1) — Evasion }
++209(203-233) to Evasion Rating
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+18(16-19)% increased Rarity of Items found
+{ Suffix Modifier "of the Rainbow" (Tier: 1) — Elemental, Fire, Cold, Lightning, Resistance — 20% Increased }
++16(15-16)% to all Elemental Resistances
+{ Desecrated Suffix Modifier "of Kurgal" (Tier: 1) — Elemental, Cold, Chaos, Resistance — 20% Increased }
++17(13-17)% to Cold and Chaos Resistances
+{ Crafted Suffix Modifier "of Archaeology" (Tier: 1) }
+17(15-18)% increased Rarity of Items found
+--------
+Fractured Item

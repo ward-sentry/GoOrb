@@ -131,6 +131,65 @@ func TestMageblood(t *testing.T) {
 	}
 }
 
+func TestMagebloodOneLegacyTwoDuplicates(t *testing.T) {
+	raw, err := os.ReadFile("../item/testdata/mageblood.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	it, err := item.Parse(string(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(it)
+	var silver, dup *Row
+	for i := range s.Rows {
+		r := &s.Rows[i]
+		r.Enabled = false
+		switch r.ColumnKey() {
+		case duplicatesKey:
+			dup = r
+		case legacyPrefix + "11":
+			silver = r
+		}
+	}
+	if silver == nil || dup == nil {
+		t.Fatal("missing Silver or duplicates filter")
+	}
+	silver.Enabled, dup.Enabled = true, true
+	dup.Min, dup.Max = "2", "2"
+	body, err := s.ListingPayload()
+	if err != nil || !strings.Contains(string(body), legacyPrefix+`11","value":{"max":3,"min":1}`) || strings.Contains(string(body), `"count"`) {
+		t.Fatal(string(body), err)
+	}
+	if full, err := s.Payload(); err != nil || !strings.Contains(string(full), `"type":"count","value":{"max":2,"min":2}`) {
+		t.Fatal("browser must check exactly two types", string(full), err)
+	}
+	names := map[rune]string{'S': "Silver", 'G': "Granite", 'Q': "Quicksilver"}
+	for mix, want := range map[string]int{"SSGG": 1, "SSSG": 1, "SGGG": 1, "SSSS": 0, "SSGQ": 0, "GGQQ": 0} {
+		data := offerItem{Name: it.Name, BaseType: it.Base, Rarity: it.Rarity}
+		for _, code := range mix {
+			data.ExplicitMods = append(data.ExplicitMods, modLine{Description: "Legacy of " + names[code]})
+		}
+		lot := Listing{Online: true, Instant: true}
+		lot.setItem(data)
+		if got := len(s.Match([]Listing{lot})); got != want {
+			t.Errorf("%s matched %d, want %d", mix, got, want)
+		}
+	}
+	silver.Min, silver.Max = "2", "2"
+	if b, err := s.ListingPayload(); err != nil || !strings.Contains(string(b), legacyPrefix+`11","value":{"max":2,"min":2}`) {
+		t.Fatal("lost exact count", string(b), err)
+	}
+	silver.Min, silver.Max = "4", "4"
+	if _, err := s.ListingPayload(); err == nil {
+		t.Fatal("four identical Legacies cannot have exactly two duplicates")
+	}
+	dup.Max = ""
+	if _, err := s.ListingPayload(); err != nil {
+		t.Fatal("minimum alone allows four identical Legacies", err)
+	}
+}
+
 func TestHeadhunterFiltersBeforePagination(t *testing.T) {
 	s := clipboardSample(t, "headhunter")
 	body, err := s.ListingPayload()

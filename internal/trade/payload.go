@@ -164,6 +164,15 @@ func (s Search) payload(local bool) ([]byte, error) {
 			}
 			continue
 		}
+		if r.ColumnKey() == totalRarity {
+			// Trade's explicit stat already includes crafted affixes.
+			// Giving crafted its own weight would count it twice.
+			stats = append(stats, object{"type": "weight", "value": b, "filters": []object{
+				{"id": "implicit" + rarityStat, "value": object{"weight": 1}},
+				{"id": "explicit" + rarityStat, "value": object{"weight": 1}},
+			}})
+			continue
+		}
 		if r.key == duplicatesKey {
 			group, err := s.duplicateFilter(b, local)
 			if err != nil {
@@ -180,6 +189,11 @@ func (s Search) payload(local bool) ([]byte, error) {
 				set(r.group, r.key, b)
 			}
 			continue
+		}
+		if local && len(r.ids) == 1 && strings.HasPrefix(r.ids[0], legacyPrefix) {
+			if err := s.limitLegacyCopies(b); err != nil {
+				return nil, err
+			}
 		}
 		var options []object
 		for _, id := range r.filterIDs() {
